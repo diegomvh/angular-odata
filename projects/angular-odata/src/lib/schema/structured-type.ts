@@ -21,6 +21,7 @@ export class ODataStructuredType<T> extends ODataParserSchemaElement<
   base?: string;
   parent?: ODataStructuredType<any>;
   children: ODataStructuredType<any>[] = [];
+  //DEPRECATED: Use api.modelForType instead
   model?: typeof ODataModel<any>;
   collection?: typeof ODataCollection<any, ODataModel<any>>;
 

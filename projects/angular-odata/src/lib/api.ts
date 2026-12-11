@@ -136,9 +136,11 @@ export class ODataApi {
       const structured = this.findStructuredType<any>(type);
       if (structured !== undefined) {
         this.configureModel<any>(structured, model);
+        if (structured.model === undefined) { structured.model = model; }
         const collection = this.collections[type];
         if (collection !== undefined) {
           collection.model = model;
+          if (structured.collection === undefined) { structured.collection = collection; }
         }
       }
     });
@@ -682,6 +684,7 @@ export class ODataApi {
   }
 
   public findModel<T>(type: string) {
+    //DEPRECATED: Use only models from this.models 
     return (this.models[type] ?? this.findStructuredType<any>(type)?.model) as
       | typeof ODataModel<T>
       | undefined;
@@ -708,6 +711,7 @@ export class ODataApi {
   }
 
   public findCollection<T>(type: string) {
+    //DEPRECATED: Use only collections from this.collections 
     return (this.collections[type] ?? this.findStructuredType<any>(type)?.collection) as
       | typeof ODataCollection<T, ODataModel<T>>
       | undefined;
