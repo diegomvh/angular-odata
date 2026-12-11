@@ -6610,7 +6610,7 @@ export class ODataModel&lt;T&gt; {
     const field &#x3D; this._meta.findField&lt;P&gt;(name);
     if (!field) throw Error(&#x60;getAttribute: Can&#x27;t find attribute ${name as string}&#x60;);
 
-    let model &#x3D; (this as any)[name] as P | ODataModel&lt;P&gt; | ODataCollection&lt;P, ODataModel&lt;P&gt;&gt; | null;
+    let model &#x3D; this._meta.get(this, field) as P | ODataModel&lt;P&gt; | ODataCollection&lt;P, ODataModel&lt;P&gt;&gt; | null;
     if (field.isStructuredType() &amp;&amp; model &#x3D;&#x3D;&#x3D; undefined) {
       if (field.collection) {
         model &#x3D; field.collectionFactory({ parent: this });
@@ -6618,7 +6618,7 @@ export class ODataModel&lt;T&gt; {
         const ref &#x3D; field.navigation ? (this.referenced(field) as P) : undefined;
         model &#x3D; ref &#x3D;&#x3D;&#x3D; null ? null : field.modelFactory({ parent: this, value: ref });
       }
-      (this as any)[name] &#x3D; model;
+      this._meta.set(this, field, model, {reset: true});
     }
     return model;
   }

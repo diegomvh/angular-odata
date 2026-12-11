@@ -1804,7 +1804,7 @@ export class ODataEnumTypeParser&lt;E&gt; extends ODataAnnotatable implements Fi
   }
 
   pack(value: string | number | number[]): number {
-    return this.fields(value).reduce((acc, v) &#x3D;&gt; acc | v.value, 0) as any;
+    return this.fields(value).reduce((acc, v) &#x3D;&gt; acc | v.value, 0) as number;
   }
 }
 </code></pre>

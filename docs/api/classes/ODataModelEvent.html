@@ -2057,7 +2057,7 @@ export class ODataModelOptions&lt;T&gt; {
       include_parents: true,
       include_navigation: navigation,
     }).reduce((acc, field) &#x3D;&gt; {
-      const value &#x3D; (self as any)[field.name];
+      const value &#x3D; this.get(self, field.name);
       const errs &#x3D; field.validate(value, { method });
       return errs !&#x3D;&#x3D; undefined ? Object.assign(acc, { [field.name]: errs }) : acc;
     }, {});
