@@ -1,5 +1,6 @@
 import { EDM_PARSERS } from '../schema';
 import { ODataMetadata } from './metadata';
+import { ODataMetadataParser } from './parser';
 import {
   TRIPPIN_CONFIG_NAME,
   TRIPPIN_NAMESPACE,
@@ -181,6 +182,27 @@ describe('ODataMetadata', () => {
       'GetNearestAirport',
     ]);
     expect(TripPinMetadata.actions().map((a) => a.Name)).toEqual(['ResetDataSource', 'ShareTrip']);
+  });
+
+  it('should parse the imported function and action of entity container imports', () => {
+    const metadata = new ODataMetadataParser(`<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:DataServices>
+    <Schema Namespace="Sample" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Function Name="CurrentUser"><ReturnType Type="Edm.String" /></Function>
+      <Action Name="Reset" />
+      <EntityContainer Name="Container">
+        <FunctionImport Name="CurrentUser" Function="Sample.CurrentUser" />
+        <ActionImport Name="Reset" Action="Sample.Reset" />
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>`).metadata();
+    const container = metadata.Schemas[0].EntityContainer![0];
+    expect(container.FunctionImport![0].FunctionName).toEqual('Sample.CurrentUser');
+    expect(container.ActionImport![0].Action).toEqual('Sample.Reset');
+    const roundTrip = ODataMetadata.fromJson(metadata.toJson()).Schemas[0].EntityContainer![0];
+    expect(roundTrip.FunctionImport![0].FunctionName).toEqual('Sample.CurrentUser');
   });
 
   it('should create config for complex types', () => {

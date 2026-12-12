@@ -41,6 +41,20 @@ export class Service extends Base {
       callables: this.callables ?? [],
     };
   }
+  /** `FunctionImport` and `ActionImport` targets of an entity container, by import name. */
+  public callableImports(): { name: string; target: string }[] {
+    if (!(this.edmElement instanceof CsdlEntityContainer)) {
+      return [];
+    }
+    return [
+      ...(this.edmElement.FunctionImport ?? []).map((f) => ({
+        name: f.Name,
+        target: f.FunctionName,
+      })),
+      ...(this.edmElement.ActionImport ?? []).map((a) => ({ name: a.Name, target: a.Action })),
+    ].filter((i) => !!i.target);
+  }
+
   public entityType() {
     return this.edmElement instanceof CsdlEntitySet
       ? this.edmElement.EntityType

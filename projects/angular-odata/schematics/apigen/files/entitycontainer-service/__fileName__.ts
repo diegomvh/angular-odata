@@ -16,7 +16,11 @@ import { <%= imp.resolve().join(", ") %> } from '<%= imp.path() %>';<% } %>
 export class <%= classify(name) %> extends ODataBaseService {
   constructor(client: ODataClient) {
     super(client, '<%= path %>', '<%= type %>');
-  }
+  }<% for (let cal of callables) { %>
+  // <%= cal.name() %>
+  <%= cal.resourceFunction(imports) %>
+  <%= cal.callableFunction(imports) %>
+<% } %>
 // #region Custom
 // #endregion Custom
 }
