@@ -7,9 +7,12 @@ const SUPPORTED_EXPAND_PROPERTIES = [
   'levels',
   'select',
   'top',
+  'skip',
   'count',
   'orderby',
   'filter',
+  'search',
+  'compute',
 ];
 
 const FUNCTION_REGEX = /\((.*)\)/;
@@ -59,6 +62,8 @@ export type ExpandOptions<T> = {
   skip?: number;
   levels?: number | 'max';
   count?: boolean | Filter<T>;
+  search?: string;
+  compute?: string;
   expand?: Expand<T>;
 };
 
@@ -286,7 +291,7 @@ export function buildPathAndQuery<T>({
 
   // Skip
   if (isRawType(skip)) {
-    query.$top = (skip as unknown as QueryCustomType).value;
+    query.$skip = (skip as unknown as QueryCustomType).value;
   } else if (typeof skip === 'number') {
     query.$skip = skip;
   }
@@ -572,7 +577,7 @@ function buildFilter(
     let clause = '';
 
     if (typeof value === 'string' || value instanceof String) {
-      clause = getStringCollectionClause(lambdaParameter, value, op, propName);
+      clause = getStringCollectionClause(lambdaParameter, value, op, propName, escape);
     } else if (value) {
       // normalize {any:[{prop1: 1}, {prop2: 1}]} --> {any:{prop1: 1, prop2: 1}}; same for 'all',
       // simple values collection: {any:[{'': 'simpleVal1'}, {'': 'simpleVal2'}]} --> {any:{'': ['simpleVal1', 'simpleVal2']}}; same for 'all',
@@ -605,10 +610,11 @@ function getStringCollectionClause(
   value: any,
   collectionOperator: string,
   propName: string,
+  escape?: boolean,
 ) {
   const conditionOperator = collectionOperator == 'all' ? 'ne' : 'eq';
 
-  return `${propName}/${collectionOperator}(${lambdaParameter}: ${lambdaParameter} ${conditionOperator} '${value}')`;
+  return `${propName}/${collectionOperator}(${lambdaParameter}: ${lambdaParameter} ${conditionOperator} ${normalizeValue(`${value}`, { escape })})`;
 }
 
 function escapeIllegalChars(string: string) {
@@ -618,7 +624,6 @@ function escapeIllegalChars(string: string) {
   string = string.replace(/\?/g, '%3F');
   string = string.replace(/#/g, '%23');
   string = string.replace(/&/g, '%26');
-  string = string.replace(/'/g, "''");
   return string;
 }
 
@@ -627,7 +632,9 @@ export function normalizeValue(
   { aliases, escape = false }: { aliases?: QueryCustomType[]; escape?: boolean } = {},
 ): any {
   if (typeof value === 'string') {
-    return escape ? `'${escapeIllegalChars(value)}'` : `'${value}'`;
+    // OData string literals escape embedded single quotes by doubling them
+    const literal = value.replace(/'/g, "''");
+    return escape ? `'${escapeIllegalChars(literal)}'` : `'${literal}'`;
   } else if (value instanceof Date) {
     return value.toISOString();
   } else if (typeof value === 'number') {
@@ -717,9 +724,20 @@ function buildExpand<T>(
             case 'count':
             case 'top':
             case 'skip':
-              value = `${(expands as NestedExpandOptions<any>)[key]}`;
-              if (isRawType(value)) value = (value as unknown as QueryCustomType).value;
+            case 'search': {
+              const option = (expands as any)[key];
+              value = isRawType(option) ? (option as QueryCustomType).value : `${option}`;
               break;
+            }
+            case 'compute': {
+              const compute = (expands as any)[key];
+              value = isRawType(compute)
+                ? (compute as QueryCustomType).value
+                : Array.isArray(compute)
+                  ? compute.join(',')
+                  : compute;
+              break;
+            }
             default:
               value = buildExpand((expands as NestedExpandOptions<any>)[key] as Expand<T>, {
                 aliases,

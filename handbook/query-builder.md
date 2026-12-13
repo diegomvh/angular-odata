@@ -77,6 +77,10 @@ operators `and`, `or` and `not`; the lambda operators `any` and `all`; and `isof
 When the factory callback has a second argument, it receives the current expression, so you
 can add conditions to an existing filter.
 
+String values are rendered as OData string literals: embedded single quotes are doubled
+(`O'Neil` becomes `'O''Neil'`) in filters, keys and function parameters. Pass plain values;
+do not escape quotes yourself.
+
 ## `$expand`
 
 ```typescript
@@ -110,7 +114,12 @@ q.expand(({ e, t }) =>
 ```
 
 Inside an expanded field you can call `select`, `expand`, `filter`, `search`, `orderBy`,
-`compute`, `skip`, `top`, `levels` and `count`.
+`compute`, `skip`, `top`, `levels` and `count`. The object form accepts the same options:
+
+```typescript
+// $expand=Trips($skip=2;$search=blue;$compute=Budget mul 2 as Double)
+q.expand({ Trips: { skip: 2, search: 'blue', compute: 'Budget mul 2 as Double' } });
+```
 
 ## `$orderby`
 

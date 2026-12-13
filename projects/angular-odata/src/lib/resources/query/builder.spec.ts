@@ -647,6 +647,20 @@ describe('filter', () => {
       expect(actual).toEqual(expected);
     });
 
+    it("should double the `'` character in strings without percent-encoding", () => {
+      const filter = { StringProp: "O'Dimm", Other: { contains: "it's" } };
+      const expected = "?$filter=StringProp eq 'O''Dimm' and contains(Other,'it''s')";
+      const actual = buildQuery({ filter });
+      expect(actual).toEqual(expected);
+    });
+
+    it("should double the `'` character in string collection clauses", () => {
+      const filter = { Tags: { any: "O'Dimm" } };
+      const expected = "?$filter=Tags/any(tags: tags eq 'O''Dimm')";
+      const actual = buildQuery({ filter });
+      expect(actual).toEqual(expected);
+    });
+
     it('should handle a boolean', () => {
       const filter = { BooleanProp: true };
       const expected = '?$filter=BooleanProp eq true';
@@ -1111,6 +1125,13 @@ describe('orderBy', () => {
 });
 
 describe('key', () => {
+  it("should double the `'` character in string keys", () => {
+    const key = "O'Neil";
+    const expected = "('O''Neil')";
+    const actual = buildQuery({ key });
+    expect(actual).toEqual(expected);
+  });
+
   it('should support key as simple value', () => {
     const key = 1;
     const expected = '(1)';
@@ -1233,6 +1254,13 @@ describe('pagination', () => {
   it('should support skip = 0', () => {
     const skip = 0;
     const expected = '?$skip=0';
+    const actual = buildQuery({ skip });
+    expect(actual).toEqual(expected);
+  });
+
+  it('should support raw skip', () => {
+    const skip = raw('@skip') as any;
+    const expected = '?$skip=@skip';
     const actual = buildQuery({ skip });
     expect(actual).toEqual(expected);
   });
@@ -1365,6 +1393,31 @@ describe('expand', () => {
   it('should allow expand with orderby', () => {
     const expand: Expand<{ Products: any }> = { Products: { orderBy: 'ReleaseDate asc' } };
     const expected = '?$expand=Products($orderby=ReleaseDate asc)';
+    const actual = buildQuery({ expand });
+    expect(actual).toEqual(expected);
+  });
+
+  it('should allow expand with skip only', () => {
+    const expand: Expand<{ Orders: any }> = { Orders: { skip: 2 } };
+    const expected = '?$expand=Orders($skip=2)';
+    const actual = buildQuery({ expand });
+    expect(actual).toEqual(expected);
+  });
+
+  it('should allow expand with raw top and skip', () => {
+    const expand: Expand<{ Orders: any }> = {
+      Orders: { top: raw('@top') as any, skip: raw('@skip') as any },
+    };
+    const expected = '?$expand=Orders($top=@top;$skip=@skip)';
+    const actual = buildQuery({ expand });
+    expect(actual).toEqual(expected);
+  });
+
+  it('should allow expand with search and compute', () => {
+    const expand: Expand<{ Orders: any }> = {
+      Orders: { search: 'blue', compute: 'Price mul Qty as Total' },
+    };
+    const expected = '?$expand=Orders($search=blue;$compute=Price mul Qty as Total)';
     const actual = buildQuery({ expand });
     expect(actual).toEqual(expected);
   });
