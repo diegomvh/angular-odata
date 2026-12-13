@@ -183,6 +183,42 @@ describe('EDM_PARSERS', () => {
   describe('Edm.Decimal', () => {
     const parser = EDM_PARSERS[EdmType.Decimal];
 
+    it('should round trip exact decimal strings without applying lossy precision or scale', () => {
+      const exact = [
+        '12345678901234567890.12345678901234567890',
+        '-0.000000000000000000123456789',
+        '1.2300',
+        '0',
+      ];
+      const opts = options({
+        numericAsString: true,
+        ieee754Compatible: true,
+        field: { type: 'Edm.Decimal', precision: 38, scale: 'variable' },
+      });
+      const parsed = parser.deserialize(exact, opts);
+      expect(parsed).toEqual(exact);
+      expect(JSON.stringify(parser.serialize(parsed, opts))).toBe(JSON.stringify(exact));
+      expect(parser.encode(parsed, opts)).toEqual(exact.map((value) => raw(value)));
+      const rounded = options({
+        ieee754Compatible: true,
+        field: { type: 'Edm.Decimal', precision: 5, scale: 2 },
+      });
+      expect(parser.serialize(exact[0], rounded)).toBe(exact[0]);
+      expect(parser.encode(exact[0], rounded)).toEqual(raw(exact[0]));
+    });
+
+    it('should serialize exact string inputs with IEEE754 compatibility even without opting in', () => {
+      const value = '1234567890.12345678901234567890';
+      expect(parser.serialize(value, options({ ieee754Compatible: true }))).toBe(value);
+      expect(parser.encode(value, options())).toEqual(raw(value));
+    });
+
+    it('should preserve nullish values and stringify numeric zero in exact mode', () => {
+      const opts = options({ numericAsString: true, ieee754Compatible: true });
+      expect(parser.deserialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+      expect(parser.serialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+    });
+
     it('should deserialize a decimal string', () => {
       expect(parser.deserialize('1.5', options())).toBe(1.5);
     });

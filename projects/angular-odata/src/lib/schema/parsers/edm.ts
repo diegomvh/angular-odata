@@ -81,22 +81,24 @@ export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
     (v: Duration) => raw(`duration'${Durations.toString(v)}'`),
   ),
   //Edm.Decimal Numeric values with fixed precision and scale
-  [EdmType.Decimal]: EdmParser<number>(
-    toNumber,
-    (v: number, o: StructuredTypeFieldOptions) => {
-      if (o.ieee754Compatible) {
-        let vstr = v.toPrecision(o.field.precision);
-        if (typeof o.field.scale === 'number') {
+  [EdmType.Decimal]: EdmParser<number | string>(
+    (v: any, o) => (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: number | string, o: StructuredTypeFieldOptions) => {
+      if (o?.ieee754Compatible) {
+        if (typeof v !== 'number') return toNumericString(v);
+        let vstr = v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale === 'number') {
           vstr = parseFloat(vstr).toFixed(o.field.scale);
         }
         return vstr;
       }
       return v;
     },
-    (v: number, o: StructuredTypeFieldOptions) => {
-      if (o.ieee754Compatible) {
-        let vstr = v.toPrecision(o.field.precision);
-        if (typeof o.field.scale === 'number') {
+    (v: number | string, o: StructuredTypeFieldOptions) => {
+      if (typeof v === 'string') return raw(v);
+      if (o?.ieee754Compatible) {
+        let vstr = v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale === 'number') {
           vstr = parseFloat(vstr).toFixed(o.field.scale);
         }
         return raw(vstr);

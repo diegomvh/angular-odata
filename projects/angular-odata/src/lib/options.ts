@@ -20,7 +20,7 @@ export class ODataApiOptions implements ODataApiConfigOptions {
    * Send enum as string in the request
    */
   stringAsEnum: boolean;
-  /** Read Edm.Int64 values as strings instead of JavaScript numbers. */
+  /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
   numericAsString: boolean;
   /**
    * Delete reference by path or by id
