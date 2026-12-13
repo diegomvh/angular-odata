@@ -140,6 +140,23 @@ The `call*` helpers choose how the response is read: `callProperty`, `callEntity
 `callEntities`, `callModel`, `callCollection`, `callArraybuffer` and `callBlob`. Generated
 services include typed methods for every callable. See [Code generation](code-generation.html).
 
+`callEntities` returns only the first page of a function that returns a collection. To follow
+the server's next links, use `callAll` and `callMany`, the function counterparts of `fetchAll`
+and `fetchMany`. They emit `{ entities, annots }`, and every page keeps the parameters, the query
+and the request options:
+
+```typescript
+const trips = russell.function<{ userName: string }, Trip>(
+  'Microsoft.OData.SampleService.Models.TripPin.GetFriendsTrips',
+);
+
+// Every trip: paging set on the resource is removed first
+const { entities: all } = await firstValueFrom(trips.callAll({ userName: 'ronaldmundy' }));
+
+// At most 10 trips
+const { entities: ten } = await firstValueFrom(trips.callMany(10, { userName: 'ronaldmundy' }));
+```
+
 ## Singletons
 
 ```typescript

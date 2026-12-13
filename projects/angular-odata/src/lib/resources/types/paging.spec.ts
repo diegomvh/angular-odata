@@ -436,3 +436,97 @@ describe('fetchPages with a limit', () => {
     expect(result.annots.nextLink).toBeUndefined();
   });
 });
+
+describe('ODataFunctionResource paging', () => {
+  const ITEMS = Array.from({ length: 5 }, (_, i) => ({
+    '@odata.etag': `W/"e${i}"`,
+    UserName: `u${i}`,
+  }));
+
+  // A function returning pages of 2 entities with skiptoken next links without `$top`.
+  function setupFunction() {
+    const { api } = setup();
+    const requests: string[] = [];
+    const headers: (string | null)[] = [];
+    api.requester = (req: ODataRequest<any>) => {
+      requests.push(decodeURIComponent(req.pathWithParams));
+      headers.push(req.headers.get('X-Test'));
+      const token = req.params.get('$skiptoken');
+      const start = token !== null ? Number(token.slice(1)) : 0;
+      const top = req.params.has('$top') ? Number(req.params.get('$top')) : Infinity;
+      const value = ITEMS.slice(start, start + Math.min(2, top));
+      const next = start + value.length;
+      const body: { [name: string]: any } = { value };
+      if (start === 0) body['@odata.count'] = ITEMS.length;
+      if (next < ITEMS.length && top > value.length)
+        body['@odata.nextLink'] = `${ROOT}${req.path}?$skiptoken=k${next}`;
+      return of(new HttpResponse({ body, status: 200 }));
+    };
+    const find = api.entitySet<any>('People').function<{ q: string }, any>('NS.Find');
+    return { find, requests, headers };
+  }
+
+  it('should follow every next link with callAll', async () => {
+    const { find, requests } = setupFunction();
+    const [result] = await emissions(find.callAll({ q: 'a' }, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(ITEMS.map((i) => i.UserName));
+    expect(requests).toEqual([
+      "People/NS.Find(q='a')",
+      "People/NS.Find(q='a')?$skiptoken=k2",
+      "People/NS.Find(q='a')?$skiptoken=k4",
+    ]);
+    expect(result.annots.count).toBe(ITEMS.length);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+
+  it('should keep the entity etags of every page with callAll', async () => {
+    const { find } = setupFunction();
+    const [result] = await emissions(find.callAll({ q: 'a' }, { fetchPolicy: 'network-only' }));
+    expect(result.entities.map((e: any) => e['@odata.etag'])).toEqual(
+      ITEMS.map((i) => i['@odata.etag']),
+    );
+  });
+
+  it('should keep aliased parameters, the query and the request options on every page', async () => {
+    const { find, requests, headers } = setupFunction();
+    find.query((q) => {
+      q.filter({ UserName: { ne: 'x' } });
+      q.top(1);
+    });
+    await emissions(
+      find.callAll(
+        { q: 'a' },
+        { alias: true, fetchPolicy: 'network-only', headers: { 'X-Test': 'yes' } },
+      ),
+    );
+    expect(requests).toEqual([
+      "People/NS.Find(q=@q)?@q='a'&$filter=UserName ne 'x'",
+      "People/NS.Find(q=@q)?@q='a'&$skiptoken=k2&$filter=UserName ne 'x'",
+      "People/NS.Find(q=@q)?@q='a'&$skiptoken=k4&$filter=UserName ne 'x'",
+    ]);
+    expect(headers).toEqual(['yes', 'yes', 'yes']);
+  });
+
+  it('should emit the cached and the network result once each with cache-and-network', async () => {
+    const { find, requests } = setupFunction();
+    await emissions(find.callAll({ q: 'a' }, { fetchPolicy: 'network-only' }));
+
+    requests.length = 0;
+    const results = await emissions(find.callAll({ q: 'a' }, { fetchPolicy: 'cache-and-network' }));
+    expect(results.length).toBe(2);
+    expect(names(results[0])).toEqual(ITEMS.map((i) => i.UserName));
+    expect(names(results[1])).toEqual(ITEMS.map((i) => i.UserName));
+    expect(requests.length).toBe(3);
+  });
+
+  it('should stop at the limit with callMany', async () => {
+    const { find, requests } = setupFunction();
+    const [result] = await emissions(find.callMany(3, { q: 'a' }, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual([
+      "People/NS.Find(q='a')?$top=3",
+      "People/NS.Find(q='a')?$skiptoken=k2",
+    ]);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+});
