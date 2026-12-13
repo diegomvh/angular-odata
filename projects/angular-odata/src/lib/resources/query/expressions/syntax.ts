@@ -824,7 +824,7 @@ export class Transformations<T> {
   }
 
   skip(value: number, normalize: Normalize = 'none') {
-    return new Function<T>('top', [value], normalize);
+    return new Function<T>('skip', [value], normalize);
   }
 
   top(value: number, normalize: Normalize = 'none') {
@@ -832,7 +832,7 @@ export class Transformations<T> {
   }
 
   orderby(value: any, normalize: Normalize = 'none') {
-    return new Function<T>('filter', [value], normalize);
+    return new Function<T>('orderby', [value], normalize);
   }
 }
 
