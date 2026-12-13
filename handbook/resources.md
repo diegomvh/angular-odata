@@ -28,7 +28,7 @@ const count = await firstValueFrom(airports.count().fetch());
 // GET Airports?$top=1
 const { entity: first } = await firstValueFrom(airports.fetchOne());
 
-// Fetch pages until there are at least 4 airports
+// GET Airports?$top=4, then follow next links until 4 airports are collected
 const { entities: four } = await firstValueFrom(airports.fetchMany(4));
 
 // Follow every next link and return all the airports
@@ -37,6 +37,15 @@ const { entities: all } = await firstValueFrom(airports.fetchAll());
 
 `fetch()` emits `{ entities, annots }`. `annots` holds the annotations of the response:
 `count`, `skip` and `skiptoken` (from the next link), `etag`, and so on.
+
+`fetchMany(n)` returns at most `n` entities. It stops following next links once `n` entities
+are collected and cuts a larger response down to `n`. When a next link has no `$top`, the next
+request drops the `$top` too, so the server's continuation is followed as sent. When the last
+page is cut, `annots.nextLink` is removed. `fetchMany(0)` sends one request with `$top=0`; a
+negative or non-integer `n` fails with a `RangeError`.
+
+The merged `annots` of `fetchAll` and `fetchMany` hold the next link of the last page received
+only, so `annots.nextLink` is undefined once the collection has ended.
 
 ## Changing and copying resources
 

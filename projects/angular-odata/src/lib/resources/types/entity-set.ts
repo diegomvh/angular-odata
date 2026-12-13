@@ -138,7 +138,7 @@ export class ODataEntitySetResource<T> extends ODataResource<T> {
   ) {
     const res = this.clone();
     res.query((q) => q.paging({ top }));
-    return fetchPages(res, (r, opts) => r.fetch(opts), options);
+    return fetchPages(res, (r, opts) => r.fetch(opts), options, top);
   }
 
   fetchOne(

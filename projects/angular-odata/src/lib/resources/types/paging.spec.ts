@@ -262,3 +262,177 @@ describe('fetchPages', () => {
     });
   });
 });
+
+describe('fetchPages with a limit', () => {
+  const MANY = Array.from({ length: 10 }, (_, i) => ({ UserName: `u${i}` }));
+  type NextLink = 'skiptoken' | 'skip' | 'remaining' | 'none';
+
+  // A server with pages of `pageSize` entities. `nextLink` controls how it builds the next link:
+  // with a `$skiptoken` or a `$skip` (both without `$top`), with the remaining `$top`, or not at all.
+  function serve(
+    api: ODataApi,
+    {
+      nextLink,
+      pageSize = 2,
+      ignoreTop = false,
+    }: { nextLink: NextLink; pageSize?: number; ignoreTop?: boolean },
+  ) {
+    const requests: string[] = [];
+    const headers: (string | null)[] = [];
+    api.requester = (req: ODataRequest<any>) => {
+      requests.push(decodeURIComponent(req.pathWithParams));
+      headers.push(req.headers.get('X-Test'));
+      const params = req.params;
+      const token = params.get('$skiptoken');
+      const start = token !== null ? Number(token.slice(1)) : Number(params.get('$skip') ?? 0);
+      const top = params.has('$top') && !ignoreTop ? Number(params.get('$top')) : Infinity;
+      const value = MANY.slice(start, start + Math.min(pageSize, top));
+      const next = start + value.length;
+      const body: { [name: string]: any } = { value };
+      const path = `${ROOT}${req.path}`;
+      if (next < MANY.length && top > value.length && nextLink !== 'none') {
+        body['@odata.nextLink'] =
+          nextLink === 'skiptoken'
+            ? `${path}?$skiptoken=k${next}`
+            : nextLink === 'skip'
+              ? `${path}?$skip=${next}`
+              : `${path}?$top=${top - value.length}&$skip=${next}`;
+      }
+      return of(new HttpResponse({ body, status: 200 }));
+    };
+    return { requests, headers };
+  }
+
+  function people(nextLink: NextLink, opts: { pageSize?: number; ignoreTop?: boolean } = {}) {
+    const { api } = setup();
+    return { set: api.entitySet<any>('People'), ...serve(api, { nextLink, ...opts }) };
+  }
+
+  it('should stop at the limit when the next link has a skiptoken without $top', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual(['People?$top=3', 'People?$skiptoken=k2']);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+
+  it('should stop at the limit when the next link has a $skip without $top', async () => {
+    const { set, requests } = people('skip');
+    const [result] = await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual(['People?$top=3', 'People?$skip=2']);
+  });
+
+  it('should follow the remaining $top of the next link', async () => {
+    const { set, requests } = people('remaining');
+    const [result] = await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual(['People?$top=3', 'People?$top=1&$skip=2']);
+  });
+
+  it('should collect several pages smaller than the limit', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchMany(5, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2', 'u3', 'u4']);
+    expect(requests).toEqual(['People?$top=5', 'People?$skiptoken=k2', 'People?$skiptoken=k4']);
+  });
+
+  it('should not request another page when the limit ends on a page boundary', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchMany(4, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2', 'u3']);
+    expect(requests.length).toBe(2);
+    expect(result.annots.nextLink).toBe(`${ROOT}People?$skiptoken=k4`);
+  });
+
+  it('should cut a response larger than the limit', async () => {
+    const { set, requests } = people('none', { pageSize: 10, ignoreTop: true });
+    const [result] = await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual(['People?$top=3']);
+  });
+
+  it('should remove the next link when a page with a next link is cut', async () => {
+    const { set, requests } = people('skiptoken', { pageSize: 5, ignoreTop: true });
+    const [result] = await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests.length).toBe(1);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+
+  it('should end with the collection when it is shorter than the limit', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchMany(20, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(MANY.map((p) => p.UserName));
+    expect(requests.length).toBe(5);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+
+  it('should send a single request with a limit of 0', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchMany(0, { fetchPolicy: 'network-only' }));
+    expect(result.entities).toEqual([]);
+    expect(requests).toEqual(['People?$top=0']);
+  });
+
+  it('should fail without requests when the limit is not a non-negative integer', async () => {
+    for (const top of [-1, 1.5, NaN]) {
+      const { set, requests } = people('skiptoken');
+      await expect(emissions(set.fetchMany(top))).rejects.toBeInstanceOf(RangeError);
+      expect(requests).toEqual([]);
+    }
+  });
+
+  it('should keep the query and the request options on every page', async () => {
+    const { set, requests, headers } = people('skiptoken');
+    set.query((q) => {
+      q.filter({ UserName: { ne: 'x' } });
+      q.orderBy('UserName');
+    });
+    await emissions(
+      set.fetchMany(5, { fetchPolicy: 'network-only', headers: { 'X-Test': 'yes' } }),
+    );
+    expect(requests).toEqual([
+      "People?$filter=UserName ne 'x'&$orderby=UserName&$top=5",
+      "People?$skiptoken=k2&$filter=UserName ne 'x'&$orderby=UserName",
+      "People?$skiptoken=k4&$filter=UserName ne 'x'&$orderby=UserName",
+    ]);
+    expect(headers).toEqual(['yes', 'yes', 'yes']);
+  });
+
+  it('should apply the limit to the cached and the network result with cache-and-network', async () => {
+    const { set, requests } = people('skiptoken');
+    await emissions(set.fetchMany(3, { fetchPolicy: 'network-only' }));
+
+    requests.length = 0;
+    const results = await emissions(set.fetchMany(3, { fetchPolicy: 'cache-and-network' }));
+    expect(results.map(names)).toEqual([
+      ['u0', 'u1', 'u2'],
+      ['u0', 'u1', 'u2'],
+    ]);
+    expect(requests).toEqual(['People?$top=3', 'People?$skiptoken=k2']);
+  });
+
+  it('should limit a navigation property', async () => {
+    const { api } = setup();
+    const { requests } = serve(api, { nextLink: 'skiptoken' });
+    const friends = api
+      .entitySet<any>('People')
+      .entity('russell')
+      .navigationProperty<any>('Friends');
+    const [result] = await emissions(friends.fetchMany(3, { fetchPolicy: 'network-only' }));
+    expect(names(result)).toEqual(['u0', 'u1', 'u2']);
+    expect(requests).toEqual([
+      "People('russell')/Friends?$top=3",
+      "People('russell')/Friends?$skiptoken=k2",
+    ]);
+  });
+
+  it('should keep following every next link in fetchAll', async () => {
+    const { set, requests } = people('skiptoken');
+    const [result] = await emissions(set.fetchAll({ fetchPolicy: 'network-only' }));
+    expect(result.entities.length).toBe(MANY.length);
+    expect(requests.length).toBe(5);
+    expect(result.annots.nextLink).toBeUndefined();
+  });
+});
