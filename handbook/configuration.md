@@ -35,6 +35,7 @@ Each API is described by an `ODataApiConfig` object.
 | `cacheInvalidation`                       | Successful-write invalidation: `'entity-set'` (default) or `'api'`. Overridable per request. Related expanded/navigation responses may need manual clearing. |
 | `bodyQueryOptions`                        | Query options sent in the request body (`GET /$query`) instead of the URL.                                                             |
 | `stringAsEnum`                            | Serialize enum values as plain strings. Applies to each item of a `Collection(EnumType)` property, e.g. `['Red', 'Blue']`.             |
+| `numericAsString`                         | Read `Edm.Int64` as strings to preserve exact digits. Defaults to `false`. |
 | `deleteRefBy`                             | Delete references by `'path'` or by `'id'`.                                                                                            |
 | `nonParenthesisForEmptyParameterFunction` | Call functions with no parameters without `()`.                                                                                        |
 | `jsonBatchFormat`                         | Send `$batch` requests in JSON format.                                                                                                 |
@@ -51,6 +52,33 @@ OData spelling.
 both alphabets, with or without padding, for compatibility. Typed URI literals
 include their required prefixes: `binary'AQID'` and `duration'PT1H'`.
 Zero durations serialize as `PT0S`, including empty duration objects.
+
+### Exact Int64 values
+
+By default, `Edm.Int64` is read as a JavaScript number, which can lose precision
+outside the safe integer range. Enable `numericAsString` and request string-valued
+JSON numbers from the service:
+
+```typescript
+options: {
+  numericAsString: true,
+  accept: { ieee754Compatible: true },
+}
+```
+
+In this mode, use `string` (and `string[]` for collections) in your application
+types for Int64 properties. For example, `"9007199254740993"` remains exactly that
+string on reading, writing with IEEE754 compatibility, and rendering an unquoted
+URI literal. `numericAsString` is also available in per-call `ParserOptions`.
+For entity keys, use an object such as `.entity({ Id: '9007199254740993' })`
+so the key is encoded using its schema type; a bare string key is treated as an
+`Edm.String` literal.
+
+With `ieee754Compatible: true`, Int64 JSON serialization always returns strings,
+including for numeric inputs and zero. Without it, Int64 serialization retains
+the default conversion to JavaScript numbers. No precision can be recovered
+from an already-rounded JavaScript number or from a JSON numeric token that was
+rounded by `JSON.parse`; exact values must arrive as strings.
 
 ## Example
 

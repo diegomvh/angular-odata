@@ -29,6 +29,7 @@ const toNumber = (v: any) => v && Number(v);
 const toString = (v: any) => v && v.toString();
 const toBoolean = (v: any) => v && Boolean(v);
 const toDate = (v: any) => v && new Date(v);
+const toNumericString = (v: string | number | null | undefined) => (v == null ? v : String(v));
 const deserializeFloat = (v: any) =>
   v === 'INF' ? Infinity : v === '-INF' ? -Infinity : v === 'NaN' ? NaN : v;
 const serializeFloat = (v: number): number | string =>
@@ -49,8 +50,12 @@ export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
   [EdmType.SByte]: EdmParser<number>(toNumber, toNumber, toNumber),
   //Edm.Int32 Signed 16-bit integer
   [EdmType.Int32]: EdmParser<number>(toNumber, toNumber, toNumber),
-  //Edm.Int64 Signed 16-bit integer
-  [EdmType.Int64]: EdmParser<number>(toNumber, toNumber, toNumber),
+  //Edm.Int64 Signed 64-bit integer
+  [EdmType.Int64]: EdmParser<number | string>(
+    (v: any, o) => (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: any, o) => (o?.ieee754Compatible ? toNumericString(v) : toNumber(v)),
+    (v: any) => (typeof v === 'string' ? raw(v) : toNumber(v)),
+  ),
   //Edm.Date Date without a time-zone offset
   [EdmType.Date]: EdmParser<Date>(
     (v: any) => new Date(`${v}T00:00:00.000Z`),

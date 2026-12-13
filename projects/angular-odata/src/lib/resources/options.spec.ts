@@ -17,6 +17,13 @@ describe('ODataResponseOptions', () => {
   });
 
   describe('clone', () => {
+    it('should retain the exact numeric representation when reading responses and cloning', () => {
+      const options = new ODataResponseOptions({ numericAsString: true });
+      options.setFeatures('IEEE754Compatible=true');
+      expect(options.numericAsString).toBe(true);
+      expect(options.clone().numericAsString).toBe(true);
+    });
+
     it('should return a new instance with the same version', () => {
       const options = new ODataResponseOptions({ version: '4.0' });
       const cloned = options.clone();

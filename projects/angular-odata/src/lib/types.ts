@@ -145,6 +145,8 @@ export interface ParserOptions {
   exponentialDecimals?: boolean;
   metadata?: ODataMetadataType;
   ieee754Compatible?: boolean;
+  /** Read Edm.Int64 values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   streaming?: boolean;
   stringAsEnum?: boolean;
   deleteRefBy?: 'path' | 'id';
@@ -226,6 +228,8 @@ export interface ODataApiConfigOptions {
   bodyQueryOptions?: QueryOption[];
   stringAsEnum?: boolean;
   //https://github.com/OData/WebApi/issues/1974
+  /** Read Edm.Int64 values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   //https://github.com/OData/WebApi/issues/1647
   deleteRefBy?: 'path' | 'id';
   //https://github.com/OData/AspNetCoreOData/issues/171

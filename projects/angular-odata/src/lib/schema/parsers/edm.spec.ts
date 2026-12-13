@@ -50,6 +50,41 @@ describe('EDM_PARSERS', () => {
       expect(parser.deserialize('abc', options())).toBe('abc');
     });
 
+    describe('Edm.Int64 exact values', () => {
+      const parser = EDM_PARSERS[EdmType.Int64];
+      const exact = ['9007199254740993', '9223372036854775807', '-9223372036854775808', '0'];
+      const opts = options({ numericAsString: true, ieee754Compatible: true });
+
+      it('should round trip exact Int64 strings through JSON and URL literals', () => {
+        const parsed = parser.deserialize(exact, opts);
+        expect(parsed).toEqual(exact);
+        expect(JSON.stringify(parser.serialize(parsed, opts))).toBe(JSON.stringify(exact));
+        expect(parser.encode(parsed, opts)).toEqual(exact.map((value) => raw(value)));
+      });
+
+      it('should serialize numeric and string inputs as strings with IEEE754 compatibility', () => {
+        expect(
+          parser.serialize([0, 42, -42, exact[0]], options({ ieee754Compatible: true })),
+        ).toEqual(['0', '42', '-42', exact[0]]);
+      });
+
+      it('should preserve the default numeric representation', () => {
+        expect(parser.deserialize('42', options())).toBe(42);
+        expect(parser.serialize('42', options())).toBe(42);
+        expect(parser.encode(42, options())).toBe(42);
+        expect(parser.deserialize('42', options({ numericAsString: false }))).toBe(42);
+      });
+
+      it('should render string URL inputs without converting them through Number', () => {
+        expect(parser.encode(exact[0], options())).toEqual(raw(exact[0]));
+      });
+
+      it('should preserve nullish values and stringify numeric zero in exact mode', () => {
+        expect(parser.deserialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+        expect(parser.serialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+      });
+    });
+
     it('should serialize a value to a string', () => {
       expect(parser.serialize(42, options())).toBe('42');
     });

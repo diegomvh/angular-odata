@@ -20,6 +20,8 @@ export class ODataApiOptions implements ODataApiConfigOptions {
    * Send enum as string in the request
    */
   stringAsEnum: boolean;
+  /** Read Edm.Int64 values as strings instead of JavaScript numbers. */
+  numericAsString: boolean;
   /**
    * Delete reference by path or by id
    */
@@ -111,6 +113,7 @@ export class ODataApiOptions implements ODataApiConfigOptions {
   constructor(config: ODataApiConfigOptions) {
     this.version = config.version || DEFAULT_VERSION;
     this.stringAsEnum = config.stringAsEnum || false;
+    this.numericAsString = config.numericAsString ?? false;
     this.params = config.params || {};
     this.headers = config.headers || {};
     this.withCredentials = config.withCredentials;
@@ -133,6 +136,7 @@ export class ODataApiOptions implements ODataApiConfigOptions {
     return {
       version: this.version,
       stringAsEnum: this.stringAsEnum,
+      numericAsString: this.numericAsString,
       deleteRefBy: this.deleteRefBy,
       nonParenthesisForEmptyParameterFunction: this.nonParenthesisForEmptyParameterFunction,
       ...this.accept,
