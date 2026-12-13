@@ -134,7 +134,14 @@ describe('EDM_PARSERS', () => {
     it('should serialize a duration to a string', () => {
       const parsed = parser.deserialize('PT1H', options());
       const result = parser.serialize(parsed, options());
-      expect(typeof result).toBe('string');
+      expect(result).toBe('PT1H');
+      expect(parser.encode(parsed, options())).toEqual(raw("duration'PT1H'"));
+    });
+
+    it('should round trip and encode a zero duration', () => {
+      const parsed = parser.deserialize('PT0S', options());
+      expect(parser.serialize(parsed, options())).toBe('PT0S');
+      expect(parser.encode(parsed, options())).toEqual(raw("duration'PT0S'"));
     });
   });
 
@@ -170,6 +177,16 @@ describe('EDM_PARSERS', () => {
     [EdmType.Double, EdmType.Single].forEach((type) => {
       const parser = EDM_PARSERS[type];
 
+      it(`should round trip all special floats through JSON and URL literals for ${type}`, () => {
+        const values = [Infinity, -Infinity, NaN];
+        const literals = ['INF', '-INF', 'NaN'];
+        expect(parser.deserialize(literals, options())).toEqual(values);
+        expect(JSON.stringify(parser.serialize(values, options()))).toBe('["INF","-INF","NaN"]');
+        expect(parser.encode(values, options())).toEqual(literals.map((value) => raw(value)));
+        expect(parser.serialize(1.5, options())).toBe(1.5);
+        expect(parser.encode(-1.5, options())).toEqual(raw('-1.5'));
+      });
+
       it(`should deserialize INF to Infinity for ${type}`, () => {
         expect(parser.deserialize('INF', options())).toBe(Infinity);
       });
@@ -204,7 +221,14 @@ describe('EDM_PARSERS', () => {
 
     it('should encode an array buffer as a raw value', () => {
       const buffer = new Uint8Array([1, 2, 3, 4, 5]).buffer;
-      expect(parser.encode(buffer, options())).toEqual(raw('AQIDBAU='));
+      expect(parser.encode(buffer, options())).toEqual(raw("binary'AQIDBAU='"));
+    });
+
+    it('should round trip base64url bytes through JSON and a typed URL literal', () => {
+      const buffer = parser.deserialize('-_8=', options());
+      expect(Array.from(new Uint8Array(buffer))).toEqual([251, 255]);
+      expect(JSON.stringify(parser.serialize(buffer, options()))).toBe('"-_8="');
+      expect(parser.encode(buffer, options())).toEqual(raw("binary'-_8='"));
     });
   });
 

@@ -170,8 +170,8 @@ describe('Durations', () => {
       expect(Durations.toString({ sign: 1, years: 1 })).toBe('P1Y');
     });
 
-    it('should omit zero year in output', () => {
-      expect(Durations.toString({ years: 0 })).toBe('P');
+    it('should emit a valid duration for zero years', () => {
+      expect(Durations.toString({ years: 0 })).toBe('PT0S');
     });
 
     it('should omit zero time components when no time present', () => {
@@ -184,7 +184,7 @@ describe('Durations', () => {
     });
 
     it('should handle empty duration', () => {
-      expect(Durations.toString({})).toBe('P');
+      expect(Durations.toString({})).toBe('PT0S');
     });
 
     it('should convert decimal values', () => {
@@ -193,6 +193,11 @@ describe('Durations', () => {
   });
 
   describe('roundtrip', () => {
+    it('should normalize zero durations to PT0S', () => {
+      for (const value of ['PT0S', '-PT0S', 'P0D', 'P0DT0H0M0S']) {
+        expect(Durations.toString(Durations.toDuration(value))).toBe('PT0S');
+      }
+    });
     it('should parse and convert back the same string', () => {
       const original = 'P1Y2M3W4DT5H6M7S';
       const parsed = Durations.toDuration(original);

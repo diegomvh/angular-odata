@@ -40,6 +40,18 @@ Each API is described by an `ODataApiConfig` object.
 | `jsonBatchFormat`                         | Send `$batch` requests in JSON format.                                                                                                 |
 | `relativeUrls`                            | Use relative URLs inside `$batch` requests.                                                                                            |
 
+## Primitive value formats
+
+`Edm.Single` and `Edm.Double` map the OData strings `INF`, `-INF`, and `NaN`
+to JavaScript `Infinity`, `-Infinity`, and `NaN`. Serialization writes these
+special values as JSON strings (not JSON `null`), and URI literals use their
+OData spelling.
+
+`Edm.Binary` writes padded **base64url** (`-_` rather than `+/`). Reading accepts
+both alphabets, with or without padding, for compatibility. Typed URI literals
+include their required prefixes: `binary'AQID'` and `duration'PT1H'`.
+Zero durations serialize as `PT0S`, including empty duration objects.
+
 ## Example
 
 Generated configurations can be extended with your own settings. The demo application
