@@ -91,6 +91,13 @@ describe('ODataPathSegments', () => {
     expect(pathSegments.toString()).toEqual("People('russellwhyte')");
   });
 
+  it('test set falsy numeric key', () => {
+    const pathSegments: ODataPathSegments = new ODataPathSegments();
+    pathSegments.add(PathSegment.entitySet, 'Products');
+    pathSegments.keys([0]);
+    expect(pathSegments.toString()).toEqual('Products(0)');
+  });
+
   it('test set keys', () => {
     const pathSegments: ODataPathSegments = new ODataPathSegments();
     pathSegments.add(PathSegment.entitySet, ENTITY_SET);

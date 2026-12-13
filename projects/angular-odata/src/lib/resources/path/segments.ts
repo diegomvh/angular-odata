@@ -1,6 +1,6 @@
 import { PATH_SEPARATOR } from '../../constants';
 import { Parser, ParserOptions, PathSegment } from '../../types';
-import { Objects } from '../../utils';
+import { Objects, Types } from '../../utils';
 import { buildPathAndQuery, raw } from '../query';
 import { EntityKey } from '../resource';
 import { SegmentHandler } from './handlers';
@@ -47,7 +47,7 @@ function pathSegmentsBuilder(
     ) {
       key = raw(key);
     }
-    let [path, params] = key ? buildPathAndQuery({ key, escape }) : ['', {}];
+    let [path, params] = !Types.isEmpty(key) ? buildPathAndQuery({ key, escape }) : ['', {}];
     return [segment.path + path, params];
   }
 }
