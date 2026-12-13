@@ -46,6 +46,7 @@ import {
   ODataSchemaConfig,
   ODataCache,
   ODataReferenceConfig,
+  ODataTypeDefinitionConfig,
 } from './types';
 import type { ODataMetadata } from './metadata/metadata';
 import { ODataEntityAnnotations } from './annotations';
@@ -754,6 +755,20 @@ export class ODataApi {
     return entitySet;
   }
 
+  /** Finds a type definition by qualified name, schema alias, or simple name. */
+  public findTypeDefinition(type: string): ODataTypeDefinitionConfig | undefined {
+    const definitions = this.schemas.flatMap((schema) =>
+      schema.typeDefinitions.map((definition) => ({ schema, definition })),
+    );
+    return (
+      definitions.find(
+        ({ schema, definition }) =>
+          type === `${schema.namespace}.${definition.name}` ||
+          (schema.alias !== undefined && type === `${schema.alias}.${definition.name}`),
+      ) ?? definitions.find(({ definition }) => type === definition.name)
+    )?.definition;
+  }
+
   public parserForType<T>(type: string | EdmType, bindingType?: string) {
     const key = bindingType !== undefined ? `${bindingType}/${type}` : type;
     if (this.memo.parsers.has(key)) {
@@ -764,6 +779,15 @@ export class ODataApi {
     if (this.parsers.has(type)) {
       // Edm, Base Parsers
       parser = this.parsers.get(type) as Parser<T>;
+    } else if (this.findTypeDefinition(type)) {
+      const definition = this.findTypeDefinition(type)!;
+      if (
+        !definition.underlyingType.startsWith('Edm.') ||
+        !this.parsers.has(definition.underlyingType)
+      ) {
+        throw new Error(`No EDM parser for underlying type ${definition.underlyingType} of ${type}`);
+      }
+      parser = this.parserForType<T>(definition.underlyingType);
     } else if (!type.startsWith('Edm.')) {
       // Callable, EnumType, StructuredType (ComplexType and EntityType) Parsers
       let value =

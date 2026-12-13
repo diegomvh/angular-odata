@@ -38,7 +38,7 @@ export class EntityProperty {
       type = entityType.importedName(imports)!;
       type += this.edmType.Collection ? '[]' : '';
     } else {
-      type = toTypescriptType(this.edmType.Type);
+      type = toTypescriptType(pkg.underlyingType(this.edmType.Type));
       type += this.edmType.Collection ? '[]' : '';
     }
     return type;
@@ -50,13 +50,14 @@ export class EntityProperty {
   }
 
   isGeoSpatial(): boolean {
+    const type = this.entity.getPackage().underlyingType(this.edmType.Type);
     return (
-      this.edmType.Type.startsWith('Edm.Geography') || this.edmType.Type.startsWith('Edm.Geometry')
+      type.startsWith('Edm.Geography') || type.startsWith('Edm.Geometry')
     );
   }
 
   isDuration(): boolean {
-    return this.edmType.Type.startsWith('Edm.Duration');
+    return this.entity.getPackage().underlyingType(this.edmType.Type) === 'Edm.Duration';
   }
 }
 

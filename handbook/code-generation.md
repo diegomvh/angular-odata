@@ -3,6 +3,12 @@
 The library includes Angular schematics that read a `$metadata` document and generate a
 typed client.
 
+The XML parsers accept any prefix (or a default namespace) for the standard EDMX
+and EDM namespace URIs. Bound operations use their first parameter as the binding
+parameter, whatever its name. CSDL `TypeDefinition` references are mapped to their
+underlying primitive TypeScript types in generated properties and operation
+signatures; static metadata retains the definitions and their facets.
+
 ## `apigen`
 
 ```bash

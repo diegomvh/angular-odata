@@ -17,6 +17,17 @@ class Field {
 }
 
 export class ODataMetadataParser {
+  private static readonly EDMX_NAMESPACE = 'http://docs.oasis-open.org/odata/ns/edmx';
+  private static readonly EDM_NAMESPACE = 'http://docs.oasis-open.org/odata/ns/edm';
+
+  private matchesTag(element: Element, tag: string): boolean {
+    const edmx = tag.startsWith('edmx:');
+    return (
+      element.localName === (edmx ? tag.substring(5) : tag) &&
+      element.namespaceURI ===
+        (edmx ? ODataMetadataParser.EDMX_NAMESPACE : ODataMetadataParser.EDM_NAMESPACE)
+    );
+  }
   // TAGS
   private static readonly TAG_EDMX = 'edmx:Edmx';
   private static readonly TAG_DATA_SERVICES = 'edmx:DataServices';
@@ -133,9 +144,10 @@ export class ODataMetadataParser {
       ],
     );
 
-    const dataServices: Element = this.document.documentElement.getElementsByTagName(
-      ODataMetadataParser.TAG_DATA_SERVICES,
-    )[0];
+    const dataServices = Array.from(this.document.documentElement.children).find((element) =>
+      this.matchesTag(element, ODataMetadataParser.TAG_DATA_SERVICES),
+    );
+    if (!dataServices) throw new Error('Metadata does not contain EDMX DataServices');
     const schemas = this.getObjects(dataServices, ODataMetadataParser.TAG_SCHEMA, [
       new Field(ODataMetadataParser.ATTRIBUTE_NAMESPACE, FieldType.ATTRIBUTE),
       new Field(ODataMetadataParser.ATTRIBUTE_ALIAS, FieldType.ATTRIBUTE),
@@ -154,6 +166,9 @@ export class ODataMetadataParser {
   }
 
   protected checkVersion() {
+    if (!this.matchesTag(this.document.documentElement, ODataMetadataParser.TAG_EDMX)) {
+      throw new Error('Metadata root must be EDMX Edmx');
+    }
     // check version
     const attributes: NamedNodeMap = this.document.documentElement.attributes;
     if (!attributes) {
@@ -176,7 +191,7 @@ export class ODataMetadataParser {
     for (let index = 0; index < children.length; index++) {
       const element = children.item(index);
 
-      if (!element || element.nodeName !== tag) {
+      if (!element || !this.matchesTag(element, tag)) {
         continue;
       }
 
@@ -232,7 +247,8 @@ export class ODataMetadataParser {
     const children: HTMLCollection = parentElement.children;
     let element: Element | undefined | null;
     for (let index = 0; index < children.length; index++) {
-      if (children && children.item(index)?.nodeName === tag) {
+      const child = children.item(index);
+      if (child && this.matchesTag(child, tag)) {
         if (element !== undefined && element !== null) {
           throw new Error('Expected one ' + tag);
         }
@@ -266,7 +282,7 @@ export class ODataMetadataParser {
 
     for (const field of fields) {
       if (field.fieldType === FieldType.TAG) {
-        fieldValues[field.name] = this.getFieldValueByTag(field, element);
+        fieldValues[field.name.replace(/^edmx:/, '')] = this.getFieldValueByTag(field, element);
       } else if (field.fieldType === FieldType.ATTRIBUTE) {
         fieldValues[field.name] = this.getFieldValueByAttribute(field, attributes);
       } else {
@@ -324,8 +340,11 @@ export class ODataMetadataParser {
       case ODataMetadataParser.ATTRIBUTE_VALUE:
       case ODataMetadataParser.ATTRIBUTE_MAX_LENGTH:
       case ODataMetadataParser.ATTRIBUTE_PRECISION:
-      case ODataMetadataParser.ATTRIBUTE_SCALE:
         return this.propertyValueToNumber(this.getAttributeValue(attributes, field.name));
+      case ODataMetadataParser.ATTRIBUTE_SCALE: {
+        const value = this.getAttributeValue(attributes, field.name);
+        return value === 'variable' ? value : this.propertyValueToNumber(value);
+      }
       case ODataMetadataParser.ATTRIBUTE_DATE:
         return this.propertyValueToDate(this.getAttributeValue(attributes, field.name));
       default:

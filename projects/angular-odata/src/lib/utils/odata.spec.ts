@@ -2,12 +2,13 @@ import type { ODataCallableConfig } from '../types';
 
 import { OData } from './odata';
 
-// The runtime shape of a callable is looser than ODataCallableConfig, parameters are
-// merged by name and compared on the bindingParameter, so build them through a helper.
-const callable = (name: string, parameters?: { [name: string]: any }): ODataCallableConfig =>
-  ({ name, parameters }) as ODataCallableConfig;
+const callable = (
+  name: string,
+  parameters?: ODataCallableConfig['parameters'],
+  bound?: boolean,
+): ODataCallableConfig => ({ name, parameters, ...(bound !== undefined ? { bound } : {}) });
 
-const param = (type: string) => ({ type });
+const param = (type: string) => ({ name: '', type });
 
 describe('OData', () => {
   describe('mergeCallableParameters', () => {
@@ -18,7 +19,7 @@ describe('OData', () => {
     it('should keep a single callable untouched', () => {
       const callables = [callable('GetPeople', { p: param('Edm.String') })];
       expect(OData.mergeCallableParameters(callables)).toEqual([
-        { name: 'GetPeople', parameters: { p: { type: 'Edm.String' } } },
+        { name: 'GetPeople', parameters: { p: param('Edm.String') } },
       ]);
     });
 
@@ -39,36 +40,44 @@ describe('OData', () => {
       ]);
       expect(merged.length).toBe(1);
       expect(merged[0].parameters).toEqual({
-        p1: { type: 'Edm.String' },
-        p2: { type: 'Edm.Int32' },
-        p3: { type: 'Edm.Boolean' },
+        p1: param('Edm.String'),
+        p2: param('Edm.Int32'),
+        p3: param('Edm.Boolean'),
       });
     });
 
     it('should not merge callables bound to a different entity', () => {
       const merged = OData.mergeCallableParameters([
-        callable('GetPeople', { bindingParameter: { Id: param('Edm.Int32') } }),
-        callable('GetPeople', { bindingParameter: { Id: param('Edm.String') } }),
+        callable('GetPeople', { people: param('Test.Person') }, true),
+        callable('GetPeople', { people: param('Test.Place') }, true),
       ]);
       expect(merged.length).toBe(2);
     });
 
     it('should merge callables bound to the same entity', () => {
       const merged = OData.mergeCallableParameters([
-        callable('GetPeople', {
-          bindingParameter: { Id: param('Edm.Int32') },
-          p1: param('Edm.String'),
-        }),
-        callable('GetPeople', {
-          bindingParameter: { Id: param('Edm.Int32') },
-          p2: param('Edm.Int32'),
-        }),
+        callable(
+          'GetPeople',
+          {
+            people: param('Test.Person'),
+            p1: param('Edm.String'),
+          },
+          true,
+        ),
+        callable(
+          'GetPeople',
+          {
+            source: param('Test.Person'),
+            p2: param('Edm.Int32'),
+          },
+          true,
+        ),
       ]);
       expect(merged.length).toBe(1);
       expect(merged[0].parameters).toEqual({
-        bindingParameter: { Id: { type: 'Edm.Int32' } },
-        p1: { type: 'Edm.String' },
-        p2: { type: 'Edm.Int32' },
+        people: param('Test.Person'),
+        p1: param('Edm.String'),
+        p2: param('Edm.Int32'),
       });
     });
 
@@ -78,7 +87,16 @@ describe('OData', () => {
         callable('GetPeople', { p: param('Edm.String') }),
       ]);
       expect(merged.length).toBe(1);
-      expect(merged[0].parameters).toEqual({ p: { type: 'Edm.String' } });
+      expect(merged[0].parameters).toEqual({ p: param('Edm.String') });
+    });
+
+    it('should keep bound and unbound operations and collection bindings separate', () => {
+      const merged = OData.mergeCallableParameters([
+        callable('Echo', { person: param('Test.Person') }, true),
+        callable('Echo', { people: { ...param('Test.Person'), collection: true } }, true),
+        callable('Echo', { bindingParameter: param('Edm.String') }),
+      ]);
+      expect(merged).toHaveLength(3);
     });
 
     it('should let a later parameter override an earlier one', () => {
@@ -87,7 +105,7 @@ describe('OData', () => {
         callable('GetPeople', { p: param('Edm.Int32') }),
       ]);
       expect(merged.length).toBe(1);
-      expect(merged[0].parameters).toEqual({ p: { type: 'Edm.Int32' } });
+      expect(merged[0].parameters).toEqual({ p: param('Edm.Int32') });
     });
   });
 });

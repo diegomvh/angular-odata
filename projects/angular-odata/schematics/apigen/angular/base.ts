@@ -4,7 +4,6 @@ import { Import } from './import';
 import { url, Source } from '@angular-devkit/schematics';
 import { Schema as ApiGenSchema } from '../schema';
 import {
-  BINDING_PARAMETER_NAME,
   CsdlCallable,
   CsdlFunction,
   CsdlParameter,
@@ -16,6 +15,13 @@ import { Export } from './export';
 import { OPTIONARL_PARAMETER } from '../../metadata/parser/csdl/csdl-annotation';
 
 export class Callable {
+  private typescriptType(type: string): string {
+    return toTypescriptType(this.pkg.underlyingType(type));
+  }
+
+  private isPrimitive(type: string): boolean {
+    return this.pkg.underlyingType(type).startsWith('Edm.');
+  }
   callables: CsdlCallable[] = [];
   constructor(
     protected pkg: Package,
@@ -26,6 +32,18 @@ export class Callable {
 
   addOverload(callable: CsdlCallable) {
     this.callables.push(callable);
+  }
+
+  /** Checks the operation name and binding type before merging overload parameters. */
+  isOverloadOf(callable: CsdlCallable): boolean {
+    const binding = this.bindingParameter();
+    const other = callable.bindingParameter();
+    return (
+      this.name() === callable.Name &&
+      this.isBound() === Boolean(callable.IsBound) &&
+      binding?.Type === other?.Type &&
+      Boolean(binding?.Collection) === Boolean(other?.Collection)
+    );
   }
 
   name() {
@@ -55,27 +73,30 @@ export class Callable {
   }
 
   bindingParameter() {
-    return this.callable.Parameter?.find((p) => p.Name === BINDING_PARAMETER_NAME);
+    return this.callable.bindingParameter();
   }
 
   parameters() {
     const parameters = this.callables.reduce((acc: CsdlParameter[], c: CsdlCallable) => {
-      for (let param of c.Parameter ?? []) {
+      for (let param of (c.Parameter ?? []).filter((p) => p !== c.bindingParameter())) {
         if (acc.some((p) => p.Name === param.Name)) continue;
         acc.push(param);
       }
       return acc;
     }, [] as CsdlParameter[]);
     const names = parameters.map((p) => p.Name);
-    const binding = parameters.find((p) => p.Name === BINDING_PARAMETER_NAME);
+    const binding = this.bindingParameter();
     const inAllCallables = names.filter(
-      (n) => n !== BINDING_PARAMETER_NAME && this.callables.every((c) => (c.Parameter ?? []).some((p) => p.Name === n))
+      (n) =>
+        this.callables.every((c) =>
+          (c.Parameter ?? []).some((p) => p !== c.bindingParameter() && p.Name === n),
+        ),
     );
     const required = parameters.filter(
-      (p) => p.Name !== BINDING_PARAMETER_NAME && inAllCallables.includes(p.Name) && !p.hasAnnotation(OPTIONARL_PARAMETER)
+      (p) => inAllCallables.includes(p.Name) && !p.hasAnnotation(OPTIONARL_PARAMETER),
     );
     const optional = parameters.filter(
-      (p) => p.Name !== BINDING_PARAMETER_NAME && (!inAllCallables.includes(p.Name) || p.hasAnnotation(OPTIONARL_PARAMETER))
+      (p) => !inAllCallables.includes(p.Name) || p.hasAnnotation(OPTIONARL_PARAMETER),
     );
     return {
       binding,
@@ -97,9 +118,9 @@ export class Callable {
     const methodName = strings.camelize(this.callable.Name);
     const { binding, required, optional } = this.parameters();
     const parameters = [...required, ...optional];
-    const bindingType = binding !== undefined ? toTypescriptType(binding.Type) : '';
+    const bindingType = binding !== undefined ? this.typescriptType(binding.Type) : '';
     const returnType = this.returnType();
-    const retType = returnType === undefined ? 'null' : toTypescriptType(returnType.Type);
+    const retType = returnType === undefined ? 'null' : this.typescriptType(returnType.Type);
     const bindingMethod = !binding?.Collection ? 'entity' : 'entities';
     const baseMethod = isFunction ? 'function' : 'action';
     const keyParameter = !binding?.Collection ? `key: EntityKey<${bindingType}>` : '';
@@ -110,7 +131,7 @@ export class Callable {
         : `{${parameters
             .map((p) => {
               const op = optional.includes(p);
-              return `${p.Name}${op ? '?' : ''}: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`;
+              return `${p.Name}${op ? '?' : ''}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`;
             })
             .join(', ')}}`;
     return `public ${methodName}(${keyParameter}) {
@@ -129,14 +150,14 @@ export class Callable {
     const responseType =
       returnType === undefined
         ? 'none'
-        : returnType?.Type.startsWith('Edm.')
+        : this.isPrimitive(returnType.Type)
           ? 'property'
         : returnType?.Collection
           ? 'entities'
             : 'entity';
-    const retType = returnType === undefined ? 'null' : toTypescriptType(returnType.Type);
+    const retType = returnType === undefined ? 'null' : this.typescriptType(returnType.Type);
 
-    const bindingType = binding !== undefined ? toTypescriptType(binding.Type) : '';
+    const bindingType = binding !== undefined ? this.typescriptType(binding.Type) : '';
     const baseMethod = isFunction ? 'callFunction' : 'callAction';
     const parametersCall =
       parameters.length === 0 ? 'null' : `{${parameters.map((p) => p.Name).join(', ')}}`;
@@ -147,16 +168,16 @@ export class Callable {
       ...args,
       ...(required.length === 0
         ? []
-        : required.map((p) => `${p.Name}: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
+        : required.map((p) => `${p.Name}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
     ];
     args = [
       ...args,
       ...(optional.length === 0
         ? []
-        : optional.map((p) => `${p.Name}?: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
+        : optional.map((p) => `${p.Name}?: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
     ];
     const optionsType =
-      returnType !== undefined && returnType.Type.startsWith('Edm.')
+      returnType !== undefined && this.isPrimitive(returnType.Type)
         ? isFunction
           ? 'ODataOptions & {alias?: boolean}'
           : 'ODataOptions'
@@ -194,16 +215,16 @@ export class Callable {
     const responseType =
       returnType === undefined
         ? 'none'
-        : returnType?.Type.startsWith('Edm.')
+        : this.isPrimitive(returnType.Type)
           ? 'property'
         : returnType?.Collection
           ? 'collection'
             : 'model';
-    const retType = returnType === undefined ? 'null' :  toTypescriptType(returnType.Type);
+    const retType = returnType === undefined ? 'null' : this.typescriptType(returnType.Type);
     const callableReturnType =
       returnType === undefined
         ? ``
-        : returnType?.Type.startsWith('Edm.')
+        : this.isPrimitive(returnType.Type)
           ? ` as Observable<${retType}>`
           : returnEnumType !== undefined
             ? ` as Observable<${returnEnumType!.importedName(imports)}>`
@@ -221,16 +242,16 @@ export class Callable {
       ...args,
       ...(required.length === 0
         ? []
-        : required.map((p) => `${p.Name}: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
+        : required.map((p) => `${p.Name}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
     ];
     args = [
       ...args,
       ...(optional.length === 0
         ? []
-        : optional.map((p) => `${p.Name}?: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
+        : optional.map((p) => `${p.Name}?: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
     ];
     const optionsType =
-      returnType !== undefined && returnType.Type.startsWith('Edm.')
+      returnType !== undefined && this.isPrimitive(returnType.Type)
         ? isFunction
           ? 'ODataOptions & {alias?: boolean}'
           : 'ODataOptions'
@@ -400,6 +421,10 @@ export class Index extends Base {
 }
 
 export class Metadata extends Base {
+  /** Returns schemas used by the package's type resolver. */
+  schemas() {
+    return this.meta.Schemas;
+  }
   constructor(
     pkg: Package,
     options: ApiGenSchema,

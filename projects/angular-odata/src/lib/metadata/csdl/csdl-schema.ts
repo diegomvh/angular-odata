@@ -99,6 +99,9 @@ export class CsdlSchema {
       alias: base?.alias ?? this.Alias,
       annotations: this.Annotations?.flatMap((t) => t.toConfig()),
       enums: this.EnumType?.map((t) => t.toConfig(base?.enums?.find((cs) => cs.name === t.Name))),
+      typeDefinitions: this.TypeDefinition?.map((t) =>
+        t.toConfig(base?.typeDefinitions?.find((cs) => cs.name === t.Name)),
+      ),
       entities: [
         ...(this.ComplexType ?? []).map((t) =>
           t.toConfig(base?.entities?.find((cs) => cs.name === t.Name)),

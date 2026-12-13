@@ -26,6 +26,24 @@ export class Package {
   functions: Callable[] = [];
   actions: Callable[] = [];
 
+  /** Resolves a CSDL type definition to its primitive type for generated signatures. */
+  underlyingType(type: string): string {
+    for (const schema of this.metadata.schemas()) {
+      const definition = schema.TypeDefinition?.find(
+        (definition) =>
+          type === `${schema.Namespace}.${definition.Name}` ||
+          (schema.Alias !== undefined && type === `${schema.Alias}.${definition.Name}`),
+      );
+      if (definition) {
+        if (!definition.UnderlyingType.startsWith('Edm.')) {
+          throw new Error(`Type definition ${type} must have an EDM underlying type`);
+        }
+        return definition.UnderlyingType;
+      }
+    }
+    return type;
+  }
+
   constructor(
     protected options: ApiGenSchema,
     meta: ODataMetadata,
@@ -127,7 +145,7 @@ export class Package {
     }
 
     this.functions = meta.functions().reduce((callables: Callable[], f: CsdlFunction) => {
-      const callable = callables.find((c) => c.name() == f.Name);
+      const callable = callables.find((c) => c.isOverloadOf(f));
       if (callable !== undefined) {
         callable.addOverload(f);
       } else {
@@ -136,7 +154,7 @@ export class Package {
       return callables;
     }, [] as Callable[]);
     this.actions = meta.actions().reduce((callables: Callable[], a: CsdlAction) => {
-      const callable = callables.find((c) => c.name() == a.Name);
+      const callable = callables.find((c) => c.isOverloadOf(a));
       if (callable !== undefined) {
         callable.addOverload(a);
       } else {
