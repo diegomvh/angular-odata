@@ -50,6 +50,41 @@ describe('EDM_PARSERS', () => {
       expect(parser.deserialize('abc', options())).toBe('abc');
     });
 
+    describe('Edm.Int64 exact values', () => {
+      const parser = EDM_PARSERS[EdmType.Int64];
+      const exact = ['9007199254740993', '9223372036854775807', '-9223372036854775808', '0'];
+      const opts = options({ numericAsString: true, ieee754Compatible: true });
+
+      it('should round trip exact Int64 strings through JSON and URL literals', () => {
+        const parsed = parser.deserialize(exact, opts);
+        expect(parsed).toEqual(exact);
+        expect(JSON.stringify(parser.serialize(parsed, opts))).toBe(JSON.stringify(exact));
+        expect(parser.encode(parsed, opts)).toEqual(exact.map((value) => raw(value)));
+      });
+
+      it('should serialize numeric and string inputs as strings with IEEE754 compatibility', () => {
+        expect(
+          parser.serialize([0, 42, -42, exact[0]], options({ ieee754Compatible: true })),
+        ).toEqual(['0', '42', '-42', exact[0]]);
+      });
+
+      it('should preserve the default numeric representation', () => {
+        expect(parser.deserialize('42', options())).toBe(42);
+        expect(parser.serialize('42', options())).toBe(42);
+        expect(parser.encode(42, options())).toBe(42);
+        expect(parser.deserialize('42', options({ numericAsString: false }))).toBe(42);
+      });
+
+      it('should render string URL inputs without converting them through Number', () => {
+        expect(parser.encode(exact[0], options())).toEqual(raw(exact[0]));
+      });
+
+      it('should preserve nullish values and stringify numeric zero in exact mode', () => {
+        expect(parser.deserialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+        expect(parser.serialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+      });
+    });
+
     it('should serialize a value to a string', () => {
       expect(parser.serialize(42, options())).toBe('42');
     });
@@ -134,12 +169,55 @@ describe('EDM_PARSERS', () => {
     it('should serialize a duration to a string', () => {
       const parsed = parser.deserialize('PT1H', options());
       const result = parser.serialize(parsed, options());
-      expect(typeof result).toBe('string');
+      expect(result).toBe('PT1H');
+      expect(parser.encode(parsed, options())).toEqual(raw("duration'PT1H'"));
+    });
+
+    it('should round trip and encode a zero duration', () => {
+      const parsed = parser.deserialize('PT0S', options());
+      expect(parser.serialize(parsed, options())).toBe('PT0S');
+      expect(parser.encode(parsed, options())).toEqual(raw("duration'PT0S'"));
     });
   });
 
   describe('Edm.Decimal', () => {
     const parser = EDM_PARSERS[EdmType.Decimal];
+
+    it('should round trip exact decimal strings without applying lossy precision or scale', () => {
+      const exact = [
+        '12345678901234567890.12345678901234567890',
+        '-0.000000000000000000123456789',
+        '1.2300',
+        '0',
+      ];
+      const opts = options({
+        numericAsString: true,
+        ieee754Compatible: true,
+        field: { type: 'Edm.Decimal', precision: 38, scale: 'variable' },
+      });
+      const parsed = parser.deserialize(exact, opts);
+      expect(parsed).toEqual(exact);
+      expect(JSON.stringify(parser.serialize(parsed, opts))).toBe(JSON.stringify(exact));
+      expect(parser.encode(parsed, opts)).toEqual(exact.map((value) => raw(value)));
+      const rounded = options({
+        ieee754Compatible: true,
+        field: { type: 'Edm.Decimal', precision: 5, scale: 2 },
+      });
+      expect(parser.serialize(exact[0], rounded)).toBe(exact[0]);
+      expect(parser.encode(exact[0], rounded)).toEqual(raw(exact[0]));
+    });
+
+    it('should serialize exact string inputs with IEEE754 compatibility even without opting in', () => {
+      const value = '1234567890.12345678901234567890';
+      expect(parser.serialize(value, options({ ieee754Compatible: true }))).toBe(value);
+      expect(parser.encode(value, options())).toEqual(raw(value));
+    });
+
+    it('should preserve nullish values and stringify numeric zero in exact mode', () => {
+      const opts = options({ numericAsString: true, ieee754Compatible: true });
+      expect(parser.deserialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+      expect(parser.serialize([null, undefined, 0], opts)).toEqual([null, undefined, '0']);
+    });
 
     it('should deserialize a decimal string', () => {
       expect(parser.deserialize('1.5', options())).toBe(1.5);
@@ -169,6 +247,16 @@ describe('EDM_PARSERS', () => {
   describe('Edm.Double and Edm.Single', () => {
     [EdmType.Double, EdmType.Single].forEach((type) => {
       const parser = EDM_PARSERS[type];
+
+      it(`should round trip all special floats through JSON and URL literals for ${type}`, () => {
+        const values = [Infinity, -Infinity, NaN];
+        const literals = ['INF', '-INF', 'NaN'];
+        expect(parser.deserialize(literals, options())).toEqual(values);
+        expect(JSON.stringify(parser.serialize(values, options()))).toBe('["INF","-INF","NaN"]');
+        expect(parser.encode(values, options())).toEqual(literals.map((value) => raw(value)));
+        expect(parser.serialize(1.5, options())).toBe(1.5);
+        expect(parser.encode(-1.5, options())).toEqual(raw('-1.5'));
+      });
 
       it(`should deserialize INF to Infinity for ${type}`, () => {
         expect(parser.deserialize('INF', options())).toBe(Infinity);
@@ -204,7 +292,14 @@ describe('EDM_PARSERS', () => {
 
     it('should encode an array buffer as a raw value', () => {
       const buffer = new Uint8Array([1, 2, 3, 4, 5]).buffer;
-      expect(parser.encode(buffer, options())).toEqual(raw('AQIDBAU='));
+      expect(parser.encode(buffer, options())).toEqual(raw("binary'AQIDBAU='"));
+    });
+
+    it('should round trip base64url bytes through JSON and a typed URL literal', () => {
+      const buffer = parser.deserialize('-_8=', options());
+      expect(Array.from(new Uint8Array(buffer))).toEqual([251, 255]);
+      expect(JSON.stringify(parser.serialize(buffer, options()))).toBe('"-_8="');
+      expect(parser.encode(buffer, options())).toEqual(raw("binary'-_8='"));
     });
   });
 

@@ -29,6 +29,11 @@ const toNumber = (v: any) => v && Number(v);
 const toString = (v: any) => v && v.toString();
 const toBoolean = (v: any) => v && Boolean(v);
 const toDate = (v: any) => v && new Date(v);
+const toNumericString = (v: string | number | null | undefined) => (v == null ? v : String(v));
+const deserializeFloat = (v: any) =>
+  v === 'INF' ? Infinity : v === '-INF' ? -Infinity : v === 'NaN' ? NaN : v;
+const serializeFloat = (v: number): number | string =>
+  v === Infinity ? 'INF' : v === -Infinity ? '-INF' : Number.isNaN(v) ? 'NaN' : v;
 
 export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
   //Edm.Guid 16-byte (128-bit) unique identifier
@@ -45,8 +50,12 @@ export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
   [EdmType.SByte]: EdmParser<number>(toNumber, toNumber, toNumber),
   //Edm.Int32 Signed 16-bit integer
   [EdmType.Int32]: EdmParser<number>(toNumber, toNumber, toNumber),
-  //Edm.Int64 Signed 16-bit integer
-  [EdmType.Int64]: EdmParser<number>(toNumber, toNumber, toNumber),
+  //Edm.Int64 Signed 64-bit integer
+  [EdmType.Int64]: EdmParser<number | string>(
+    (v: any, o) => (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: any, o) => (o?.ieee754Compatible ? toNumericString(v) : toNumber(v)),
+    (v: any) => (typeof v === 'string' ? raw(v) : toNumber(v)),
+  ),
   //Edm.Date Date without a time-zone offset
   [EdmType.Date]: EdmParser<Date>(
     (v: any) => new Date(`${v}T00:00:00.000Z`),
@@ -69,25 +78,27 @@ export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
   [EdmType.Duration]: EdmParser<Duration>(
     (v: any) => Durations.toDuration(v),
     (v: Duration) => Durations.toString(v),
-    (v: Duration) => raw(Durations.toString(v)),
+    (v: Duration) => raw(`duration'${Durations.toString(v)}'`),
   ),
   //Edm.Decimal Numeric values with fixed precision and scale
-  [EdmType.Decimal]: EdmParser<number>(
-    toNumber,
-    (v: number, o: StructuredTypeFieldOptions) => {
-      if (o.ieee754Compatible) {
-        let vstr = v.toPrecision(o.field.precision);
-        if (typeof o.field.scale === 'number') {
+  [EdmType.Decimal]: EdmParser<number | string>(
+    (v: any, o) => (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: number | string, o: StructuredTypeFieldOptions) => {
+      if (o?.ieee754Compatible) {
+        if (typeof v !== 'number') return toNumericString(v);
+        let vstr = v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale === 'number') {
           vstr = parseFloat(vstr).toFixed(o.field.scale);
         }
         return vstr;
       }
       return v;
     },
-    (v: number, o: StructuredTypeFieldOptions) => {
-      if (o.ieee754Compatible) {
-        let vstr = v.toPrecision(o.field.precision);
-        if (typeof o.field.scale === 'number') {
+    (v: number | string, o: StructuredTypeFieldOptions) => {
+      if (typeof v === 'string') return raw(v);
+      if (o?.ieee754Compatible) {
+        let vstr = v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale === 'number') {
           vstr = parseFloat(vstr).toFixed(o.field.scale);
         }
         return raw(vstr);
@@ -96,22 +107,18 @@ export const EDM_PARSERS: { [type: string]: FieldParser<any> } = {
     },
   ),
   //Edm.Double IEEE 754 binary64 floating-point number (15-17 decimal digits)
-  [EdmType.Double]: EdmParser<number>(
-    (v: any) => (v === 'INF' ? Infinity : (v as number)),
-    (v: number) => (v === Infinity ? 'INF' : v),
-    (v: number) => raw(v === Infinity ? 'INF' : v.toString()),
+  [EdmType.Double]: EdmParser<number>(deserializeFloat, serializeFloat, (v: number) =>
+    raw(serializeFloat(v).toString()),
   ),
   //Edm.Single IEEE 754 binary32 floating-point number (6-9 decimal digits)
-  [EdmType.Single]: EdmParser<number>(
-    (v: any) => (v === 'INF' ? Infinity : (v as number)),
-    (v: number) => (v === Infinity ? 'INF' : v),
-    (v: number) => raw(v === Infinity ? 'INF' : v.toString()),
+  [EdmType.Single]: EdmParser<number>(deserializeFloat, serializeFloat, (v: number) =>
+    raw(serializeFloat(v).toString()),
   ),
   //Edm.Binary Binary data
   [EdmType.Binary]: EdmParser<ArrayBuffer>(
     (v: string) => ArrayBuffers.toArrayBuffer(v),
     (v: ArrayBuffer) => ArrayBuffers.toString(v),
-    (v: ArrayBuffer) => raw(ArrayBuffers.toString(v)),
+    (v: ArrayBuffer) => raw(`binary'${ArrayBuffers.toString(v)}'`),
   ),
 };
 

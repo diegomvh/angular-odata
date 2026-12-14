@@ -85,6 +85,7 @@ describe('ODataApiOptions', () => {
       const parserOptions = new ODataApiOptions({}).parserOptions;
       expect(parserOptions.version).toBe('4.0');
       expect(parserOptions.stringAsEnum).toBe(false);
+      expect(parserOptions.numericAsString).toBe(false);
       expect(parserOptions.deleteRefBy).toBe('path');
       expect(parserOptions.nonParenthesisForEmptyParameterFunction).toBe(false);
     });
@@ -96,6 +97,12 @@ describe('ODataApiOptions', () => {
       expect(parserOptions.metadata).toBe('none');
       expect(parserOptions.ieee754Compatible).toBe(true);
       expect(parserOptions.streaming).toBe(true);
+    });
+
+    it('should pass the exact numeric representation to parsers', () => {
+      expect(new ODataApiOptions({ numericAsString: true }).parserOptions.numericAsString).toBe(
+        true,
+      );
     });
   });
 

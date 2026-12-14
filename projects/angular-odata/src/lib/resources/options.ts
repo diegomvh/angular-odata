@@ -15,6 +15,8 @@ export class ODataResponseOptions implements ResponseOptions {
   // OData
   metadata?: ODataMetadataType;
   ieee754Compatible?: boolean;
+  /** Keep the configured exact numeric representation for primitive responses. */
+  numericAsString?: boolean;
   // Location
   location?: string;
   // Cache
@@ -23,6 +25,7 @@ export class ODataResponseOptions implements ResponseOptions {
 
   constructor(config: ParserOptions) {
     this.version = config.version || DEFAULT_VERSION;
+    this.numericAsString = config.numericAsString;
   }
 
   get helper() {

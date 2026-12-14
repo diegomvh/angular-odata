@@ -33,7 +33,7 @@ export const Durations = {
     ) as Duration;
   },
   toString(v: Duration): string {
-    return [
+    const value = [
       v.sign === -1 ? '-' : '',
       'P',
       v.years ? v.years + 'Y' : '',
@@ -45,5 +45,6 @@ export const Durations = {
       v.minutes ? v.minutes + 'M' : '',
       v.seconds ? v.seconds + 'S' : '',
     ].join('');
+    return value === 'P' || value === '-P' ? 'PT0S' : value;
   },
 };

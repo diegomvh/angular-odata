@@ -4,8 +4,8 @@ const bytes = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer));
 
 describe('ArrayBuffers', () => {
   describe('toString', () => {
-    it('should encode an array buffer as base64', () => {
-      expect(ArrayBuffers.toString(new Uint8Array([0, 1, 2, 255]).buffer)).toBe('AAEC/w==');
+    it('should encode an array buffer as base64url', () => {
+      expect(ArrayBuffers.toString(new Uint8Array([0, 1, 2, 255]).buffer)).toBe('AAEC_w==');
     });
 
     it('should encode an array buffer without padding', () => {
@@ -20,6 +20,12 @@ describe('ArrayBuffers', () => {
   });
 
   describe('toArrayBuffer', () => {
+    it('should decode padded and unpadded base64url and ordinary base64', () => {
+      for (const value of ['-_8=', '-_8', '+/8=', '+/8']) {
+        expect(bytes(ArrayBuffers.toArrayBuffer(value))).toEqual([251, 255]);
+      }
+      expect(ArrayBuffers.toString(new Uint8Array([251, 255]).buffer)).toBe('-_8=');
+    });
     it('should decode a base64 string into an array buffer', () => {
       expect(bytes(ArrayBuffers.toArrayBuffer('AAEC/w=='))).toEqual([0, 1, 2, 255]);
     });

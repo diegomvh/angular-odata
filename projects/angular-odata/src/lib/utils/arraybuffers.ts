@@ -1,11 +1,14 @@
 //https://github.com/niklasvh/base64-arraybuffer
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 // Use a lookup table to find the index.
 const lookup = new Uint8Array(256);
 for (var i = 0; i < chars.length; i++) {
   lookup[chars.charCodeAt(i)] = i;
 }
+// Accept the ordinary base64 alphabet as well as base64url.
+lookup['+'.charCodeAt(0)] = 62;
+lookup['/'.charCodeAt(0)] = 63;
 
 export const ArrayBuffers = {
   toArrayBuffer(v: string): ArrayBuffer {

@@ -10,14 +10,77 @@ import {
 } from './types';
 import { raw } from './query';
 import { ODataClient } from '../client';
+import { ODataApi } from '../api';
+import { ODataRequest } from './request';
+import { ODataResponse } from './response';
 import { provideODataClient } from '../module';
 import { Person, Photo } from '../trippin.config';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpHeaders, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 
 const SERVICE_ROOT = 'https://services.odata.org/v4/TripPinServiceRW/';
 const ENTITY_SET = 'People';
+
+describe('ODataResource exact numeric values', () => {
+  ['Edm.Int64', 'Edm.Decimal'].forEach((type) => {
+    it(`should preserve ${type} entity fields, collections, primitive responses and key literals`, () => {
+      const api = new ODataApi({
+        serviceRootUrl: SERVICE_ROOT,
+        options: { numericAsString: true, accept: { ieee754Compatible: true } },
+        schemas: [
+          {
+            namespace: 'Test',
+            entities: [
+              {
+                name: 'Exact',
+                keys: [{ name: 'Id' }],
+                fields: {
+                  Id: { type },
+                  Values: { type, collection: true },
+                },
+              },
+            ],
+          },
+        ],
+      });
+      api.configure();
+      const exact = type === 'Edm.Int64' ? '9007199254740993' : '1234567890.12345678901234567890';
+      const resource = ODataEntitySetResource.factory<{ Id: string; Values: string[] }>(api, {
+        path: 'Exacts',
+        type: 'Test.Exact',
+      }).entity({ Id: exact });
+      const body = { Id: exact, Values: [exact, '0'] };
+      const request = new ODataRequest({
+        api,
+        resource,
+        method: 'PATCH',
+        body,
+        observe: 'response',
+      });
+      expect(resource.toString()).toBe(`Exacts(${exact})`);
+      expect(JSON.stringify(request.body)).toBe(JSON.stringify(body));
+      const response = new ODataResponse({
+        api,
+        resource,
+        body,
+        status: 200,
+        statusText: 'OK',
+        headers: new HttpHeaders({ 'Content-Type': 'application/json;IEEE754Compatible=true' }),
+      });
+      expect(response.entity().entity).toEqual(body);
+      const primitive = new ODataResponse({
+        api,
+        resource: resource.property<string>('Id'),
+        body: exact,
+        status: 200,
+        statusText: 'OK',
+        headers: new HttpHeaders({ 'Content-Type': 'application/json;IEEE754Compatible=true' }),
+      });
+      expect(primitive.value()).toBe(exact);
+    });
+  });
+});
 
 describe('ODataResource', () => {
   beforeEach(async () => {
