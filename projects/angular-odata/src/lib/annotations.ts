@@ -78,66 +78,31 @@ export class ODataEntityAnnotations<T> extends ODataAnnotations<T> {
   }
 
   get mediaEtag() {
-    const mediaEtag = this.helper.mediaEtag(this.annotations);
-    try {
-      return mediaEtag && decodeURIComponent(mediaEtag);
-    } catch {
-      return mediaEtag;
-    }
+    return this.helper.mediaEtag(this.annotations);
   }
 
   get metadataEtag() {
-    const metadataEtag = this.helper.metadataEtag(this.annotations);
-    try {
-      return metadataEtag && decodeURIComponent(metadataEtag);
-    } catch {
-      return metadataEtag;
-    }
+    return this.helper.metadataEtag(this.annotations);
   }
 
   get readLink() {
-    const readLink = this.helper.readLink(this.annotations);
-    try {
-      return readLink && decodeURIComponent(readLink);
-    } catch {
-      return readLink;
-    }
+    return this.helper.readLink(this.annotations);
   }
 
   get editLink() {
-    const editLink = this.helper.editLink(this.annotations);
-    try {
-      return editLink && decodeURIComponent(editLink);
-    } catch {
-      return editLink;
-    }
+    return this.helper.editLink(this.annotations);
   }
 
   get mediaReadLink() {
-    const mediaReadLink = this.helper.mediaReadLink(this.annotations);
-    try {
-      return mediaReadLink && decodeURIComponent(mediaReadLink);
-    } catch {
-      return mediaReadLink;
-    }
+    return this.helper.mediaReadLink(this.annotations);
   }
 
   get mediaEditLink() {
-    const mediaEditLink = this.helper.mediaEditLink(this.annotations);
-    try {
-      return mediaEditLink && decodeURIComponent(mediaEditLink);
-    } catch {
-      return mediaEditLink;
-    }
+    return this.helper.mediaEditLink(this.annotations);
   }
 
   get mediaContentType() {
-    const mediaContentType = this.helper.mediaContentType(this.annotations);
-    try {
-      return mediaContentType && decodeURIComponent(mediaContentType);
-    } catch {
-      return mediaContentType;
-    }
+    return this.helper.mediaContentType(this.annotations);
   }
 
   private _properties?: Map<keyof T, Map<string, any>>;
@@ -201,12 +166,7 @@ export class ODataEntitiesAnnotations<T> extends ODataAnnotations<T> {
   }
 
   get readLink() {
-    const readLink = this.helper.readLink(this.annotations);
-    try {
-      return readLink && decodeURIComponent(readLink);
-    } catch {
-      return readLink;
-    }
+    return this.helper.readLink(this.annotations);
   }
 
   get count() {
@@ -214,21 +174,11 @@ export class ODataEntitiesAnnotations<T> extends ODataAnnotations<T> {
   }
 
   get nextLink() {
-    const nextLink = this.helper.nextLink(this.annotations);
-    try {
-      return nextLink && decodeURIComponent(nextLink);
-    } catch {
-      return nextLink;
-    }
+    return this.helper.nextLink(this.annotations);
   }
 
   get deltaLink() {
-    const deltaLink = this.helper.deltaLink(this.annotations);
-    try {
-      return deltaLink && decodeURIComponent(deltaLink);
-    } catch {
-      return deltaLink;
-    }
+    return this.helper.deltaLink(this.annotations);
   }
 
   get top() {

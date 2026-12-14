@@ -40,6 +40,14 @@ describe('OData filter builder', () => {
         expect(compare1.render()).toBe("'string' eq 'string' and 'strong' ne 'string'");
       });
 
+      it("should double the ' character in string values", () => {
+        const compare1 = FilterExpression.factory<Person>(({ e, t }) =>
+          e().eq(t.Name, "O'Neil").contains(t.Name, "it's"),
+        );
+
+        expect(compare1.render()).toBe("Name eq 'O''Neil' and contains(Name, 'it''s')");
+      });
+
       it('left', () => {
         const compare1 = FilterExpression.factory<Person>(({ e }) =>
           e().eq(1, 'Id', 'left').ne(3, 'Car', 'left'),

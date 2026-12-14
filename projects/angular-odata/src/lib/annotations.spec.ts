@@ -13,39 +13,39 @@ describe('ODataEntityAnnotations', () => {
       instance = new ODataEntityAnnotations<AirPort>(helper, annots);
     });
 
-    it('should decode the read link', () => {
+    it('should keep the read link encoded', () => {
       annots.set('@odata.readLink', "Airports('KSFO%20West')");
-      expect(instance.readLink).toBe("Airports('KSFO West')");
+      expect(instance.readLink).toBe("Airports('KSFO%20West')");
     });
 
-    it('should decode the edit link', () => {
+    it('should keep an encoded slash in the edit link', () => {
       annots.set('@odata.editLink', "Airports('a%2Fb')");
-      expect(instance.editLink).toBe("Airports('a/b')");
+      expect(instance.editLink).toBe("Airports('a%2Fb')");
     });
 
-    it('should decode the media read link', () => {
+    it('should keep the media read link encoded', () => {
       annots.set('@odata.mediaReadLink', "Airports('KSFO')/Photo%20Small");
-      expect(instance.mediaReadLink).toBe("Airports('KSFO')/Photo Small");
+      expect(instance.mediaReadLink).toBe("Airports('KSFO')/Photo%20Small");
     });
 
-    it('should decode the media edit link', () => {
-      annots.set('@odata.mediaEditLink', "Airports('KSFO')%2FPhoto");
-      expect(instance.mediaEditLink).toBe("Airports('KSFO')/Photo");
+    it('should keep the media edit link encoded', () => {
+      annots.set('@odata.mediaEditLink', "Airports('a%2Fb')/Photo");
+      expect(instance.mediaEditLink).toBe("Airports('a%2Fb')/Photo");
     });
 
-    it('should decode the media content type', () => {
-      annots.set('@odata.mediaContentType', 'image%2Fjpeg');
+    it('should return the media content type as the server sent it', () => {
+      annots.set('@odata.mediaContentType', 'image/jpeg');
       expect(instance.mediaContentType).toBe('image/jpeg');
     });
 
-    it('should decode the media etag', () => {
-      annots.set('@odata.mediaEtag', 'W%2F%22123%22');
-      expect(instance.mediaEtag).toBe('W/"123"');
+    it('should return the media etag as the server sent it', () => {
+      annots.set('@odata.mediaEtag', 'W/"a%2Fb"');
+      expect(instance.mediaEtag).toBe('W/"a%2Fb"');
     });
 
-    it('should decode the metadata etag', () => {
-      annots.set('@odata.metadataEtag', 'W%2F%22abc%22');
-      expect(instance.metadataEtag).toBe('W/"abc"');
+    it('should return the metadata etag as the server sent it', () => {
+      annots.set('@odata.metadataEtag', 'W/"a%2Fb"');
+      expect(instance.metadataEtag).toBe('W/"a%2Fb"');
     });
 
     it('should return the etag as the server sent it', () => {
@@ -58,20 +58,13 @@ describe('ODataEntityAnnotations', () => {
       expect(instance.id).toBe("Airports('a%2Fb')");
     });
 
-    it('should keep already decoded values unchanged', () => {
+    it('should keep unencoded values unchanged', () => {
       annots.set('@odata.readLink', "Airports('KSFO')");
       annots.set('@odata.editLink', "Airports('KSFO')");
       annots.set('@odata.mediaContentType', 'image/jpeg');
       expect(instance.readLink).toBe("Airports('KSFO')");
       expect(instance.editLink).toBe("Airports('KSFO')");
       expect(instance.mediaContentType).toBe('image/jpeg');
-    });
-
-    it('should decode values only once', () => {
-      annots.set('@odata.readLink', "Airports('a%2520b')");
-      annots.set('@odata.mediaEtag', 'W%2F%22a%2520b%22');
-      expect(instance.readLink).toBe("Airports('a%20b')");
-      expect(instance.mediaEtag).toBe('W/"a%20b"');
     });
 
     it('should return undefined for missing annotations', () => {
@@ -86,38 +79,38 @@ describe('ODataEntityAnnotations', () => {
       expect(instance.mediaContentType).toBeUndefined();
     });
 
-    it('should decode annotations taken from the response with update', () => {
+    it('should keep annotations taken from the response with update', () => {
       instance.update({
         '@odata.editLink': "Airports('KSFO%20West')",
-        '@odata.mediaContentType': 'image%2Fpng',
+        '@odata.mediaContentType': 'image/png',
         Name: 'San Francisco%20International',
       });
-      expect(instance.editLink).toBe("Airports('KSFO West')");
+      expect(instance.editLink).toBe("Airports('KSFO%20West')");
       expect(instance.mediaContentType).toBe('image/png');
     });
 
-    it('should keep decoding after clone and union', () => {
+    it('should keep links encoded after clone and union', () => {
       annots.set('@odata.readLink', "Airports('a%20b')");
       const other = new ODataEntityAnnotations<AirPort>(
         ODataHelper[VERSION_4_0],
         new Map([['@odata.editLink', "Airports('c%2Fd')"]]),
       );
       const union = instance.clone().union(other);
-      expect(union.readLink).toBe("Airports('a b')");
-      expect(union.editLink).toBe("Airports('c/d')");
+      expect(union.readLink).toBe("Airports('a%20b')");
+      expect(union.editLink).toBe("Airports('c%2Fd')");
     });
 
-    it('should decode the annotations of a property', () => {
+    it('should keep the annotations of a property', () => {
       instance.update({
         'Photo@odata.mediaReadLink': "Airports('KSFO')/Photo%20Small",
-        'Photo@odata.mediaContentType': 'image%2Fjpeg',
+        'Photo@odata.mediaContentType': 'image/jpeg',
         'Gates@odata.nextLink': "Airports('KSFO')/Gates?%24skip=10",
       });
       const photo = instance.property('Photo' as keyof AirPort, 'single');
-      expect(photo.mediaReadLink).toBe("Airports('KSFO')/Photo Small");
+      expect(photo.mediaReadLink).toBe("Airports('KSFO')/Photo%20Small");
       expect(photo.mediaContentType).toBe('image/jpeg');
       const gates = instance.property<any>('Gates' as keyof AirPort, 'collection');
-      expect(gates.nextLink).toBe("Airports('KSFO')/Gates?$skip=10");
+      expect(gates.nextLink).toBe("Airports('KSFO')/Gates?%24skip=10");
       expect(gates.skip).toBe(10);
     });
   });
@@ -175,29 +168,20 @@ describe('ODataEntitiesAnnotations', () => {
       expect(instance.skiptoken).toBeUndefined();
     });
 
-    it('should decode the next link', () => {
-      annots.set('@odata.nextLink', "https://example.test/Airports?%24filter=Name%20eq%20'a%2Fb'");
-      expect(instance.nextLink).toBe("https://example.test/Airports?$filter=Name eq 'a/b'");
+    it('should keep the next link encoded', () => {
+      const nextLink = "https://example.test/Airports?%24filter=Name%20eq%20'a%2Fb%26c'";
+      annots.set('@odata.nextLink', nextLink);
+      expect(instance.nextLink).toBe(nextLink);
     });
 
-    it('should decode the read link', () => {
-      annots.set('@odata.readLink', 'https://example.test/Airports%2FActive');
-      expect(instance.readLink).toBe('https://example.test/Airports/Active');
+    it('should keep the read link encoded', () => {
+      annots.set('@odata.readLink', "https://example.test/Airports('a%2Fb')");
+      expect(instance.readLink).toBe("https://example.test/Airports('a%2Fb')");
     });
 
-    it('should decode the delta link', () => {
+    it('should keep an encoded plus in the delta link', () => {
       annots.set('@odata.deltaLink', 'https://example.test/Airports?%24deltatoken=a%2Bb');
-      expect(instance.deltaLink).toBe('https://example.test/Airports?$deltatoken=a+b');
-    });
-
-    it('should decode links only once', () => {
-      annots.set(
-        '@odata.nextLink',
-        'https://example.test/Airports?$filter=Name%20eq%20%27100%2525%27',
-      );
-      annots.set('@odata.deltaLink', 'https://example.test/Airports?$deltatoken=a%252Bb');
-      expect(instance.nextLink).toBe("https://example.test/Airports?$filter=Name eq '100%25'");
-      expect(instance.deltaLink).toBe('https://example.test/Airports?$deltatoken=a%2Bb');
+      expect(instance.deltaLink).toBe('https://example.test/Airports?%24deltatoken=a%2Bb');
     });
 
     it('should return undefined for missing annotations', () => {
@@ -226,31 +210,31 @@ describe('ODataEntitiesAnnotations', () => {
       expect(instance.skip).toBe(10);
     });
 
-    it('should decode annotations taken from the response with update', () => {
+    it('should keep annotations taken from the response with update', () => {
       instance.update({
         '@odata.count': 3,
         '@odata.nextLink': 'https://example.test/Airports?%24skip=2',
         value: [],
       });
       expect(instance.count).toBe(3);
-      expect(instance.nextLink).toBe('https://example.test/Airports?$skip=2');
+      expect(instance.nextLink).toBe('https://example.test/Airports?%24skip=2');
       expect(instance.skip).toBe(2);
     });
 
-    it('should keep decoding after clone and union', () => {
+    it('should keep links encoded after clone and union', () => {
       annots.set('@odata.nextLink', 'https://example.test/Airports?%24skip=2');
       const other = new ODataEntitiesAnnotations<AirPort>(
         ODataHelper[VERSION_4_0],
         new Map([['@odata.deltaLink', 'https://example.test/Airports?%24deltatoken=1']]),
       );
       const union = instance.clone().union(other);
-      expect(union.nextLink).toBe('https://example.test/Airports?$skip=2');
-      expect(union.deltaLink).toBe('https://example.test/Airports?$deltatoken=1');
+      expect(union.nextLink).toBe('https://example.test/Airports?%24skip=2');
+      expect(union.deltaLink).toBe('https://example.test/Airports?%24deltatoken=1');
     });
 
-    it('should share the decoded links with the entity annotations', () => {
-      annots.set('@odata.readLink', 'https://example.test/Airports%2FActive');
-      expect(instance.entity().readLink).toBe('https://example.test/Airports/Active');
+    it('should share the links with the entity annotations', () => {
+      annots.set('@odata.readLink', "https://example.test/Airports('a%2Fb')");
+      expect(instance.entity().readLink).toBe("https://example.test/Airports('a%2Fb')");
     });
   });
 
@@ -261,9 +245,9 @@ describe('ODataEntitiesAnnotations', () => {
       instance = new ODataEntitiesAnnotations<AirPort>(helper, annots);
     });
 
-    it('should decode the next link', () => {
+    it('should keep the next link encoded', () => {
       annots.set('odata.nextLink', 'https://example.test/Airports?%24skip=20');
-      expect(instance.nextLink).toBe('https://example.test/Airports?$skip=20');
+      expect(instance.nextLink).toBe('https://example.test/Airports?%24skip=20');
       expect(instance.skip).toBe(20);
     });
 
@@ -285,9 +269,9 @@ describe('ODataEntitiesAnnotations', () => {
       instance = new ODataEntitiesAnnotations<AirPort>(helper, annots);
     });
 
-    it('should decode the next link', () => {
+    it('should keep the next link encoded', () => {
       annots.set('__next', 'https://example.test/Airports?%24skip=30');
-      expect(instance.nextLink).toBe('https://example.test/Airports?$skip=30');
+      expect(instance.nextLink).toBe('https://example.test/Airports?%24skip=30');
       expect(instance.skip).toBe(30);
     });
 
