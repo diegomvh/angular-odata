@@ -49,7 +49,7 @@ export class Service extends Base {
     return [
       ...(this.edmElement.FunctionImport ?? []).map((f) => ({
         name: f.Name,
-        target: f.FunctionName,
+        target: f.Function,
       })),
       ...(this.edmElement.ActionImport ?? []).map((a) => ({ name: a.Name, target: a.Action })),
     ].filter((i) => !!i.target);

@@ -199,10 +199,10 @@ describe('ODataMetadata', () => {
   </edmx:DataServices>
 </edmx:Edmx>`).metadata();
     const container = metadata.Schemas[0].EntityContainer![0];
-    expect(container.FunctionImport![0].FunctionName).toEqual('Sample.CurrentUser');
+    expect(container.FunctionImport![0].Function).toEqual('Sample.CurrentUser');
     expect(container.ActionImport![0].Action).toEqual('Sample.Reset');
     const roundTrip = ODataMetadata.fromJson(metadata.toJson()).Schemas[0].EntityContainer![0];
-    expect(roundTrip.FunctionImport![0].FunctionName).toEqual('Sample.CurrentUser');
+    expect(roundTrip.FunctionImport![0].Function).toEqual('Sample.CurrentUser');
   });
 
   it('should create config for complex types', () => {

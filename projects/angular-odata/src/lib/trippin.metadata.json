@@ -222,7 +222,7 @@
           "FunctionImport": [
             {
               "Name": "GetNearestAirport",
-              "FunctionName": "Microsoft.OData.SampleService.Models.TripPin.GetNearestAirport",
+              "Function": "Microsoft.OData.SampleService.Models.TripPin.GetNearestAirport",
               "EntitySet": "Airports",
               "IncludeInServiceDocument": true
             }

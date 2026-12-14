@@ -132,7 +132,7 @@ export class CsdlAction extends CsdlCallable {
 
 export class CsdlFunctionImport {
   Name: string;
-  FunctionName: string;
+  Function: string;
   EntitySet?: string;
   IncludeInServiceDocument?: boolean;
 
@@ -141,21 +141,18 @@ export class CsdlFunctionImport {
     {
       Name,
       Function,
-      FunctionName,
       EntitySet,
       IncludeInServiceDocument,
     }: {
       Name: string;
       /** Qualified name of the imported function, as the CSDL `Function` attribute. */
-      Function?: string;
-      /** Same as `Function`; the name used by `toJson()`. */
-      FunctionName?: string;
+      Function: string;
       EntitySet?: string;
       IncludeInServiceDocument?: boolean;
     },
   ) {
     this.Name = Name;
-    this.FunctionName = (FunctionName ?? Function) as string;
+    this.Function = Function;
     this.EntitySet = EntitySet;
     this.IncludeInServiceDocument = IncludeInServiceDocument;
   }
@@ -163,7 +160,7 @@ export class CsdlFunctionImport {
   toJson() {
     return {
       Name: this.Name,
-      FunctionName: this.FunctionName,
+      Function: this.Function,
       EntitySet: this.EntitySet,
       IncludeInServiceDocument: this.IncludeInServiceDocument,
     };
@@ -183,6 +180,7 @@ export class CsdlActionImport {
       EntitySet,
     }: {
       Name: string;
+      /** Qualified name of the imported action, as the CSDL `Action` attribute. */
       Action: string;
       EntitySet?: string;
     },
