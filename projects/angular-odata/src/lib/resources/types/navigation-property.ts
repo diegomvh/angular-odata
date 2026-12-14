@@ -359,7 +359,12 @@ export class ODataNavigationPropertyResource<T> extends ODataResource<T> {
   ): Observable<{ entities: T[]; annots: ODataEntitiesAnnotations<T> }> {
     const res = this.clone();
     res.query((q) => q.paging({ top }));
-    return fetchPages(res, (r, opts) => r.fetch({ responseType: 'entities', ...opts }), options);
+    return fetchPages(
+      res,
+      (r, opts) => r.fetch({ responseType: 'entities', ...opts }),
+      options,
+      top,
+    );
   }
 
   fetchOne(

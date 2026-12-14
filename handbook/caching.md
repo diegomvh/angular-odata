@@ -155,6 +155,7 @@ result. With `cache-and-network` they walk the pages twice:
 
 So the observable emits once (cold or partial cache) or twice (warm cache), never with
 duplicated entities. The other policies apply to each page and emit one result.
+`fetchMany(n)` applies its limit to both passes, so they request the same pages.
 
 ### Response identity and isolation
 

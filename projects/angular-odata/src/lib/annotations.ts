@@ -186,6 +186,16 @@ export class ODataEntitiesAnnotations<T> extends ODataAnnotations<T> {
     return new ODataEntitiesAnnotations<any>(this.helper, new Map(this.annotations), this.context);
   }
 
+  /**
+   * Copy of the annotations without the next link.
+   * @returns The annotations without the next link
+   */
+  withoutNextLink(): ODataEntitiesAnnotations<T> {
+    const annotations = new Map(this.annotations);
+    annotations.delete(this.helper.ODATA_NEXTLINK);
+    return new ODataEntitiesAnnotations<T>(this.helper, annotations, this.context);
+  }
+
   data(data: { [name: string]: any }) {
     return this.helper.entities(data);
   }
