@@ -17,6 +17,8 @@ import { OPTIONARL_PARAMETER } from '../../metadata/parser/csdl/csdl-annotation'
 
 export class Callable {
   callables: CsdlCallable[] = [];
+  /** Name of the `FunctionImport` / `ActionImport` exposing an unbound callable. */
+  importName?: string;
   constructor(
     protected pkg: Package,
     protected callable: CsdlCallable,
@@ -34,6 +36,11 @@ export class Callable {
 
   isBound() {
     return this.callable.IsBound ?? false;
+  }
+
+  /** Exposes an unbound callable through the entity container import with the given name. */
+  setImportName(name: string) {
+    this.importName = name;
   }
 
   importTypes() {
@@ -102,8 +109,9 @@ export class Callable {
     const retType = returnType === undefined ? 'null' : toTypescriptType(returnType.Type);
     const bindingMethod = !binding?.Collection ? 'entity' : 'entities';
     const baseMethod = isFunction ? 'function' : 'action';
-    const keyParameter = !binding?.Collection ? `key: EntityKey<${bindingType}>` : '';
-    const key = !binding?.Collection ? `key` : '';
+    const keyed = binding !== undefined && !binding.Collection;
+    const keyParameter = keyed ? `key: EntityKey<${bindingType}>` : '';
+    const key = keyed ? `key` : '';
     const parametersType =
       parameters.length === 0
         ? 'null'
@@ -113,6 +121,12 @@ export class Callable {
               return `${p.Name}${op ? '?' : ''}: ${toTypescriptType(p.Type)}${p.Collection ? '[]' : ''}`;
             })
             .join(', ')}}`;
+    if (binding === undefined) {
+      // Unbound callables are addressed by their entity container import name.
+      return `public ${methodName}() {
+    return this.api.${baseMethod}<${parametersType}, ${retType}>('${this.importName ?? this.callable.Name}');
+  }`;
+    }
     return `public ${methodName}(${keyParameter}) {
     return this.${bindingMethod}(${key}).${baseMethod}<${parametersType}, ${retType}>('${this.fullName()}');
   }`;
@@ -142,7 +156,8 @@ export class Callable {
       parameters.length === 0 ? 'null' : `{${parameters.map((p) => p.Name).join(', ')}}`;
 
     // Method arguments
-    let args = !binding?.Collection ? [`key: EntityKey<${bindingType}>`] : [];
+    const keyed = binding !== undefined && !binding.Collection;
+    let args = keyed ? [`key: EntityKey<${bindingType}>`] : [];
     args = [
       ...args,
       ...(required.length === 0
@@ -166,7 +181,7 @@ export class Callable {
     args.push(`options?: ${optionsType}`);
 
     // Key parameter
-    const key = !binding?.Collection ? `key` : '';
+    const key = keyed ? `key` : '';
 
     // Render
     return `public call${methodName}(${args.join(', ')}) {

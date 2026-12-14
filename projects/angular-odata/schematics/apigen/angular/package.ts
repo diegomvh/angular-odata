@@ -152,6 +152,16 @@ export class Package {
       s.addCallables(
         this.actions.filter((f) => f.isBound() && f.bindingParameter()?.Type === s.entityType()),
       );
+      // Unbound functions and actions are callable through the entity container's imports.
+      for (const { name, target } of s.callableImports()) {
+        const callable = [...this.functions, ...this.actions].find(
+          (c) => !c.isBound() && c.fullName() === target,
+        );
+        if (callable !== undefined) {
+          callable.setImportName(name);
+          s.addCallable(callable);
+        }
+      }
     });
     this.models.forEach((m: Model) => {
       m.addCallables(

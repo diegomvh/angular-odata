@@ -155,18 +155,22 @@ export class CsdlFunctionImport {
     private container: CsdlEntityContainer,
     {
       Name,
+      Function,
       FunctionName,
       EntitySet,
       IncludeInServiceDocument,
     }: {
       Name: string;
-      FunctionName: string;
+      /** Qualified name of the imported function, as the CSDL `Function` attribute. */
+      Function?: string;
+      /** Same as `Function`; the name used by `toJson()`. */
+      FunctionName?: string;
       EntitySet?: string;
       IncludeInServiceDocument?: boolean;
     },
   ) {
     this.Name = Name;
-    this.FunctionName = FunctionName;
+    this.FunctionName = (FunctionName ?? Function) as string;
     this.EntitySet = EntitySet;
     this.IncludeInServiceDocument = IncludeInServiceDocument;
   }
