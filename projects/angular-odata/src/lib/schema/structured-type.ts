@@ -33,6 +33,14 @@ export class ODataStructuredType<T> extends ODataParserSchemaElement<
   }
 
   configure({ options }: { options: ParserOptions }) {
+    for (const field of this.parser.fields({ include_navigation: false, include_parents: false })) {
+      const definition = this.api.findTypeDefinition(field.type);
+      if (definition) {
+        field.maxLength ??= definition.maxLength;
+        field.precision ??= definition.precision;
+        field.scale ??= definition.scale;
+      }
+    }
     if (this.base !== undefined) {
       this.parent = this.api.findStructuredType<any>(this.base);
       if (this.parent !== undefined) this.parent.children.push(this);

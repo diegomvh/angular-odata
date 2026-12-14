@@ -3,6 +3,7 @@ import { CsdlAnnotable } from './csdl-annotation';
 import type { CsdlEntityContainer } from './csdl-entity-container';
 import type { CsdlSchema } from './csdl-schema';
 
+/** @deprecated Use bindingParameter() to identify the first parameter of a bound operation. */
 export const BINDING_PARAMETER_NAME: string = 'bindingParameter';
 
 export class CsdlCallable {
@@ -56,6 +57,10 @@ export class CsdlCallable {
 
   name() {
     return `${this.Name}`;
+  }
+  /** Returns the first parameter of a bound operation. */
+  bindingParameter() {
+    return this.IsBound ? this.Parameter?.[0] : undefined;
   }
   namespace() {
     return `${this.schema.Namespace}`;

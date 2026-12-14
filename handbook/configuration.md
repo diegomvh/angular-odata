@@ -20,6 +20,25 @@ Each API is described by an `ODataApiConfig` object.
 | `references`            | Referenced schemas (`edmx:Reference`).                                           |
 | `models`, `collections` | Model and collection classes keyed by type name.                                 |
 
+## Metadata and type definitions
+
+XML metadata is matched by the EDMX and EDM namespace URIs, not the chosen XML
+prefixes. Prefixed and default-namespace documents are supported.
+
+Schemas can declare `typeDefinitions`, for example
+`[{ name: 'Label', underlyingType: 'Edm.String', maxLength: 40 }]`.
+Definitions loaded from `$metadata` are retained automatically. Qualified names
+and schema aliases resolve to the underlying primitive parser, including on
+collection properties and callable parameters/returns. Definitions use the same
+JavaScript representation and precision policy as their underlying EDM type.
+Facets are retained in configuration; `maxLength`, `precision`, and `scale`
+are inherited by structured properties unless overridden on the property.
+
+For bound callables (`bound: true`), the first entry in `parameters` is the
+binding parameter, regardless of its name, and is omitted from request parameters.
+Static configurations must preserve that order. Unbound parameters named
+`bindingParameter` are ordinary call parameters.
+
 ## `options`
 
 | Option                                    | Description                                                                                                                            |

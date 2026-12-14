@@ -46,7 +46,7 @@ export class ModelField {
         type = `${model!.importedName(imports)}<${entityType!.importedName(imports)}>`;
       }
     } else {
-      type = toTypescriptType(this.edmType.Type);
+      type = toTypescriptType(pkg.underlyingType(this.edmType.Type));
       type += this.edmType.Collection ? '[]' : '';
     }
     return type;
@@ -123,13 +123,14 @@ export class ModelField {
   }
 
   isGeoSpatial(): boolean {
+    const type = this.model.getPackage().underlyingType(this.edmType.Type);
     return (
-      this.edmType.Type.startsWith('Edm.Geography') || this.edmType.Type.startsWith('Edm.Geometry')
+      type.startsWith('Edm.Geography') || type.startsWith('Edm.Geometry')
     );
   }
 
   isDuration(): boolean {
-    return this.edmType.Type.startsWith('Edm.Duration');
+    return this.model.getPackage().underlyingType(this.edmType.Type) === 'Edm.Duration';
   }
 }
 

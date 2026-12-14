@@ -1,4 +1,3 @@
-import { CALLABLE_BINDING_PARAMETER } from '../../constants';
 import {
   ODataCallableConfig,
   NONE_PARSER,
@@ -84,6 +83,7 @@ export class ODataCallableParser<R> implements Parser<R> {
   name: string;
   namespace: string;
   alias?: string;
+  bound: boolean;
   return?: { type: string; collection?: boolean };
   parser: Parser<any>;
   parameters: ODataParameterParser<any>[];
@@ -93,6 +93,7 @@ export class ODataCallableParser<R> implements Parser<R> {
     this.name = config.name;
     this.namespace = namespace;
     this.alias = alias;
+    this.bound = config.bound ?? false;
     this.return = config.return;
     this.parser = NONE_PARSER;
     this.parameters = Object.entries(config.parameters || []).map(
@@ -116,7 +117,7 @@ export class ODataCallableParser<R> implements Parser<R> {
   serialize(params: any, options?: ParserOptions): any {
     const parserOptions = { ...this.parserOptions, ...options };
     const parameters = this.parameters
-      .filter((p) => p.name !== CALLABLE_BINDING_PARAMETER)
+      .filter((p) => p !== this.binding())
       .filter((p) => p.name in params && params[p.name] !== undefined);
     return parameters.reduce(
       (acc, p) => ({
@@ -131,7 +132,7 @@ export class ODataCallableParser<R> implements Parser<R> {
   encode(params: any, options?: ParserOptions): any {
     const parserOptions = { ...this.parserOptions, ...options };
     const parameters = this.parameters
-      .filter((p) => p.name !== CALLABLE_BINDING_PARAMETER)
+      .filter((p) => p !== this.binding())
       .filter((p) => p.name in params && params[p.name] !== undefined);
     return parameters.reduce(
       (acc, p) => ({
@@ -155,7 +156,7 @@ export class ODataCallableParser<R> implements Parser<R> {
   }
 
   binding() {
-    return this.parameters.find((p) => p.name === CALLABLE_BINDING_PARAMETER);
+    return this.bound ? this.parameters[0] : undefined;
   }
 
   returnType() {

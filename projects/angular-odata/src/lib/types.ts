@@ -285,9 +285,21 @@ export type ODataSchemaConfig = {
   alias?: string;
   annotations?: ODataAnnotationConfig[];
   enums?: ODataEnumTypeConfig[];
+  typeDefinitions?: ODataTypeDefinitionConfig[];
   entities?: ODataStructuredTypeConfig[];
   callables?: ODataCallableConfig[];
   containers?: ODataEntityContainerConfig[];
+};
+
+export type ODataTypeDefinitionConfig = {
+  name: string;
+  underlyingType: string;
+  maxLength?: number;
+  precision?: number;
+  scale?: number | 'variable';
+  unicode?: boolean;
+  srid?: string;
+  annotations?: ODataAnnotationConfig[];
 };
 
 export type ODataEntityContainerConfig = {

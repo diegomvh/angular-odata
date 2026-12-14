@@ -1,5 +1,10 @@
 import { ODataApi } from '../api';
-import { ParserOptions, ODataSchemaConfig, ODataStructuredTypeConfig } from '../types';
+import {
+  ParserOptions,
+  ODataSchemaConfig,
+  ODataStructuredTypeConfig,
+  ODataTypeDefinitionConfig,
+} from '../types';
 import { OData } from '../utils/odata';
 import { ODataAnnotatable } from './annotation';
 import { ODataCallable } from './callable';
@@ -14,6 +19,7 @@ export class ODataSchema extends ODataAnnotatable {
   namespace: string;
   alias?: string;
   enums: ODataEnumType<any>[];
+  typeDefinitions: ODataTypeDefinitionConfig[];
   entities: ODataStructuredType<any>[];
   callables: ODataCallable<any>[];
   containers: ODataEntityContainer[];
@@ -23,6 +29,7 @@ export class ODataSchema extends ODataAnnotatable {
     this.api = api;
     this.namespace = config.namespace;
     this.alias = config.alias;
+    this.typeDefinitions = config.typeDefinitions ?? [];
     this.enums = (config.enums ?? []).map((config) => new ODataEnumType(config, this));
     this.entities = (config.entities ?? []).map((config) => new ODataStructuredType(config, this));
     this.callables = OData.mergeCallableParameters(config.callables ?? []).map(

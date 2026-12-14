@@ -2,6 +2,7 @@ import { CsdlAnnotable } from './csdl-annotation';
 import type { CsdlEntityContainer } from './csdl-entity-container';
 import type { CsdlSchema } from './csdl-schema';
 
+/** @deprecated Use bindingParameter() to identify the first parameter of a bound operation. */
 export const BINDING_PARAMETER_NAME: string = 'bindingParameter';
 
 export class CsdlCallable {
@@ -55,7 +56,7 @@ export class CsdlCallable {
 
   bindingParameter() {
     if (this.IsBound && Array.isArray(this.Parameter) && this.Parameter.length > 0) {
-      return this.Parameter.find((p) => p.Name === BINDING_PARAMETER_NAME);
+      return this.Parameter[0];
     }
     return undefined;
   }

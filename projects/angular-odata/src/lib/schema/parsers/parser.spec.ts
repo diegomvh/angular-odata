@@ -154,6 +154,7 @@ describe('ODataClient', () => {
               bound: true,
               composable: false,
               parameters: {
+                entity: { name: 'entity', type: 'ParserTesting.Testing' },
                 Notes: { name: 'Notes', type: 'Edm.String' },
                 Complexes: { name: 'Complexes', type: 'ParserTesting.Complex', collection: true },
               },

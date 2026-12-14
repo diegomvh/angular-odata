@@ -3,10 +3,17 @@ import type { CsdlSchema } from './csdl-schema';
 
 export class CsdlTypeDefinition extends CsdlAnnotable {
   public Name: string;
-  public UnderlayingType: string;
+  public UnderlyingType: string;
+  /** @deprecated Use UnderlyingType. */
+  get UnderlayingType(): string {
+    return this.UnderlyingType;
+  }
+  set UnderlayingType(value: string) {
+    this.UnderlyingType = value;
+  }
   public MaxLength?: number;
   public Precision?: number;
-  public Scale?: number;
+  public Scale?: number | 'variable';
   public Unicode?: boolean;
   public SRID?: string;
 
@@ -15,6 +22,7 @@ export class CsdlTypeDefinition extends CsdlAnnotable {
     {
       Name,
       UnderlayingType,
+      UnderlyingType,
       MaxLength,
       Precision,
       Scale,
@@ -23,10 +31,11 @@ export class CsdlTypeDefinition extends CsdlAnnotable {
       Annotation,
     }: {
       Name: string;
-      UnderlayingType: string;
+      UnderlayingType?: string;
+      UnderlyingType?: string;
       MaxLength?: number;
       Precision?: number;
-      Scale?: number;
+      Scale?: number | 'variable';
       Unicode?: boolean;
       SRID?: string;
       Annotation?: CsdlAnnotation[];
@@ -34,7 +43,9 @@ export class CsdlTypeDefinition extends CsdlAnnotable {
   ) {
     super({ Annotation });
     this.Name = Name;
-    this.UnderlayingType = UnderlayingType;
+    const underlyingType = UnderlyingType ?? UnderlayingType;
+    if (!underlyingType) throw new Error(`Type definition ${Name} requires UnderlyingType`);
+    this.UnderlyingType = underlyingType;
     this.MaxLength = MaxLength;
     this.Precision = Precision;
     this.Scale = Scale;
@@ -46,7 +57,7 @@ export class CsdlTypeDefinition extends CsdlAnnotable {
     const json: { [key: string]: any } = {
       ...super.toJson(),
       Name: this.Name,
-      UnderlayingType: this.UnderlayingType,
+      UnderlyingType: this.UnderlyingType,
     };
     if (this.MaxLength !== undefined) {
       json['MaxLength'] = this.MaxLength;
