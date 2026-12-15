@@ -64,8 +64,6 @@ export const DEFAULT_METADATA = 'minimal';
 export const DEFAULT_STRIP_METADATA = 'full';
 export const DEFAULT_FETCH_POLICY = 'network-only';
 export const DEFAULT_MAXAGE = 60; // The default max age for cache entries in seconds
-/** @deprecated Binding parameters are identified by position on bound operations. */
-export const CALLABLE_BINDING_PARAMETER = 'bindingParameter';
 export const XSSI_PREFIX = /^\)\]\}',?\n/;
 
 // URL PARTS
