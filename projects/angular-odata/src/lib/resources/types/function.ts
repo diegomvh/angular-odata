@@ -1,9 +1,10 @@
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { ODataApi } from '../../api';
+import type { ODataEntitiesAnnotations } from '../../annotations';
 import { ODataCollection } from '../../models/collection';
 import { ODataModel } from '../../models/model';
-import { PathSegment } from '../../types';
+import { PathSegment, QueryOption } from '../../types';
 import { ODataPathSegments } from '../path';
 import { ODataResource } from '../resource';
 import {
@@ -13,6 +14,7 @@ import {
   ODataPropertyOptions,
 } from './options';
 import { ODataEntities, ODataEntity, ODataProperty } from '../response';
+import { fetchPages } from './paging';
 
 export class ODataFunctionResource<P, R> extends ODataResource<R> {
   //#region Factory
@@ -96,6 +98,12 @@ export class ODataFunctionResource<P, R> extends ODataResource<R> {
     options?: ODataEntityOptions & ODataEntitiesOptions & ODataPropertyOptions,
   ): Observable<any> {
     return super.get(options);
+  }
+
+  private getEntities(
+    options: ODataOptions & { withCount?: boolean; bodyQueryOptions?: QueryOption[] },
+  ): Observable<ODataEntities<R>> {
+    return super.get({ responseType: 'entities', ...options });
   }
   //#endregion
 
@@ -250,6 +258,54 @@ export class ODataFunctionResource<P, R> extends ODataResource<R> {
         entities ? this.asCollection(entities, { annots, CollectionType }) : null,
       ),
     );
+  }
+
+  /**
+   * Execute the function and follow every next link of the returned collection.
+   * Paging set on the resource is removed first, as in `fetchAll`.
+   * @param params Parameters to be sent to the function
+   * @param alias If true, the parameters will be send using aliases
+   * @param options Options for the requests
+   * @returns All entities and the aggregated annotations
+   */
+  callAll(
+    params: P | null,
+    {
+      alias,
+      ...options
+    }: { alias?: boolean } & ODataOptions & {
+        withCount?: boolean;
+        bodyQueryOptions?: QueryOption[];
+      } = {},
+  ): Observable<{ entities: R[]; annots: ODataEntitiesAnnotations<R> }> {
+    const res = this.parameters(params, { alias });
+    res.query((q) => q.removePaging());
+    return fetchPages(res, (r, opts) => r.getEntities(opts), options);
+  }
+
+  /**
+   * Execute the function and follow the next links of the returned collection
+   * until `top` entities have been collected, as in `fetchMany`.
+   * @param top Maximum number of entities to return
+   * @param params Parameters to be sent to the function
+   * @param alias If true, the parameters will be send using aliases
+   * @param options Options for the requests
+   * @returns At most `top` entities and the aggregated annotations
+   */
+  callMany(
+    top: number,
+    params: P | null,
+    {
+      alias,
+      ...options
+    }: { alias?: boolean } & ODataOptions & {
+        withCount?: boolean;
+        bodyQueryOptions?: QueryOption[];
+      } = {},
+  ): Observable<{ entities: R[]; annots: ODataEntitiesAnnotations<R> }> {
+    const res = this.parameters(params, { alias });
+    res.query((q) => q.paging({ top }));
+    return fetchPages(res, (r, opts) => r.getEntities(opts), options, top);
   }
   //#endregion
 
