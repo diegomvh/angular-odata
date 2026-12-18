@@ -22,6 +22,10 @@ describe('ODataApiOptions', () => {
       expect(new ODataApiOptions({}).stringAsEnum).toBe(false);
     });
 
+    it('should default strictEnums to false', () => {
+      expect(new ODataApiOptions({}).strictEnums).toBe(false);
+    });
+
     it('should default params to an empty object', () => {
       expect(new ODataApiOptions({}).params).toEqual({});
     });
@@ -85,6 +89,7 @@ describe('ODataApiOptions', () => {
       const parserOptions = new ODataApiOptions({}).parserOptions;
       expect(parserOptions.version).toBe('4.0');
       expect(parserOptions.stringAsEnum).toBe(false);
+      expect(parserOptions.strictEnums).toBe(false);
       expect(parserOptions.numericAsString).toBe(false);
       expect(parserOptions.deleteRefBy).toBe('path');
       expect(parserOptions.nonParenthesisForEmptyParameterFunction).toBe(false);
@@ -103,6 +108,10 @@ describe('ODataApiOptions', () => {
       expect(new ODataApiOptions({ numericAsString: true }).parserOptions.numericAsString).toBe(
         true,
       );
+    });
+
+    it('should pass strictEnums to parsers', () => {
+      expect(new ODataApiOptions({ strictEnums: true }).parserOptions.strictEnums).toBe(true);
     });
   });
 

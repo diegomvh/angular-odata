@@ -54,6 +54,7 @@ Static configurations must preserve that order. Unbound parameters named
 | `cacheInvalidation`                       | Successful-write invalidation: `'entity-set'` (default) or `'api'`. Overridable per request. Related expanded/navigation responses may need manual clearing. |
 | `bodyQueryOptions`                        | Query options sent in the request body (`GET /$query`) instead of the URL.                                                             |
 | `stringAsEnum`                            | Serialize enum values as plain strings. Applies to each item of a `Collection(EnumType)` property, e.g. `['Red', 'Blue']`.             |
+| `strictEnums`                             | Reject enum values that are not declared by the enum type. Defaults to `false` for compatibility.                                      |
 | `numericAsString`                         | Read `Edm.Int64` and `Edm.Decimal` as strings to preserve exact digits. Defaults to `false`. |
 | `deleteRefBy`                             | Delete references by `'path'` or by `'id'`.                                                                                            |
 | `nonParenthesisForEmptyParameterFunction` | Call functions with no parameters without `()`.                                                                                        |
