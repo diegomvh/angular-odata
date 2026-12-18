@@ -15,14 +15,40 @@ signatures; static metadata retains the definitions and their facets.
 ng generate angular-odata:apigen --name=TripPin --metadata='https://services.odata.org/V4/TripPinServiceRW/$metadata'
 ```
 
-| Option           | Description                                                                                                                            |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`           | Name of the generated API. Also used for the folder and the file names. Required.                                                      |
-| `metadata`       | URL of the `$metadata` document. Required. The service root URL is derived from it.                                                    |
-| `path`           | Folder in which to create the API. Defaults to the source folder of the project.                                                       |
-| `project`        | Angular project. Defaults to the current project.                                                                                      |
-| `models`         | Generate model and collection classes. Default: `true`.                                                                                |
-| `staticMetadata` | Save the metadata to `metadata.json` and build the configuration from it, instead of fetching `$metadata` at startup. Default: `true`. |
+| Option              | Description                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`              | Name of the generated API. Also used for the folder and the file names. Required.                                                      |
+| `metadata`          | URL of the `$metadata` document. Required. The service root URL is derived from it.                                                    |
+| `path`              | Folder in which to create the API. Defaults to the source folder of the project.                                                       |
+| `project`           | Angular project. Defaults to the current project.                                                                                      |
+| `models`            | Generate model and collection classes. Default: `true`.                                                                                |
+| `staticMetadata`    | Save the metadata to `metadata.json` and build the configuration from it, instead of fetching `$metadata` at startup. Default: `true`. |
+| `nullableByDefault` | Treat omitted `Nullable` attributes on single-valued properties as nullable. Default: `false` to preserve existing generated types. |
+
+OData CSDL 4.0 defaults omitted `Nullable` to `true` for single-valued structural and navigation
+properties. Enable `nullableByDefault` to opt into this behavior. An omitted or explicitly true
+facet then generates an optional property whose value type includes `null`; explicit
+`Nullable="false"` remains required and non-nullable. The `?` marks property presence, while
+`| null` marks value nullability.
+
+```xml
+<Property Name="label" Type="Edm.String" />
+```
+
+```typescript
+// Default (legacy)
+label: string;
+
+// With nullableByDefault: true
+label?: string | null;
+```
+
+The option does not change collection types: collection nullability concerns elements, and
+omitting the facet does not make the collection itself nullable. Nullable collection-element typing
+is not changed here. Callable parameter and return types are also unchanged. See [OData CSDL 4.0
+§6.2.1 and §7.1.3](https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Attribute_Nullable)
+and [PR #107](https://github.com/diegomvh/angular-odata/pull/107), which added handling for
+explicit `Nullable="true"`.
 
 The schematic creates a folder named after the API. For TripPin, the demo application has:
 

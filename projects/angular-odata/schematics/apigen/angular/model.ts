@@ -17,10 +17,14 @@ export class ModelField {
   constructor(
     protected model: Model,
     protected edmType: CsdlProperty | CsdlNavigationProperty,
+    protected nullableByDefault: boolean,
   ) {}
 
   name() {
-    const required = !(this.edmType instanceof CsdlNavigationProperty || this.edmType.isNullable());
+    const required = !(
+      this.edmType instanceof CsdlNavigationProperty ||
+      this.edmType.isNullable(this.nullableByDefault)
+    );
     const name = this.edmType.Name;
     return name + (!required ? '?' : '');
   }
@@ -54,7 +58,7 @@ export class ModelField {
 
   type(imports: Import[] = []) {
     const type = this.baseType(imports);
-    return this.edmType.isNullable() ? `${type} | null` : type;
+    return this.edmType.isNullable(this.nullableByDefault) ? `${type} | null` : type;
   }
 
   resource(imports: Import[]) {
@@ -298,9 +302,12 @@ export class Model extends Base {
     return result;
   }
   public fields(): ModelField[] {
+    const nullableByDefault = this.options.nullableByDefault ?? false;
     return [
-      ...(this.edmType.Property ?? []).map((p) => new ModelField(this, p)),
-      ...(this.edmType.NavigationProperty ?? []).map((p) => new ModelField(this, p)),
+      ...(this.edmType.Property ?? []).map((p) => new ModelField(this, p, nullableByDefault)),
+      ...(this.edmType.NavigationProperty ?? []).map(
+        (p) => new ModelField(this, p, nullableByDefault),
+      ),
     ];
   }
   public geoFields(): ModelField[] {
