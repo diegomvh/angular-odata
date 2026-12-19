@@ -33,6 +33,11 @@
       "description": "Generate metadata.json file with the metadata content and load it at runtime.",
       "default": true
     },
+    "nullableByDefault": {
+      "type": "boolean",
+      "description": "Treat omitted Nullable attributes on single-valued properties as nullable.",
+      "default": false
+    },
     "project": {
       "type": "string",
       "description": "The name of the project.",

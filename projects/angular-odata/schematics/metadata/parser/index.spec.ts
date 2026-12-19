@@ -64,4 +64,85 @@ describe('ODataMetadataParser', () => {
       expect(JSON.stringify(metadata.toJson())).toContain('"UnderlyingType":"Edm.String"');
     });
   }
+
+  it('should generate CSDL nullability defaults only when enabled', () => {
+    const metadata = new ODataMetadataParser(`<Edmx xmlns="${edmx}" Version="4.0">
+      <DataServices>
+        <Schema xmlns="${edm}" Namespace="Test">
+          <EntityType Name="Item">
+            <Property Name="Omitted" Type="Edm.String"/>
+            <Property Name="ExplicitTrue" Type="Edm.String" Nullable="true"/>
+            <Property Name="ExplicitFalse" Type="Edm.String" Nullable="false"/>
+            <Property Name="Tags" Type="Collection(Edm.String)"/>
+            <Property Name="NullableElements" Type="Collection(Edm.String)" Nullable="true"/>
+            <NavigationProperty Name="Related" Type="Collection(Test.Target)"/>
+            <NavigationProperty Name="Owner" Type="Test.Target"/>
+          </EntityType>
+          <EntityType Name="Target"/>
+        </Schema>
+      </DataServices>
+    </Edmx>`).metadata();
+
+    const generatedProperties = (nullableByDefault?: boolean) => {
+      const pkg = new Package(
+        {
+          name: 'Test',
+          metadata: '',
+          project: '',
+          path: '',
+          models: true,
+          barrel: true,
+          staticMetadata: true,
+          ...(nullableByDefault === undefined ? {} : { nullableByDefault }),
+        },
+        metadata,
+      );
+      const entity = pkg.entities.find((e) => e.fullName() === 'Test.Item')!;
+      const model = pkg.models.find((m) => m.entityType() === 'Test.Item')!;
+      return {
+        entity: entity.properties().map((p) => `${p.name()}: ${p.type()};`),
+        model: model.fields().map((p) => `declare ${p.name()}: ${p.type()};`),
+      };
+    };
+
+    const legacy = generatedProperties();
+    expect(legacy.entity).toEqual([
+      'Omitted: string;',
+      'ExplicitTrue?: string | null;',
+      'ExplicitFalse: string;',
+      'Tags: string[];',
+      'NullableElements: string[];',
+      'Related?: Target[];',
+      'Owner?: Target;',
+    ]);
+    expect(legacy.model).toEqual([
+      'declare Omitted: string;',
+      'declare ExplicitTrue?: string | null;',
+      'declare ExplicitFalse: string;',
+      'declare Tags: string[];',
+      'declare NullableElements: string[];',
+      'declare Related?: TargetCollection<Target, TargetModel<Target>>;',
+      'declare Owner?: TargetModel<Target>;',
+    ]);
+
+    const specCompliant = generatedProperties(true);
+    expect(specCompliant.entity).toEqual([
+      'Omitted?: string | null;',
+      'ExplicitTrue?: string | null;',
+      'ExplicitFalse: string;',
+      'Tags: string[];',
+      'NullableElements: string[];',
+      'Related?: Target[];',
+      'Owner?: Target | null;',
+    ]);
+    expect(specCompliant.model).toEqual([
+      'declare Omitted?: string | null;',
+      'declare ExplicitTrue?: string | null;',
+      'declare ExplicitFalse: string;',
+      'declare Tags: string[];',
+      'declare NullableElements: string[];',
+      'declare Related?: TargetCollection<Target, TargetModel<Target>>;',
+      'declare Owner?: TargetModel<Target> | null;',
+    ]);
+  });
 });
