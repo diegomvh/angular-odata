@@ -438,7 +438,8 @@ export class ODataModelField<F> {
 
   defaults(): any {
     const meta = this.isStructuredType() ? this.options.api.optionsForType(this.type) : undefined;
-    return meta !== undefined ? meta.defaults() : this.default;
+    const defaultValue = meta !== undefined ? meta.defaults() : this.default;
+    return defaultValue !== undefined && this.collection ? [defaultValue] : defaultValue; 
   }
 
   deserialize(value: any, options?: ParserOptions): F | F[] {
