@@ -326,6 +326,17 @@ class Field {
 }
 
 export class ODataMetadataParser {
+  private static readonly EDMX_NAMESPACE &#x3D; &#x27;http://docs.oasis-open.org/odata/ns/edmx&#x27;;
+  private static readonly EDM_NAMESPACE &#x3D; &#x27;http://docs.oasis-open.org/odata/ns/edm&#x27;;
+
+  private matchesTag(element: Element, tag: string): boolean {
+    const edmx &#x3D; tag.startsWith(&#x27;edmx:&#x27;);
+    return (
+      element.localName &#x3D;&#x3D;&#x3D; (edmx ? tag.substring(5) : tag) &amp;&amp;
+      element.namespaceURI &#x3D;&#x3D;&#x3D;
+        (edmx ? ODataMetadataParser.EDMX_NAMESPACE : ODataMetadataParser.EDM_NAMESPACE)
+    );
+  }
   // TAGS
   private static readonly TAG_EDMX &#x3D; &#x27;edmx:Edmx&#x27;;
   private static readonly TAG_DATA_SERVICES &#x3D; &#x27;edmx:DataServices&#x27;;
@@ -442,9 +453,10 @@ export class ODataMetadataParser {
       ],
     );
 
-    const dataServices: Element &#x3D; this.document.documentElement.getElementsByTagName(
-      ODataMetadataParser.TAG_DATA_SERVICES,
-    )[0];
+    const dataServices &#x3D; Array.from(this.document.documentElement.children).find((element) &#x3D;&gt;
+      this.matchesTag(element, ODataMetadataParser.TAG_DATA_SERVICES),
+    );
+    if (!dataServices) throw new Error(&#x27;Metadata does not contain EDMX DataServices&#x27;);
     const schemas &#x3D; this.getObjects(dataServices, ODataMetadataParser.TAG_SCHEMA, [
       new Field(ODataMetadataParser.ATTRIBUTE_NAMESPACE, FieldType.ATTRIBUTE),
       new Field(ODataMetadataParser.ATTRIBUTE_ALIAS, FieldType.ATTRIBUTE),
@@ -463,6 +475,9 @@ export class ODataMetadataParser {
   }
 
   protected checkVersion(doc: Document) {
+    if (!this.matchesTag(doc.documentElement, ODataMetadataParser.TAG_EDMX)) {
+      throw new Error(&#x27;Metadata root must be EDMX Edmx&#x27;);
+    }
     // check version
     const attributes: NamedNodeMap &#x3D; doc.documentElement.attributes;
     if (!attributes) {
@@ -485,7 +500,7 @@ export class ODataMetadataParser {
     for (let index &#x3D; 0; index &lt; children.length; index++) {
       const element &#x3D; children.item(index);
 
-      if (!element || element.nodeName !&#x3D;&#x3D; tag) {
+      if (!element || !this.matchesTag(element, tag)) {
         continue;
       }
 
@@ -541,7 +556,8 @@ export class ODataMetadataParser {
     const children: HTMLCollection &#x3D; parentElement.children;
     let element: Element | undefined | null;
     for (let index &#x3D; 0; index &lt; children.length; index++) {
-      if (children &amp;&amp; children.item(index)?.nodeName &#x3D;&#x3D;&#x3D; tag) {
+      const child &#x3D; children.item(index);
+      if (child &amp;&amp; this.matchesTag(child, tag)) {
         if (element !&#x3D;&#x3D; undefined &amp;&amp; element !&#x3D;&#x3D; null) {
           throw new Error(&#x27;Expected one &#x27; + tag);
         }
@@ -575,7 +591,7 @@ export class ODataMetadataParser {
 
     for (const field of fields) {
       if (field.fieldType &#x3D;&#x3D;&#x3D; FieldType.TAG) {
-        fieldValues[field.name] &#x3D; this.getFieldValueByTag(field, element);
+        fieldValues[field.name.replace(/^edmx:/, &#x27;&#x27;)] &#x3D; this.getFieldValueByTag(field, element);
       } else if (field.fieldType &#x3D;&#x3D;&#x3D; FieldType.ATTRIBUTE) {
         fieldValues[field.name] &#x3D; this.getFieldValueByAttribute(field, attributes);
       } else {
@@ -633,8 +649,11 @@ export class ODataMetadataParser {
       case ODataMetadataParser.ATTRIBUTE_VALUE:
       case ODataMetadataParser.ATTRIBUTE_MAX_LENGTH:
       case ODataMetadataParser.ATTRIBUTE_PRECISION:
-      case ODataMetadataParser.ATTRIBUTE_SCALE:
         return this.propertyValueToNumber(this.getAttributeValue(attributes, field.name));
+      case ODataMetadataParser.ATTRIBUTE_SCALE: {
+        const value &#x3D; this.getAttributeValue(attributes, field.name);
+        return value &#x3D;&#x3D;&#x3D; &#x27;variable&#x27; ? value : this.propertyValueToNumber(value);
+      }
       case ODataMetadataParser.ATTRIBUTE_DATE:
         return this.propertyValueToDate(this.getAttributeValue(attributes, field.name));
       default:

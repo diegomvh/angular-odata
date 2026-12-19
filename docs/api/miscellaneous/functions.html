@@ -1633,7 +1633,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>getStringCollectionClause(lambdaParameter: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, collectionOperator: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, propName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>getStringCollectionClause(lambdaParameter: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, collectionOperator: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, propName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, escape?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
                 </td>
             </tr>
 
@@ -1699,6 +1699,18 @@
 
                                             <td>
                                                     No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>escape</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
                                             </td>
 
 
@@ -2449,7 +2461,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchPages(resource: R, fetch, options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>)</code>
+<code>fetchPages(resource: R, fetch, options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>, limit?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
                 </td>
             </tr>
 
@@ -2462,7 +2474,13 @@
 <p>Every page gets its own clone of the resource, so concurrent pages never share state.
 With <code>cache-and-network</code> (and a cache configured) the pages are walked twice:
 first from the cache (emitted only when every page is cached), then from the network.
-Every other fetch policy is applied page by page and emits one aggregated result.</p>
+Every other fetch policy is applied page by page and emits one aggregated result.
+The result holds the next link of the last page only, so it has none once the collection ends.</p>
+<p>With a <code>limit</code>, the next links are followed only until <code>limit</code> entities have been collected,
+and the result never holds more than <code>limit</code> entities. A next link without <code>$top</code> then drops
+the <code>$top</code> of the previous request instead of repeating it.
+When the last page is cut, the next link is removed from the annotations, since it no longer
+matches the end of the result.</p>
 </div>
 
                             <div class="io-description">
@@ -2533,6 +2551,24 @@ Every other fetch policy is applied page by page and emits one aggregated result
 
                                             </td>
                                         </tr>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>Maximum number of entities to collect</p>
+
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -2561,7 +2597,7 @@ Every other fetch policy is applied page by page and emits one aggregated result
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>walkPages(resource: R, fetch, options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>)</code>
+<code>walkPages(resource: R, fetch, options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>, limit?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
                 </td>
             </tr>
 
@@ -2614,6 +2650,18 @@ Every other fetch policy is applied page by page and emits one aggregated result
 
                                             <td>
                                                     No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>limit</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
                                             </td>
 
 

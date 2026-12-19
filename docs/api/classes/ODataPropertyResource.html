@@ -979,8 +979,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="297"
-                                    class="link-to-prism">projects/angular-odata/src/lib/resources/types/property.ts:297</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="302"
+                                    class="link-to-prism">projects/angular-odata/src/lib/resources/types/property.ts:302</a></div>
                         </td>
                     </tr>
 
@@ -5049,7 +5049,12 @@ export class ODataPropertyResource&lt;T&gt; extends ODataResource&lt;T&gt; {
   ): Observable&lt;{ entities: T[]; annots: ODataEntitiesAnnotations&lt;T&gt; }&gt; {
     const res &#x3D; this.clone();
     res.query((q) &#x3D;&gt; q.paging({ top }));
-    return fetchPages(res, (r, opts) &#x3D;&gt; r.fetch({ responseType: &#x27;entities&#x27;, ...opts }), options);
+    return fetchPages(
+      res,
+      (r, opts) &#x3D;&gt; r.fetch({ responseType: &#x27;entities&#x27;, ...opts }),
+      options,
+      top,
+    );
   }
 
   /**

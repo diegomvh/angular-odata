@@ -230,6 +230,13 @@
                                 </li>
                                 <li>
                                             <span class="modifier">Optional</span>
+                                        <a href="#numericAsString" 
+>
+                                            numericAsString
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
                                         <a href="#params" 
 >
                                             params
@@ -247,6 +254,13 @@
                                         <a href="#relativeUrls" 
 >
                                             relativeUrls
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#strictEnums" 
+>
+                                            strictEnums
                                         </a>
                                 </li>
                                 <li>
@@ -672,6 +686,50 @@
                         <tbody>
                                 <tr>
                                     <td class="col-md-4">
+                                        <a name="numericAsString"></a>
+                                        <span class="name "><b>numericAsString</b>
+                                            <a href="#numericAsString">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>numericAsString:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers.</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
                                         <a name="params"></a>
                                         <span class="name "><b>params</b>
                                             <a href="#params">
@@ -780,6 +838,50 @@
 
 
 
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="strictEnums"></a>
+                                        <span class="name "><b>strictEnums</b>
+                                            <a href="#strictEnums">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>strictEnums:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Reject enum values that are not declared by the enum type.</p>
+</div>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                     <table class="table table-sm table-bordered">
@@ -1086,8 +1188,12 @@ export interface ParserOptions {
   exponentialDecimals?: boolean;
   metadata?: ODataMetadataType;
   ieee754Compatible?: boolean;
+  /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   streaming?: boolean;
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
   deleteRefBy?: &#x27;path&#x27; | &#x27;id&#x27;;
   nonParenthesisForEmptyParameterFunction?: boolean;
 }
@@ -1166,6 +1272,10 @@ export interface ODataApiConfigOptions {
   cacheInvalidation?: CacheInvalidation;
   bodyQueryOptions?: QueryOption[];
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
+  /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   //https://github.com/OData/WebApi/issues/1974
   //https://github.com/OData/WebApi/issues/1647
   deleteRefBy?: &#x27;path&#x27; | &#x27;id&#x27;;
@@ -1226,9 +1336,21 @@ export type ODataSchemaConfig &#x3D; {
   alias?: string;
   annotations?: ODataAnnotationConfig[];
   enums?: ODataEnumTypeConfig[];
+  typeDefinitions?: ODataTypeDefinitionConfig[];
   entities?: ODataStructuredTypeConfig[];
   callables?: ODataCallableConfig[];
   containers?: ODataEntityContainerConfig[];
+};
+
+export type ODataTypeDefinitionConfig &#x3D; {
+  name: string;
+  underlyingType: string;
+  maxLength?: number;
+  precision?: number;
+  scale?: number | &#x27;variable&#x27;;
+  unicode?: boolean;
+  srid?: string;
+  annotations?: ODataAnnotationConfig[];
 };
 
 export type ODataEntityContainerConfig &#x3D; {

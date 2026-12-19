@@ -1168,7 +1168,7 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { PATH_SEPARATOR } from &#x27;../../constants&#x27;;
 import { Parser, ParserOptions, PathSegment } from &#x27;../../types&#x27;;
-import { Objects } from &#x27;../../utils&#x27;;
+import { Objects, Types } from &#x27;../../utils&#x27;;
 import { buildPathAndQuery, raw } from &#x27;../query&#x27;;
 import { EntityKey } from &#x27;../resource&#x27;;
 import { SegmentHandler } from &#x27;./handlers&#x27;;
@@ -1215,7 +1215,7 @@ function pathSegmentsBuilder(
     ) {
       key &#x3D; raw(key);
     }
-    let [path, params] &#x3D; key ? buildPathAndQuery({ key, escape }) : [&#x27;&#x27;, {}];
+    let [path, params] &#x3D; !Types.isEmpty(key) ? buildPathAndQuery({ key, escape }) : [&#x27;&#x27;, {}];
     return [segment.path + path, params];
   }
 }

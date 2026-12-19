@@ -162,7 +162,7 @@
                                 <a href="#EntitySet" >EntitySet</a>
                             </li>
                             <li>
-                                <a href="#FunctionName" >FunctionName</a>
+                                <a href="#Function" >Function</a>
                             </li>
                             <li>
                                     <span class="modifier">Optional</span>
@@ -209,7 +209,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="152" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:152</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:154</a></div>
                             </td>
                         </tr>
 
@@ -283,7 +283,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="151" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:151</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="153" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:153</a></div>
                         </td>
                     </tr>
 
@@ -294,10 +294,10 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="FunctionName"></a>
+                    <a name="Function"></a>
                     <span class="name">
-                        <span ><b>FunctionName</b></span>
-                        <a href="#FunctionName"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>Function</b></span>
+                        <a href="#Function"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -309,7 +309,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:150</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="152" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:152</a></div>
                         </td>
                     </tr>
 
@@ -336,7 +336,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="152" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:152</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:154</a></div>
                         </td>
                     </tr>
 
@@ -362,7 +362,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:149</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="151" class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:151</a></div>
                         </td>
                     </tr>
 
@@ -396,8 +396,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="174"
-                                    class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:174</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="177"
+                                    class="link-to-prism">projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts:177</a></div>
                         </td>
                     </tr>
 
@@ -406,7 +406,7 @@
                 <td class="col-md-4">
 
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../classes/Function.html" target="_self" >{ Name: string; FunctionName: string; EntitySet: string; IncludeInServiceDocument: boolean; }</a></code>
+                            <b>Returns : </b>        <code><a href="../classes/Function.html" target="_self" >{ Name: string; Function: string; EntitySet: string; IncludeInServiceDocument: boolean; }</a></code>
 
                         </div>
                 </td>
@@ -427,8 +427,6 @@
 import { CsdlAnnotable } from &#x27;./csdl-annotation&#x27;;
 import type { CsdlEntityContainer } from &#x27;./csdl-entity-container&#x27;;
 import type { CsdlSchema } from &#x27;./csdl-schema&#x27;;
-
-export const BINDING_PARAMETER_NAME: string &#x3D; &#x27;bindingParameter&#x27;;
 
 export class CsdlCallable {
   Name: string;
@@ -481,6 +479,10 @@ export class CsdlCallable {
 
   name() {
     return &#x60;${this.Name}&#x60;;
+  }
+  /** Returns the first parameter of a bound operation. */
+  bindingParameter() {
+    return this.IsBound ? this.Parameter?.[0] : undefined;
   }
   namespace() {
     return &#x60;${this.schema.Namespace}&#x60;;
@@ -572,7 +574,7 @@ export class CsdlAction extends CsdlCallable {
 
 export class CsdlFunctionImport {
   Name: string;
-  FunctionName: string;
+  Function: string;
   EntitySet?: string;
   IncludeInServiceDocument?: boolean;
 
@@ -580,18 +582,19 @@ export class CsdlFunctionImport {
     private container: CsdlEntityContainer,
     {
       Name,
-      FunctionName,
+      Function,
       EntitySet,
       IncludeInServiceDocument,
     }: {
       Name: string;
-      FunctionName: string;
+      /** Qualified name of the imported function, as the CSDL &#x60;Function&#x60; attribute. */
+      Function: string;
       EntitySet?: string;
       IncludeInServiceDocument?: boolean;
     },
   ) {
     this.Name &#x3D; Name;
-    this.FunctionName &#x3D; FunctionName;
+    this.Function &#x3D; Function;
     this.EntitySet &#x3D; EntitySet;
     this.IncludeInServiceDocument &#x3D; IncludeInServiceDocument;
   }
@@ -599,7 +602,7 @@ export class CsdlFunctionImport {
   toJson() {
     return {
       Name: this.Name,
-      FunctionName: this.FunctionName,
+      Function: this.Function,
       EntitySet: this.EntitySet,
       IncludeInServiceDocument: this.IncludeInServiceDocument,
     };
@@ -619,6 +622,7 @@ export class CsdlActionImport {
       EntitySet,
     }: {
       Name: string;
+      /** Qualified name of the imported action, as the CSDL &#x60;Action&#x60; attribute. */
       Action: string;
       EntitySet?: string;
     },

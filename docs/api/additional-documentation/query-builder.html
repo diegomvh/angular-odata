@@ -174,6 +174,9 @@ operators <code>and</code>, <code>or</code> and <code>not</code>; the lambda ope
 <code>subString</code>, <code>concat</code>, <code>year</code>, and so on).</p>
 <p>When the factory callback has a second argument, it receives the current expression, so you
 can add conditions to an existing filter.</p>
+<p>String values are rendered as OData string literals: embedded single quotes are doubled
+(<code>O&#39;Neil</code> becomes <code>&#39;O&#39;&#39;Neil&#39;</code>) in filters, keys and function parameters. Pass plain values;
+do not escape quotes yourself.</p>
 <h2><code>$expand</code></h2>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">q.expand([&#39;Friends&#39;, &#39;Trips&#39;]);
 q.expand({ Trips: { select: [&#39;Name&#39;], orderBy: &#39;Name&#39;, top: 5 } });
@@ -202,8 +205,9 @@ q.expand(({ e, t }) =&gt;
     f.top(1);
   }),
 );</code></pre></div><p>Inside an expanded field you can call <code>select</code>, <code>expand</code>, <code>filter</code>, <code>search</code>, <code>orderBy</code>,
-<code>compute</code>, <code>skip</code>, <code>top</code>, <code>levels</code> and <code>count</code>.</p>
-<h2><code>$orderby</code></h2>
+<code>compute</code>, <code>skip</code>, <code>top</code>, <code>levels</code> and <code>count</code>. The object form accepts the same options:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">// $expand=Trips($skip=2;$search=blue;$compute=Budget mul 2 as Double)
+q.expand({ Trips: { skip: 2, search: &#39;blue&#39;, compute: &#39;Budget mul 2 as Double&#39; } });</code></pre></div><h2><code>$orderby</code></h2>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">q.orderBy(&#39;LastName desc&#39;);
 q.orderBy([&#39;LastName&#39;, &#39;FirstName&#39;]);
 q.orderBy(({ e, t }) =&gt; e().descending(t.Age).ascending(t.LastName));</code></pre></div><h2><code>$search</code></h2>

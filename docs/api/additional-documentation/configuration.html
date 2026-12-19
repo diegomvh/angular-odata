@@ -185,6 +185,21 @@
 </tr>
 </tbody>
 </table>
+<h2>Metadata and type definitions</h2>
+<p>XML metadata is matched by the EDMX and EDM namespace URIs, not the chosen XML
+prefixes. Prefixed and default-namespace documents are supported.</p>
+<p>Schemas can declare <code>typeDefinitions</code>, for example
+<code>[{ name: &#39;Label&#39;, underlyingType: &#39;Edm.String&#39;, maxLength: 40 }]</code>.
+Definitions loaded from <code>$metadata</code> are retained automatically. Qualified names
+and schema aliases resolve to the underlying primitive parser, including on
+collection properties and callable parameters/returns. Definitions use the same
+JavaScript representation and precision policy as their underlying EDM type.
+Facets are retained in configuration; <code>maxLength</code>, <code>precision</code>, and <code>scale</code>
+are inherited by structured properties unless overridden on the property.</p>
+<p>For bound callables (<code>bound: true</code>), the first entry in <code>parameters</code> is the
+binding parameter, regardless of its name, and is omitted from request parameters.
+Static configurations must preserve that order. Unbound parameters named
+<code>bindingParameter</code> are ordinary call parameters.</p>
 <h2><code>options</code></h2>
 <table class="table table-bordered compodoc-table">
 <thead>
@@ -239,6 +254,14 @@
 <td>Serialize enum values as plain strings. Applies to each item of a <code>Collection(EnumType)</code> property, e.g. <code>[&#39;Red&#39;, &#39;Blue&#39;]</code>.</td>
 </tr>
 <tr>
+<td><code>strictEnums</code></td>
+<td>Reject enum values that are not declared by the enum type. Defaults to <code>false</code> for compatibility.</td>
+</tr>
+<tr>
+<td><code>numericAsString</code></td>
+<td>Read <code>Edm.Int64</code> and <code>Edm.Decimal</code> as strings to preserve exact digits. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
 <td><code>deleteRefBy</code></td>
 <td>Delete references by <code>&#39;path&#39;</code> or by <code>&#39;id&#39;</code>.</td>
 </tr>
@@ -256,6 +279,41 @@
 </tr>
 </tbody>
 </table>
+<h2>Primitive value formats</h2>
+<p><code>Edm.Single</code> and <code>Edm.Double</code> map the OData strings <code>INF</code>, <code>-INF</code>, and <code>NaN</code>
+to JavaScript <code>Infinity</code>, <code>-Infinity</code>, and <code>NaN</code>. Serialization writes these
+special values as JSON strings (not JSON <code>null</code>), and URI literals use their
+OData spelling.</p>
+<p><code>Edm.Binary</code> writes padded <strong>base64url</strong> (<code>-_</code> rather than <code>+/</code>). Reading accepts
+both alphabets, with or without padding, for compatibility. Typed URI literals
+include their required prefixes: <code>binary&#39;AQID&#39;</code> and <code>duration&#39;PT1H&#39;</code>.
+Zero durations serialize as <code>PT0S</code>, including empty duration objects.</p>
+<h3>Exact Int64 and Decimal values</h3>
+<p>By default, <code>Edm.Int64</code> and <code>Edm.Decimal</code> are read as JavaScript numbers, which can
+lose integer or fractional precision. Enable <code>numericAsString</code> and request string-valued
+JSON numbers from the service:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">options: {
+  numericAsString: true,
+  accept: { ieee754Compatible: true },
+  headers: { &#39;Content-Type&#39;: &#39;application/json;IEEE754Compatible=true&#39; },
+}</code></pre></div><p>For writes, the explicit <code>Content-Type</code> header above declares the string-valued
+JSON representation; the <code>accept</code> option only configures the <code>Accept</code> header.</p>
+<p>In this mode, use <code>string</code> (and <code>string[]</code> for collections) in your application
+types for Int64 and Decimal properties. For example, <code>&quot;9007199254740993&quot;</code> remains exactly that
+string on reading, writing with IEEE754 compatibility, and rendering an unquoted
+URI literal. <code>numericAsString</code> is also available in per-call <code>ParserOptions</code>.
+For entity keys, use an object such as <code>.entity({ Id: &#39;9007199254740993&#39; })</code>
+so the key is encoded using its schema type; a bare string key is treated as an
+<code>Edm.String</code> literal.</p>
+<p>With <code>ieee754Compatible: true</code>, Int64 JSON serialization always returns strings,
+including for numeric inputs and zero. Decimal string inputs also serialize
+unchanged, retaining exact fractional digits and trailing zeros, such as
+<code>&quot;1234567890.12345678901234567890&quot;</code>. String inputs bypass numeric precision/scale
+rounding; existing Decimal <strong>number</strong> inputs still use the field&#39;s precision and
+scale when IEEE754 compatibility is enabled. Without it, Int64 serialization retains
+the default conversion to JavaScript numbers. No precision can be recovered
+from an already-rounded JavaScript number or from a JSON numeric token that was
+rounded by <code>JSON.parse</code>; exact values must arrive as strings.</p>
 <h2>Example</h2>
 <p>Generated configurations can be extended with your own settings. The demo application
 combines three APIs:</p>

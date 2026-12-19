@@ -1276,7 +1276,7 @@ export class Transformations&lt;T&gt; {
   }
 
   skip(value: number, normalize: Normalize &#x3D; &#x27;none&#x27;) {
-    return new Function&lt;T&gt;(&#x27;top&#x27;, [value], normalize);
+    return new Function&lt;T&gt;(&#x27;skip&#x27;, [value], normalize);
   }
 
   top(value: number, normalize: Normalize &#x3D; &#x27;none&#x27;) {
@@ -1284,7 +1284,7 @@ export class Transformations&lt;T&gt; {
   }
 
   orderby(value: any, normalize: Normalize &#x3D; &#x27;none&#x27;) {
-    return new Function&lt;T&gt;(&#x27;filter&#x27;, [value], normalize);
+    return new Function&lt;T&gt;(&#x27;orderby&#x27;, [value], normalize);
   }
 }
 

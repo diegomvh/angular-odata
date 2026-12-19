@@ -708,6 +708,9 @@ export class ODataEnumTypeParser&lt;E&gt; extends ODataAnnotatable implements Fi
   deserialize(value: string, options?: ParserOptions): E {
     // string -&gt; number
     const parserOptions &#x3D; { ...this.parserOptions, ...options };
+    if (parserOptions.strictEnums &amp;&amp; value !&#x3D; null) {
+      this.assertValid(value);
+    }
     if (this.flags) {
       return this.fields(value).reduce((acc, f) &#x3D;&gt; acc | f.value, 0) as E;
     } else {
@@ -720,6 +723,9 @@ export class ODataEnumTypeParser&lt;E&gt; extends ODataAnnotatable implements Fi
     // Enum are string | number
     // string | number -&gt; string
     const parserOptions &#x3D; { ...this.parserOptions, ...options };
+    if (parserOptions.strictEnums &amp;&amp; value !&#x3D; null) {
+      this.assertValid(value);
+    }
     if (this.flags) {
       let names &#x3D; this.fields(value as number).map((f) &#x3D;&gt; f.name);
       if (names.length &#x3D;&#x3D;&#x3D; 0) names &#x3D; [&#x60;${value}&#x60;];
@@ -739,6 +745,37 @@ export class ODataEnumTypeParser&lt;E&gt; extends ODataAnnotatable implements Fi
     const serialized &#x3D; this.serialize(value, parserOptions);
     if (serialized &#x3D;&#x3D;&#x3D; undefined) return undefined;
     return parserOptions?.stringAsEnum ? raw(&#x60;&#x27;${serialized}&#x27;&#x60;) : raw(serialized);
+  }
+
+  private assertValid(value: unknown): void {
+    if (!this.flags) {
+      if (
+        (typeof value !&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; typeof value !&#x3D;&#x3D; &#x27;number&#x27;) ||
+        this.field(value) &#x3D;&#x3D;&#x3D; undefined
+      ) {
+        this.throwInvalidValue(value);
+      }
+      return;
+    }
+
+    if (typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+      if (value !&#x3D;&#x3D; &#x27;0&#x27; &amp;&amp; value.split(&#x27;,&#x27;).some((name) &#x3D;&gt; this.field(name.trim()) &#x3D;&#x3D;&#x3D; undefined)) {
+        this.throwInvalidValue(value);
+      }
+      return;
+    }
+
+    if (typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      const matched &#x3D; this.fields(value).reduce((acc, field) &#x3D;&gt; acc | field.value, 0);
+      if (value !&#x3D;&#x3D; 0 &amp;&amp; matched !&#x3D;&#x3D; value) this.throwInvalidValue(value);
+      return;
+    }
+
+    this.throwInvalidValue(value);
+  }
+
+  private throwInvalidValue(value: unknown): never {
+    throw new Error(&#x60;Invalid value &#x27;${String(value)}&#x27; for enum &#x27;${this.namespace}.${this.name}&#x27;&#x60;);
   }
 
   // Json Schema

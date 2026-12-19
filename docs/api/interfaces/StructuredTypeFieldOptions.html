@@ -366,8 +366,12 @@ export interface ParserOptions {
   exponentialDecimals?: boolean;
   metadata?: ODataMetadataType;
   ieee754Compatible?: boolean;
+  /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   streaming?: boolean;
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
   deleteRefBy?: &#x27;path&#x27; | &#x27;id&#x27;;
   nonParenthesisForEmptyParameterFunction?: boolean;
 }
@@ -446,6 +450,10 @@ export interface ODataApiConfigOptions {
   cacheInvalidation?: CacheInvalidation;
   bodyQueryOptions?: QueryOption[];
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
+  /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
+  numericAsString?: boolean;
   //https://github.com/OData/WebApi/issues/1974
   //https://github.com/OData/WebApi/issues/1647
   deleteRefBy?: &#x27;path&#x27; | &#x27;id&#x27;;
@@ -506,9 +514,21 @@ export type ODataSchemaConfig &#x3D; {
   alias?: string;
   annotations?: ODataAnnotationConfig[];
   enums?: ODataEnumTypeConfig[];
+  typeDefinitions?: ODataTypeDefinitionConfig[];
   entities?: ODataStructuredTypeConfig[];
   callables?: ODataCallableConfig[];
   containers?: ODataEntityContainerConfig[];
+};
+
+export type ODataTypeDefinitionConfig &#x3D; {
+  name: string;
+  underlyingType: string;
+  maxLength?: number;
+  precision?: number;
+  scale?: number | &#x27;variable&#x27;;
+  unicode?: boolean;
+  srid?: string;
+  annotations?: ODataAnnotationConfig[];
 };
 
 export type ODataEntityContainerConfig &#x3D; {

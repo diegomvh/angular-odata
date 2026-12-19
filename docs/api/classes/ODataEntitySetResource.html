@@ -4211,7 +4211,7 @@ export class ODataEntitySetResource&lt;T&gt; extends ODataResource&lt;T&gt; {
   ) {
     const res &#x3D; this.clone();
     res.query((q) &#x3D;&gt; q.paging({ top }));
-    return fetchPages(res, (r, opts) &#x3D;&gt; r.fetch(opts), options);
+    return fetchPages(res, (r, opts) &#x3D;&gt; r.fetch(opts), options, top);
   }
 
   fetchOne(

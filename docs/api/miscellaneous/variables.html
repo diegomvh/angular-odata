@@ -187,9 +187,6 @@
                             <a href="#BINARY" title="projects/angular-odata/src/lib/constants.ts" ><b>BINARY</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
                         </li>
                         <li>
-                            <a href="#BINDING_PARAMETER_NAME" title="projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts" ><b>BINDING_PARAMETER_NAME</b>&nbsp;&nbsp;&nbsp;(projects/.../csdl-function-action.ts)</a>
-                        </li>
-                        <li>
                             <a href="#BOOLEAN_FUNCTIONS" title="projects/angular-odata/src/lib/resources/query/builder.ts" ><b>BOOLEAN_FUNCTIONS</b>&nbsp;&nbsp;&nbsp;(projects/.../builder.ts)</a>
                         </li>
                         <li>
@@ -215,9 +212,6 @@
                         </li>
                         <li>
                             <a href="#CACHE_REPRESENTATION_HEADERS" title="projects/angular-odata/src/lib/constants.ts" ><b>CACHE_REPRESENTATION_HEADERS</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
-                        </li>
-                        <li>
-                            <a href="#CALLABLE_BINDING_PARAMETER" title="projects/angular-odata/src/lib/constants.ts" ><b>CALLABLE_BINDING_PARAMETER</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
                         </li>
                         <li>
                             <a href="#CHANGESET_PREFIX" title="projects/angular-odata/src/lib/constants.ts" ><b>CHANGESET_PREFIX</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
@@ -284,6 +278,9 @@
                         </li>
                         <li>
                             <a href="#DESCRIPTION" title="projects/angular-odata/src/lib/constants.ts" ><b>DESCRIPTION</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#deserializeFloat" title="projects/angular-odata/src/lib/schema/parsers/edm.ts" ><b>deserializeFloat</b>&nbsp;&nbsp;&nbsp;(projects/.../edm.ts)</a>
                         </li>
                         <li>
                             <a href="#duration" title="projects/angular-odata/src/lib/resources/query/builder.ts" ><b>duration</b>&nbsp;&nbsp;&nbsp;(projects/.../builder.ts)</a>
@@ -490,6 +487,9 @@
                             <a href="#RETRY_AFTER_HEADERS" title="projects/angular-odata/src/lib/constants.ts" ><b>RETRY_AFTER_HEADERS</b>&nbsp;&nbsp;&nbsp;(projects/.../constants.ts)</a>
                         </li>
                         <li>
+                            <a href="#serializeFloat" title="projects/angular-odata/src/lib/schema/parsers/edm.ts" ><b>serializeFloat</b>&nbsp;&nbsp;&nbsp;(projects/.../edm.ts)</a>
+                        </li>
+                        <li>
                             <a href="#SILENT_CACHE_MISS" title="projects/angular-odata/src/lib/resources/types/paging.ts" ><b>SILENT_CACHE_MISS</b>&nbsp;&nbsp;&nbsp;(projects/.../paging.ts)</a>
                         </li>
                         <li>
@@ -512,6 +512,9 @@
                         </li>
                         <li>
                             <a href="#toNumber" title="projects/angular-odata/src/lib/schema/parsers/edm.ts" ><b>toNumber</b>&nbsp;&nbsp;&nbsp;(projects/.../edm.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#toNumericString" title="projects/angular-odata/src/lib/schema/parsers/edm.ts" ><b>toNumericString</b>&nbsp;&nbsp;&nbsp;(projects/.../edm.ts)</a>
                         </li>
                         <li>
                             <a href="#toString" title="projects/angular-odata/src/lib/schema/parsers/edm.ts" ><b>toString</b>&nbsp;&nbsp;&nbsp;(projects/.../edm.ts)</a>
@@ -1078,32 +1081,6 @@
                 <tr>
                     <td class="col-md-4">
                         <i>Default value : </i><code>[&#x27;accept&#x27;, &#x27;accept-language&#x27;, &#x27;prefer&#x27;]</code>
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="CALLABLE_BINDING_PARAMETER"></a>
-                    <span class="name">
-                        <span ><b>CALLABLE_BINDING_PARAMETER</b></span>
-                        <a href="#CALLABLE_BINDING_PARAMETER"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>&#x27;bindingParameter&#x27;</code>
                     </td>
                 </tr>
 
@@ -2861,9 +2838,12 @@
   &#x27;levels&#x27;,
   &#x27;select&#x27;,
   &#x27;top&#x27;,
+  &#x27;skip&#x27;,
   &#x27;count&#x27;,
   &#x27;orderby&#x27;,
   &#x27;filter&#x27;,
+  &#x27;search&#x27;,
+  &#x27;compute&#x27;,
 ]</code>
                     </td>
                 </tr>
@@ -2973,7 +2953,7 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&#x27;</code>
+                        <i>Default value : </i><code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_&#x27;</code>
                     </td>
                 </tr>
 
@@ -3037,35 +3017,6 @@
     return arrays[0].map((_: any, i: number) &#x3D;&gt; arrays.map((array: any[]) &#x3D;&gt; array[i]));
   },
 }</code>
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-</section>
-    <h3>projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts</h3>
-    <section data-compodoc="block-properties">
-    <h3></h3>    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="BINDING_PARAMETER_NAME"></a>
-                    <span class="name">
-                        <span ><b>BINDING_PARAMETER_NAME</b></span>
-                        <a href="#BINDING_PARAMETER_NAME"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>&#x27;bindingParameter&#x27;</code>
                     </td>
                 </tr>
 
@@ -4005,16 +3956,16 @@
         </tbody>
     </table>
 </section>
-    <h3>projects/angular-odata/src/lib/utils/durations.ts</h3>
+    <h3>projects/angular-odata/src/lib/schema/parsers/edm.ts</h3>
     <section data-compodoc="block-properties">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="DURATION_REGEX"></a>
+                    <a name="deserializeFloat"></a>
                     <span class="name">
-                        <span ><b>DURATION_REGEX</b></span>
-                        <a href="#DURATION_REGEX"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>deserializeFloat</b></span>
+                        <a href="#deserializeFloat"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -4026,7 +3977,8 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>/^(-|\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/</code>
+                        <i>Default value : </i><code>(v: any) &#x3D;&gt;
+  v &#x3D;&#x3D;&#x3D; &#x27;INF&#x27; ? Infinity : v &#x3D;&#x3D;&#x3D; &#x27;-INF&#x27; ? -Infinity : v &#x3D;&#x3D;&#x3D; &#x27;NaN&#x27; ? NaN : v</code>
                     </td>
                 </tr>
 
@@ -4034,68 +3986,6 @@
         </tbody>
     </table>
     <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="Durations"></a>
-                    <span class="name">
-                        <span ><b>Durations</b></span>
-                        <a href="#Durations"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>{
-  toDuration(v: string): Duration {
-    const matches &#x3D; DURATION_REGEX.exec(v);
-    if (!matches || v.length &lt; 3) {
-      throw new TypeError(
-        &#x60;duration invalid: &quot;${v}&quot;. Must be a ISO 8601 duration. See https://en.wikipedia.org/wiki/ISO_8601#Durations&#x60;,
-      );
-    }
-    let duration: Duration &#x3D; {};
-    duration.sign &#x3D; matches[1] &#x3D;&#x3D;&#x3D; &#x27;-&#x27; ? -1 : 1;
-    return [&#x27;years&#x27;, &#x27;months&#x27;, &#x27;weeks&#x27;, &#x27;days&#x27;, &#x27;hours&#x27;, &#x27;minutes&#x27;, &#x27;seconds&#x27;].reduce(
-      (acc: any, name, index) &#x3D;&gt; {
-        const v &#x3D; parseFloat(matches[index + 2]);
-        if (!Number.isNaN(v)) acc[name] &#x3D; v;
-        return acc;
-      },
-      duration,
-    ) as Duration;
-  },
-  toString(v: Duration): string {
-    return [
-      v.sign &#x3D;&#x3D;&#x3D; -1 ? &#x27;-&#x27; : &#x27;&#x27;,
-      &#x27;P&#x27;,
-      v.years ? v.years + &#x27;Y&#x27; : &#x27;&#x27;,
-      v.months ? v.months + &#x27;M&#x27; : &#x27;&#x27;,
-      v.weeks ? v.weeks + &#x27;W&#x27; : &#x27;&#x27;,
-      v.days ? v.days + &#x27;D&#x27; : &#x27;&#x27;,
-      v.hours || v.minutes || v.seconds ? &#x27;T&#x27; : &#x27;&#x27;,
-      v.hours ? v.hours + &#x27;H&#x27; : &#x27;&#x27;,
-      v.minutes ? v.minutes + &#x27;M&#x27; : &#x27;&#x27;,
-      v.seconds ? v.seconds + &#x27;S&#x27; : &#x27;&#x27;,
-    ].join(&#x27;&#x27;);
-  },
-}</code>
-                    </td>
-                </tr>
-
-
-        </tbody>
-    </table>
-</section>
-    <h3>projects/angular-odata/src/lib/schema/parsers/edm.ts</h3>
-    <section data-compodoc="block-properties">
-    <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
             <tr>
                 <td class="col-md-4">
@@ -4129,8 +4019,12 @@
   [EdmType.SByte]: EdmParser&lt;number&gt;(toNumber, toNumber, toNumber),
   //Edm.Int32 Signed 16-bit integer
   [EdmType.Int32]: EdmParser&lt;number&gt;(toNumber, toNumber, toNumber),
-  //Edm.Int64 Signed 16-bit integer
-  [EdmType.Int64]: EdmParser&lt;number&gt;(toNumber, toNumber, toNumber),
+  //Edm.Int64 Signed 64-bit integer
+  [EdmType.Int64]: EdmParser&lt;number | string&gt;(
+    (v: any, o) &#x3D;&gt; (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: any, o) &#x3D;&gt; (o?.ieee754Compatible ? toNumericString(v) : toNumber(v)),
+    (v: any) &#x3D;&gt; (typeof v &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? raw(v) : toNumber(v)),
+  ),
   //Edm.Date Date without a time-zone offset
   [EdmType.Date]: EdmParser&lt;Date&gt;(
     (v: any) &#x3D;&gt; new Date(&#x60;${v}T00:00:00.000Z&#x60;),
@@ -4153,25 +4047,27 @@
   [EdmType.Duration]: EdmParser&lt;Duration&gt;(
     (v: any) &#x3D;&gt; Durations.toDuration(v),
     (v: Duration) &#x3D;&gt; Durations.toString(v),
-    (v: Duration) &#x3D;&gt; raw(Durations.toString(v)),
+    (v: Duration) &#x3D;&gt; raw(&#x60;duration&#x27;${Durations.toString(v)}&#x27;&#x60;),
   ),
   //Edm.Decimal Numeric values with fixed precision and scale
-  [EdmType.Decimal]: EdmParser&lt;number&gt;(
-    toNumber,
-    (v: number, o: StructuredTypeFieldOptions) &#x3D;&gt; {
-      if (o.ieee754Compatible) {
-        let vstr &#x3D; v.toPrecision(o.field.precision);
-        if (typeof o.field.scale &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+  [EdmType.Decimal]: EdmParser&lt;number | string&gt;(
+    (v: any, o) &#x3D;&gt; (o?.numericAsString ? toNumericString(v) : toNumber(v)),
+    (v: number | string, o: StructuredTypeFieldOptions) &#x3D;&gt; {
+      if (o?.ieee754Compatible) {
+        if (typeof v !&#x3D;&#x3D; &#x27;number&#x27;) return toNumericString(v);
+        let vstr &#x3D; v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
           vstr &#x3D; parseFloat(vstr).toFixed(o.field.scale);
         }
         return vstr;
       }
       return v;
     },
-    (v: number, o: StructuredTypeFieldOptions) &#x3D;&gt; {
-      if (o.ieee754Compatible) {
-        let vstr &#x3D; v.toPrecision(o.field.precision);
-        if (typeof o.field.scale &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+    (v: number | string, o: StructuredTypeFieldOptions) &#x3D;&gt; {
+      if (typeof v &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) return raw(v);
+      if (o?.ieee754Compatible) {
+        let vstr &#x3D; v.toPrecision(o.field?.precision);
+        if (typeof o.field?.scale &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
           vstr &#x3D; parseFloat(vstr).toFixed(o.field.scale);
         }
         return raw(vstr);
@@ -4180,22 +4076,18 @@
     },
   ),
   //Edm.Double IEEE 754 binary64 floating-point number (15-17 decimal digits)
-  [EdmType.Double]: EdmParser&lt;number&gt;(
-    (v: any) &#x3D;&gt; (v &#x3D;&#x3D;&#x3D; &#x27;INF&#x27; ? Infinity : (v as number)),
-    (v: number) &#x3D;&gt; (v &#x3D;&#x3D;&#x3D; Infinity ? &#x27;INF&#x27; : v),
-    (v: number) &#x3D;&gt; raw(v &#x3D;&#x3D;&#x3D; Infinity ? &#x27;INF&#x27; : v.toString()),
+  [EdmType.Double]: EdmParser&lt;number&gt;(deserializeFloat, serializeFloat, (v: number) &#x3D;&gt;
+    raw(serializeFloat(v).toString()),
   ),
   //Edm.Single IEEE 754 binary32 floating-point number (6-9 decimal digits)
-  [EdmType.Single]: EdmParser&lt;number&gt;(
-    (v: any) &#x3D;&gt; (v &#x3D;&#x3D;&#x3D; &#x27;INF&#x27; ? Infinity : (v as number)),
-    (v: number) &#x3D;&gt; (v &#x3D;&#x3D;&#x3D; Infinity ? &#x27;INF&#x27; : v),
-    (v: number) &#x3D;&gt; raw(v &#x3D;&#x3D;&#x3D; Infinity ? &#x27;INF&#x27; : v.toString()),
+  [EdmType.Single]: EdmParser&lt;number&gt;(deserializeFloat, serializeFloat, (v: number) &#x3D;&gt;
+    raw(serializeFloat(v).toString()),
   ),
   //Edm.Binary Binary data
   [EdmType.Binary]: EdmParser&lt;ArrayBuffer&gt;(
     (v: string) &#x3D;&gt; ArrayBuffers.toArrayBuffer(v),
     (v: ArrayBuffer) &#x3D;&gt; ArrayBuffers.toString(v),
-    (v: ArrayBuffer) &#x3D;&gt; raw(ArrayBuffers.toString(v)),
+    (v: ArrayBuffer) &#x3D;&gt; raw(&#x60;binary&#x27;${ArrayBuffers.toString(v)}&#x27;&#x60;),
   ),
 }</code>
                     </td>
@@ -4268,6 +4160,33 @@
                 <tr>
                     <td class="col-md-4">
                         <i>Default value : </i><code>(v: any) &#x3D;&gt; v</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="serializeFloat"></a>
+                    <span class="name">
+                        <span ><b>serializeFloat</b></span>
+                        <a href="#serializeFloat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(v: number): number | string &#x3D;&gt;
+  v &#x3D;&#x3D;&#x3D; Infinity ? &#x27;INF&#x27; : v &#x3D;&#x3D;&#x3D; -Infinity ? &#x27;-INF&#x27; : Number.isNaN(v) ? &#x27;NaN&#x27; : v</code>
                     </td>
                 </tr>
 
@@ -4356,6 +4275,32 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="toNumericString"></a>
+                    <span class="name">
+                        <span ><b>toNumericString</b></span>
+                        <a href="#toNumericString"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(v: string | number | null | undefined) &#x3D;&gt; (v &#x3D;&#x3D; null ? v : String(v))</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="toString"></a>
                     <span class="name">
                         <span ><b>toString</b></span>
@@ -4372,6 +4317,95 @@
                 <tr>
                     <td class="col-md-4">
                         <i>Default value : </i><code>(v: any) &#x3D;&gt; v &amp;&amp; v.toString()</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>projects/angular-odata/src/lib/utils/durations.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="DURATION_REGEX"></a>
+                    <span class="name">
+                        <span ><b>DURATION_REGEX</b></span>
+                        <a href="#DURATION_REGEX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>/^(-|\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="Durations"></a>
+                    <span class="name">
+                        <span ><b>Durations</b></span>
+                        <a href="#Durations"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  toDuration(v: string): Duration {
+    const matches &#x3D; DURATION_REGEX.exec(v);
+    if (!matches || v.length &lt; 3) {
+      throw new TypeError(
+        &#x60;duration invalid: &quot;${v}&quot;. Must be a ISO 8601 duration. See https://en.wikipedia.org/wiki/ISO_8601#Durations&#x60;,
+      );
+    }
+    let duration: Duration &#x3D; {};
+    duration.sign &#x3D; matches[1] &#x3D;&#x3D;&#x3D; &#x27;-&#x27; ? -1 : 1;
+    return [&#x27;years&#x27;, &#x27;months&#x27;, &#x27;weeks&#x27;, &#x27;days&#x27;, &#x27;hours&#x27;, &#x27;minutes&#x27;, &#x27;seconds&#x27;].reduce(
+      (acc: any, name, index) &#x3D;&gt; {
+        const v &#x3D; parseFloat(matches[index + 2]);
+        if (!Number.isNaN(v)) acc[name] &#x3D; v;
+        return acc;
+      },
+      duration,
+    ) as Duration;
+  },
+  toString(v: Duration): string {
+    const value &#x3D; [
+      v.sign &#x3D;&#x3D;&#x3D; -1 ? &#x27;-&#x27; : &#x27;&#x27;,
+      &#x27;P&#x27;,
+      v.years ? v.years + &#x27;Y&#x27; : &#x27;&#x27;,
+      v.months ? v.months + &#x27;M&#x27; : &#x27;&#x27;,
+      v.weeks ? v.weeks + &#x27;W&#x27; : &#x27;&#x27;,
+      v.days ? v.days + &#x27;D&#x27; : &#x27;&#x27;,
+      v.hours || v.minutes || v.seconds ? &#x27;T&#x27; : &#x27;&#x27;,
+      v.hours ? v.hours + &#x27;H&#x27; : &#x27;&#x27;,
+      v.minutes ? v.minutes + &#x27;M&#x27; : &#x27;&#x27;,
+      v.seconds ? v.seconds + &#x27;S&#x27; : &#x27;&#x27;,
+    ].join(&#x27;&#x27;);
+    return value &#x3D;&#x3D;&#x3D; &#x27;P&#x27; || value &#x3D;&#x3D;&#x3D; &#x27;-P&#x27; ? &#x27;PT0S&#x27; : value;
+  },
+}</code>
                     </td>
                 </tr>
 
@@ -5221,19 +5255,29 @@
                         <i>Default value : </i><code>{
   // Merge callables parameters
   mergeCallableParameters(callables: ODataCallableConfig[]): ODataCallableConfig[] {
-    const areEqual &#x3D; (a: ODataCallableConfig, b: ODataCallableConfig) &#x3D;&gt;
-      a.name &#x3D;&#x3D;&#x3D; b.name &amp;&amp;
-      Objects.equal(
-        (a.parameters || {})[CALLABLE_BINDING_PARAMETER] || {},
-        (b.parameters || {})[CALLABLE_BINDING_PARAMETER] || {},
+    const binding &#x3D; (c: ODataCallableConfig) &#x3D;&gt;
+      c.bound ? Object.values(c.parameters ?? {})[0] : undefined;
+    const areEqual &#x3D; (a: ODataCallableConfig, b: ODataCallableConfig) &#x3D;&gt; {
+      const aBinding &#x3D; binding(a);
+      const bBinding &#x3D; binding(b);
+      return (
+        a.name &#x3D;&#x3D;&#x3D; b.name &amp;&amp;
+        Boolean(a.bound) &#x3D;&#x3D;&#x3D; Boolean(b.bound) &amp;&amp;
+        Objects.equal(
+          aBinding ? { type: aBinding.type, collection: Boolean(aBinding.collection) } : {},
+          bBinding ? { type: bBinding.type, collection: Boolean(bBinding.collection) } : {},
+        )
       );
+    };
     return callables.reduce((acc: ODataCallableConfig[], config) &#x3D;&gt; {
       if (acc.every((c) &#x3D;&gt; !areEqual(c, config))) {
         config &#x3D; callables
           .filter((c) &#x3D;&gt; areEqual(c, config))
           .reduce((acc, c) &#x3D;&gt; {
-            acc.parameters &#x3D; Object.assign(acc.parameters || {}, c.parameters || {});
-            return acc;
+            const parameters &#x3D; Object.fromEntries(
+              Object.entries(c.parameters ?? {}).filter(([, p]) &#x3D;&gt; p !&#x3D;&#x3D; binding(c)),
+            );
+            return { ...acc, parameters: { ...acc.parameters, ...parameters } };
           }, config);
         return [...acc, config];
       }

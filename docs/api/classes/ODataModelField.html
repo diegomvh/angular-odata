@@ -733,8 +733,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="475"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:475</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="476"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:476</a></div>
                         </td>
                     </tr>
 
@@ -809,8 +809,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="516"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:516</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="517"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:517</a></div>
                         </td>
                     </tr>
 
@@ -986,8 +986,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="444"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:444</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="445"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:445</a></div>
                         </td>
                     </tr>
 
@@ -1065,8 +1065,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="454"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:454</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="455"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:455</a></div>
                         </td>
                     </tr>
 
@@ -1440,8 +1440,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="483"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:483</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="484"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:484</a></div>
                         </td>
                     </tr>
 
@@ -1514,8 +1514,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="459"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:459</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="460"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:460</a></div>
                         </td>
                     </tr>
 
@@ -1590,8 +1590,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="449"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:449</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="450"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:450</a></div>
                         </td>
                     </tr>
 
@@ -2307,7 +2307,8 @@ export class ODataModelField&lt;F&gt; {
 
   defaults(): any {
     const meta &#x3D; this.isStructuredType() ? this.options.api.optionsForType(this.type) : undefined;
-    return meta !&#x3D;&#x3D; undefined ? meta.defaults() : this.default;
+    const defaultValue &#x3D; meta !&#x3D;&#x3D; undefined ? meta.defaults() : this.default;
+    return defaultValue !&#x3D;&#x3D; undefined &amp;&amp; this.collection ? [defaultValue] : defaultValue; 
   }
 
   deserialize(value: any, options?: ParserOptions): F | F[] {

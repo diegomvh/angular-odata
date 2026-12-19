@@ -145,12 +145,19 @@ const count = await firstValueFrom(airports.count().fetch());
 // GET Airports?$top=1
 const { entity: first } = await firstValueFrom(airports.fetchOne());
 
-// Fetch pages until there are at least 4 airports
+// GET Airports?$top=4, then follow next links until 4 airports are collected
 const { entities: four } = await firstValueFrom(airports.fetchMany(4));
 
 // Follow every next link and return all the airports
 const { entities: all } = await firstValueFrom(airports.fetchAll());</code></pre></div><p><code>fetch()</code> emits <code>{ entities, annots }</code>. <code>annots</code> holds the annotations of the response:
 <code>count</code>, <code>skip</code> and <code>skiptoken</code> (from the next link), <code>etag</code>, and so on.</p>
+<p><code>fetchMany(n)</code> returns at most <code>n</code> entities. It stops following next links once <code>n</code> entities
+are collected and cuts a larger response down to <code>n</code>. When a next link has no <code>$top</code>, the next
+request drops the <code>$top</code> too, so the server&#39;s continuation is followed as sent. When the last
+page is cut, <code>annots.nextLink</code> is removed. <code>fetchMany(0)</code> sends one request with <code>$top=0</code>; a
+negative or non-integer <code>n</code> fails with a <code>RangeError</code>.</p>
+<p>The merged <code>annots</code> of <code>fetchAll</code> and <code>fetchMany</code> hold the next link of the last page received
+only, so <code>annots.nextLink</code> is undefined once the collection has ended.</p>
 <h2>Changing and copying resources</h2>
 <p><code>query()</code> changes the resource it is called on. Call <code>clone()</code> first to keep the original:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const unitedStates = airports
@@ -213,7 +220,19 @@ russell
 client.action&lt;null, null&gt;(&#39;ResetDataSource&#39;).call(null).subscribe();</code></pre></div><p>The <code>call*</code> helpers choose how the response is read: <code>callProperty</code>, <code>callEntity</code>,
 <code>callEntities</code>, <code>callModel</code>, <code>callCollection</code>, <code>callArraybuffer</code> and <code>callBlob</code>. Generated
 services include typed methods for every callable. See <a href="code-generation.html">Code generation</a>.</p>
-<h2>Singletons</h2>
+<p><code>callEntities</code> returns only the first page of a function that returns a collection. To follow
+the server&#39;s next links, use <code>callAll</code> and <code>callMany</code>, the function counterparts of <code>fetchAll</code>
+and <code>fetchMany</code>. They emit <code>{ entities, annots }</code>, and every page keeps the parameters, the query
+and the request options:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const trips = russell.function&lt;{ userName: string }, Trip&gt;(
+  &#39;Microsoft.OData.SampleService.Models.TripPin.GetFriendsTrips&#39;,
+);
+
+// Every trip: paging set on the resource is removed first
+const { entities: all } = await firstValueFrom(trips.callAll({ userName: &#39;ronaldmundy&#39; }));
+
+// At most 10 trips
+const { entities: ten } = await firstValueFrom(trips.callMany(10, { userName: &#39;ronaldmundy&#39; }));</code></pre></div><h2>Singletons</h2>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">client
   .singleton&lt;Person&gt;(&#39;Me&#39;)
   .fetch()

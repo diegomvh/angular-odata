@@ -690,66 +690,31 @@ export class ODataEntityAnnotations&lt;T&gt; extends ODataAnnotations&lt;T&gt; {
   }
 
   get mediaEtag() {
-    const mediaEtag &#x3D; this.helper.mediaEtag(this.annotations);
-    try {
-      return mediaEtag &amp;&amp; decodeURIComponent(mediaEtag);
-    } catch {
-      return mediaEtag;
-    }
+    return this.helper.mediaEtag(this.annotations);
   }
 
   get metadataEtag() {
-    const metadataEtag &#x3D; this.helper.metadataEtag(this.annotations);
-    try {
-      return metadataEtag &amp;&amp; decodeURIComponent(metadataEtag);
-    } catch {
-      return metadataEtag;
-    }
+    return this.helper.metadataEtag(this.annotations);
   }
 
   get readLink() {
-    const readLink &#x3D; this.helper.readLink(this.annotations);
-    try {
-      return readLink &amp;&amp; decodeURIComponent(readLink);
-    } catch {
-      return readLink;
-    }
+    return this.helper.readLink(this.annotations);
   }
 
   get editLink() {
-    const editLink &#x3D; this.helper.editLink(this.annotations);
-    try {
-      return editLink &amp;&amp; decodeURIComponent(editLink);
-    } catch {
-      return editLink;
-    }
+    return this.helper.editLink(this.annotations);
   }
 
   get mediaReadLink() {
-    const mediaReadLink &#x3D; this.helper.mediaReadLink(this.annotations);
-    try {
-      return mediaReadLink &amp;&amp; decodeURIComponent(mediaReadLink);
-    } catch {
-      return mediaReadLink;
-    }
+    return this.helper.mediaReadLink(this.annotations);
   }
 
   get mediaEditLink() {
-    const mediaEditLink &#x3D; this.helper.mediaEditLink(this.annotations);
-    try {
-      return mediaEditLink &amp;&amp; decodeURIComponent(mediaEditLink);
-    } catch {
-      return mediaEditLink;
-    }
+    return this.helper.mediaEditLink(this.annotations);
   }
 
   get mediaContentType() {
-    const mediaContentType &#x3D; this.helper.mediaContentType(this.annotations);
-    try {
-      return mediaContentType &amp;&amp; decodeURIComponent(mediaContentType);
-    } catch {
-      return mediaContentType;
-    }
+    return this.helper.mediaContentType(this.annotations);
   }
 
   private _properties?: Map&lt;keyof T, Map&lt;string, any&gt;&gt;;
@@ -798,17 +763,22 @@ export class ODataEntitiesAnnotations&lt;T&gt; extends ODataAnnotations&lt;T&gt;
     return new ODataEntitiesAnnotations&lt;any&gt;(this.helper, new Map(this.annotations), this.context);
   }
 
+  /**
+   * Copy of the annotations without the next link.
+   * @returns The annotations without the next link
+   */
+  withoutNextLink(): ODataEntitiesAnnotations&lt;T&gt; {
+    const annotations &#x3D; new Map(this.annotations);
+    annotations.delete(this.helper.ODATA_NEXTLINK);
+    return new ODataEntitiesAnnotations&lt;T&gt;(this.helper, annotations, this.context);
+  }
+
   data(data: { [name: string]: any }) {
     return this.helper.entities(data);
   }
 
   get readLink() {
-    const readLink &#x3D; this.helper.readLink(this.annotations);
-    try {
-      return readLink &amp;&amp; decodeURIComponent(readLink);
-    } catch {
-      return readLink;
-    }
+    return this.helper.readLink(this.annotations);
   }
 
   get count() {
@@ -816,21 +786,11 @@ export class ODataEntitiesAnnotations&lt;T&gt; extends ODataAnnotations&lt;T&gt;
   }
 
   get nextLink() {
-    const nextLink &#x3D; this.helper.nextLink(this.annotations);
-    try {
-      return nextLink &amp;&amp; decodeURIComponent(nextLink);
-    } catch {
-      return nextLink;
-    }
+    return this.helper.nextLink(this.annotations);
   }
 
   get deltaLink() {
-    const deltaLink &#x3D; this.helper.deltaLink(this.annotations);
-    try {
-      return deltaLink &amp;&amp; decodeURIComponent(deltaLink);
-    } catch {
-      return deltaLink;
-    }
+    return this.helper.deltaLink(this.annotations);
   }
 
   get top() {

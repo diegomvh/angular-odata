@@ -276,7 +276,8 @@ page ends this pass silently; it does not reach the <code>errorHandler</code>.</
 <li>From the server. Every page is requested once, stored, and the aggregated result is emitted.</li>
 </ol>
 <p>So the observable emits once (cold or partial cache) or twice (warm cache), never with
-duplicated entities. The other policies apply to each page and emit one result.</p>
+duplicated entities. The other policies apply to each page and emit one result.
+<code>fetchMany(n)</code> applies its limit to both passes, so they request the same pages.</p>
 <h3>Response identity and isolation</h3>
 <p>Response keys include the API partition, resource path and query, transport response
 type, credentials mode, <code>ignoreCacheControl</code>, and the <code>Accept</code>, <code>Accept-Language</code>, and

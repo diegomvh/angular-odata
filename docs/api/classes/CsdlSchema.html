@@ -801,6 +801,9 @@ export class CsdlSchema {
       alias: base?.alias ?? this.Alias,
       annotations: this.Annotations?.flatMap((t) &#x3D;&gt; t.toConfig()),
       enums: this.EnumType?.map((t) &#x3D;&gt; t.toConfig(base?.enums?.find((cs) &#x3D;&gt; cs.name &#x3D;&#x3D;&#x3D; t.Name))),
+      typeDefinitions: this.TypeDefinition?.map((t) &#x3D;&gt;
+        t.toConfig(base?.typeDefinitions?.find((cs) &#x3D;&gt; cs.name &#x3D;&#x3D;&#x3D; t.Name)),
+      ),
       entities: [
         ...(this.ComplexType ?? []).map((t) &#x3D;&gt;
           t.toConfig(base?.entities?.find((cs) &#x3D;&gt; cs.name &#x3D;&#x3D;&#x3D; t.Name)),
