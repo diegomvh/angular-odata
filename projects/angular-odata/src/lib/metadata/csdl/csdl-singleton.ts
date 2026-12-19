@@ -1,6 +1,7 @@
 import { CsdlAnnotable } from './csdl-annotation';
 import type { CsdlEntityContainer } from './csdl-entity-container';
 import { CsdlNavigationPropertyBinding } from './csdl-navigation-property-binding';
+import type { ODataSingletonConfig } from '../../types';
 
 export class CsdlSingleton extends CsdlAnnotable {
   Name: string;
@@ -42,6 +43,15 @@ export class CsdlSingleton extends CsdlAnnotable {
       json['NavigationPropertyBindings'] = this.NavigationPropertyBindings.map((n) => n.toJson());
     }
     return json;
+  }
+
+  override toConfig(): ODataSingletonConfig {
+    return {
+      ...super.toConfig(),
+      name: this.Name,
+      type: this.Type,
+      service: {},
+    } as ODataSingletonConfig;
   }
 
   name() {
