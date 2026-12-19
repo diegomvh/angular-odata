@@ -18,9 +18,145 @@ import { Person, Photo } from '../trippin.config';
 import { HttpHeaders, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { EMPTY } from 'rxjs';
 
 const SERVICE_ROOT = 'https://services.odata.org/v4/TripPinServiceRW/';
 const ENTITY_SET = 'People';
+
+describe('ODataResource callable nullability', () => {
+  const api = new ODataApi({
+    serviceRootUrl: SERVICE_ROOT,
+    schemas: [
+      {
+        namespace: 'Test',
+        entities: [{ name: 'Complex', fields: { value: { type: 'Edm.String' } } }],
+        callables: ['Process', 'Lookup'].map((name) => ({
+          name,
+          parameters: {
+            value: { name: 'value', type: 'Test.Complex' },
+            values: { name: 'values', type: 'Test.Complex', collection: true },
+            strict: { name: 'strict', type: 'Edm.String', nullable: false },
+            strictValues: {
+              name: 'strictValues',
+              type: 'Test.Complex',
+              collection: true,
+              nullable: false,
+            },
+          },
+        })),
+      },
+    ],
+  });
+  api.configure();
+
+  it('should serialize action request bodies and reject invalid nulls', () => {
+    const resource = api.action<any, any>('Test.Process');
+    const request = (body: any) =>
+      new ODataRequest({ api, resource, method: 'POST', body, observe: 'response' });
+    expect(
+      request({ value: null, values: [null, { value: 'x' }], strict: undefined }).body,
+    ).toEqual({ value: null, values: [null, { value: 'x' }] });
+    expect(() => request({ strict: null })).toThrow("Parameter 'strict' does not allow null");
+    expect(() => request({ strictValues: [null] })).toThrow(
+      "Parameter 'strictValues' does not allow null elements",
+    );
+    expect(() => request({ values: null })).toThrow("Collection parameter 'values' cannot be null");
+  });
+
+  it('should render null function arguments and aliases and reject invalid nulls', () => {
+    const resource = api.function<any, any>('Test.Lookup');
+    const params = { value: null, values: [null, { value: 'x' }], strict: undefined };
+    expect(resource.parameters(params).toString()).toBe(
+      'Test.Lookup(value=null,values=[null,{"value":"x"}])',
+    );
+    expect(resource.parameters(params, { alias: true }).toString()).toBe(
+      'Test.Lookup(value=@value,values=@values)?@value=null&@values=[null,{"value":"x"}]',
+    );
+    expect(() => resource.parameters({ strict: null })).toThrow(
+      "Parameter 'strict' does not allow null",
+    );
+    expect(() => resource.parameters({ strictValues: [null] })).toThrow(
+      "Parameter 'strictValues' does not allow null elements",
+    );
+    expect(() => resource.parameters({ values: null })).toThrow(
+      "Collection parameter 'values' cannot be null",
+    );
+  });
+
+  it('should create callable requests with the encoded null values', () => {
+    const requests: ODataRequest<any>[] = [];
+    api.captureRequests(
+      (request) => {
+        requests.push(request);
+        return EMPTY;
+      },
+      () => {
+        api.action<any, any>('Test.Process').call({ value: null, values: [null] });
+        api.function<any, any>('Test.Lookup').call({ value: null, values: [null] });
+        expect(() => api.action<any, any>('Test.Process').call({ strict: null })).toThrow(
+          "Parameter 'strict' does not allow null",
+        );
+        expect(() => api.function<any, any>('Test.Lookup').call({ strict: null })).toThrow(
+          "Parameter 'strict' does not allow null",
+        );
+      },
+    );
+    expect(requests).toHaveLength(2);
+    expect(requests[0].body).toEqual({ value: null, values: [null] });
+    expect(requests[1].path).toBe('Test.Lookup(value=null,values=[null])');
+  });
+
+  it('should use the nullability of the selected binding', () => {
+    const boundApi = new ODataApi({
+      serviceRootUrl: SERVICE_ROOT,
+      schemas: [
+        {
+          namespace: 'Test',
+          entities: [
+            { name: 'First', fields: {} },
+            { name: 'Second', fields: {} },
+          ],
+          callables: [
+            {
+              name: 'Update',
+              bound: true,
+              parameters: {
+                binding: { name: 'binding', type: 'Test.First' },
+                value: { name: 'value', type: 'Edm.String', nullable: true },
+              },
+            },
+            {
+              name: 'Update',
+              bound: true,
+              parameters: {
+                binding: { name: 'binding', type: 'Test.Second' },
+                value: { name: 'value', type: 'Edm.String', nullable: false },
+              },
+            },
+          ],
+        },
+      ],
+    });
+    boundApi.configure();
+    const action = (type: string) =>
+      ODataEntitySetResource.factory(boundApi, {
+        path: 'Entities',
+        type,
+      })
+        .entity(1)
+        .action<any, any>('Test.Update');
+    const request = (type: string) =>
+      new ODataRequest({
+        api: boundApi,
+        resource: action(type),
+        method: 'POST',
+        body: { value: null },
+        observe: 'response',
+      });
+    expect(request('Test.First').body).toEqual({ value: null });
+    expect(() => request('Test.Second')).toThrow("Parameter 'value' does not allow null");
+  });
+});
 
 describe('ODataResource exact numeric values', () => {
   ['Edm.Int64', 'Edm.Decimal'].forEach((type) => {

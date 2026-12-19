@@ -8,6 +8,8 @@ const parameters = `
   <Parameter Name="explicit" Type="Edm.String" Nullable="true"/>
   <Parameter Name="strict" Type="Edm.String" Nullable="false"/>
   <Parameter Name="items" Type="Collection(Edm.String)" Nullable="true"/>
+  <Parameter Name="complexItems" Type="Collection(Test.First)"/>
+  <Parameter Name="strictItems" Type="Collection(Test.First)" Nullable="false"/>
   <Parameter Name="optional" Type="Edm.String" Nullable="false">
     <Annotation Term="Org.OData.Core.V1.OptionalParameter"/>
   </Parameter>
@@ -121,7 +123,7 @@ describe('callable parameter nullability', () => {
         pkg.functions.find((c) => c.name() === 'Lookup')!,
       ]) {
         const legacy =
-          'omitted: string, explicit: string, strict: string, items: string[], optional?: string, optionalNullable?: string';
+          'omitted: string, explicit: string, strict: string, items: string[], complexItems: First[], strictItems: First[], optional?: string, optionalNullable?: string';
         expect(callable.resourceFunction([])).toContain(`{${legacy}}`);
         expect(callable.callableFunction([])).toContain(legacy);
         expect(callable.callableMethod([])).toContain(`{${legacy}}`);
@@ -139,10 +141,10 @@ describe('callable parameter nullability', () => {
       );
     }
     expect(enabled.callableFunction([])).toContain(
-      'omitted: string | null, explicit: string | null, strict: string, items: string[], optional?: string, optionalNullable?: string | null',
+      'omitted: string | null, explicit: string | null, strict: string, items: (string | null)[], complexItems: (First | null)[], strictItems: First[], optional?: string, optionalNullable?: string | null',
     );
     expect(enabled.callableMethod([])).toContain(
-      '{omitted: string | null, explicit: string | null, strict: string, items: string[], optional?: string, optionalNullable?: string | null}',
+      '{omitted: string | null, explicit: string | null, strict: string, items: (string | null)[], complexItems: (First | null)[], strictItems: First[], optional?: string, optionalNullable?: string | null}',
     );
   });
 
@@ -223,28 +225,28 @@ describe('callable parameter nullability', () => {
       new FirstModel().shared(null);
       // @ts-expect-error the other bound model is non-nullable
       new SecondModel().shared(null);
-      legacy.callGlobal('x', 'x', 'x', []);
-      legacyFalse.callGlobal('x', 'x', 'x', []);
+      legacy.callGlobal('x', 'x', 'x', [], [], []);
+      legacyFalse.callGlobal('x', 'x', 'x', [], [], []);
       // @ts-expect-error omitted nullable facet remains non-nullable in legacy mode
-      legacy.callGlobal(null, 'x', 'x', []);
+      legacy.callGlobal(null, 'x', 'x', [], [], []);
       // @ts-expect-error explicit true remains non-nullable with the option omitted
-      legacy.callGlobal('x', null, 'x', []);
+      legacy.callGlobal('x', null, 'x', [], [], []);
       // @ts-expect-error explicit true remains non-nullable with the option false
-      legacyFalse.callGlobal('x', null, 'x', []);
+      legacyFalse.callGlobal('x', null, 'x', [], [], []);
       // @ts-expect-error optional explicit true also remains non-nullable
-      new LegacyModel0().global('x', 'x', 'x', [], undefined, null);
+      new LegacyModel0().global('x', 'x', 'x', [], [], [], undefined, null);
       // @ts-expect-error the legacy resource rejects null for explicit true
-      legacyFalse.global().call({omitted: 'x', explicit: null, strict: 'x', items: []});
+      legacyFalse.global().call({omitted: 'x', explicit: null, strict: 'x', items: [], complexItems: [], strictItems: []});
       first.callShared(1, null);
       // @ts-expect-error non-nullable parameter on the other binding
       second.callShared(1, null);
-      container.callGlobal(null, null, 'x', []);
-      container.callGlobal(null, null, 'x', [], undefined, null);
-      container.callLookup(null, null, 'x', []);
+      container.callGlobal(null, null, 'x', [null], [null, {id: 1}], []);
+      container.callGlobal(null, null, 'x', [], [], [], undefined, null);
+      container.callLookup(null, null, 'x', [], [], []);
       // @ts-expect-error functions also reject null for explicitly non-nullable parameters
-      container.callLookup(null, null, null, []);
-      model.global(null, null, 'x', []);
-      model.lookup(null, null, 'x', []);
+      container.callLookup(null, null, null, [], [], []);
+      model.global(null, null, 'x', [], [], []);
+      model.lookup(null, null, 'x', [], [], []);
       container.callFlexible();
       container.callFlexible('x');
       container.callFlexible(undefined, 1);
@@ -253,14 +255,16 @@ describe('callable parameter nullability', () => {
       // @ts-expect-error required nullable is not optional
       container.callGlobal();
       // @ts-expect-error explicit false rejects null
-      container.callGlobal(null, null, null, []);
+      container.callGlobal(null, null, null, [], [], []);
       // @ts-expect-error collection itself is not nullable
-      container.callGlobal(null, null, 'x', null);
+      container.callGlobal(null, null, 'x', null, [], []);
+      // @ts-expect-error non-nullable collection elements reject null
+      container.callGlobal(null, null, 'x', [], [], [null]);
       // @ts-expect-error optional non-nullable rejects null
-      container.callGlobal(null, null, 'x', [], null);
-      container.global().call({omitted: null, explicit: null, strict: 'x', items: []});
+      container.callGlobal(null, null, 'x', [], [], [], null);
+      container.global().call({omitted: null, explicit: null, strict: 'x', items: [], complexItems: [null], strictItems: []});
       // @ts-expect-error resource still requires the nullable parameter
-      container.global().call({explicit: null, strict: 'x', items: []});
+      container.global().call({explicit: null, strict: 'x', items: [], complexItems: [], strictItems: []});
       collection.callChoices(null, 1);
       collection.callChoices(1, null);
       model.choices(null, 1);

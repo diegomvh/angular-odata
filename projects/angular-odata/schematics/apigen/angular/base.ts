@@ -114,10 +114,10 @@ export class Callable {
   }
 
   private parameterType(param: CsdlParameter): string {
-    const type = `${this.typescriptType(param.Type)}${param.Collection ? '[]' : ''}`;
-    return this.nullableByDefault && !param.Collection && (param.Nullable ?? true)
-      ? `${type} | null`
-      : type;
+    const type = this.typescriptType(param.Type);
+    const nullable = this.nullableByDefault && (param.Nullable ?? true);
+    if (param.Collection) return nullable ? `(${type} | null)[]` : `${type}[]`;
+    return nullable ? `${type} | null` : type;
   }
 
   private parameterVariants(parameters: CsdlParameter[]): string[][] {

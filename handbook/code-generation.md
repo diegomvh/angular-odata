@@ -52,14 +52,17 @@ explicit `Nullable="true"`.
 
 For callable input parameters, the default legacy mode ignores nullability facets, including
 explicit `Nullable="true"`. With `nullableByDefault: true`, omitted or explicitly true facets
-add `| null`; explicit `Nullable="false"` remains non-nullable. A parameter's `OptionalParameter` annotation and
-overload presence continue to determine whether it can be omitted, independently of whether it
-accepts `null`. Collection parameters do not acquire `| null` on the collection itself.
+add `| null` to single values or to collection elements; explicit `Nullable="false"` remains
+non-nullable. Collections themselves are never nullable. A parameter's `OptionalParameter`
+annotation and overload presence continue to determine whether it can be omitted, independently
+of whether it accepts `null`.
 When overloads of one operation and binding declare different parameter types or facets, the
 opt-in mode also generates one signature per overload instead of merging the first declaration of
 each parameter. Leaving the option disabled preserves legacy callable parameter types. Enabling it and regenerating
 may widen input signatures, which can affect type assignments and overrides. See
 [OData CSDL 4.0 §12.4.3](https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Toc453752594).
+Runtime serialization enforces callable nullability independently of this generation option;
+see [Functions and actions](resources.html#functions-and-actions).
 
 The schematic creates a folder named after the API. For TripPin, the demo application has:
 
