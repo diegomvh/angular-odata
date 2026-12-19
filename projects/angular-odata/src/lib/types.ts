@@ -149,6 +149,8 @@ export interface ParserOptions {
   numericAsString?: boolean;
   streaming?: boolean;
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
   deleteRefBy?: 'path' | 'id';
   nonParenthesisForEmptyParameterFunction?: boolean;
 }
@@ -227,6 +229,8 @@ export interface ODataApiConfigOptions {
   cacheInvalidation?: CacheInvalidation;
   bodyQueryOptions?: QueryOption[];
   stringAsEnum?: boolean;
+  /** Reject enum values that are not declared by the enum type. */
+  strictEnums?: boolean;
   /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
   numericAsString?: boolean;
   //https://github.com/OData/WebApi/issues/1974

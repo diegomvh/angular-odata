@@ -20,6 +20,10 @@ export class ODataApiOptions implements ODataApiConfigOptions {
    * Send enum as string in the request
    */
   stringAsEnum: boolean;
+  /**
+   * Reject enum values that are not declared by the enum type.
+   */
+  strictEnums: boolean;
   /** Read Edm.Int64 and Edm.Decimal values as strings instead of JavaScript numbers. */
   numericAsString: boolean;
   /**
@@ -113,6 +117,7 @@ export class ODataApiOptions implements ODataApiConfigOptions {
   constructor(config: ODataApiConfigOptions) {
     this.version = config.version || DEFAULT_VERSION;
     this.stringAsEnum = config.stringAsEnum || false;
+    this.strictEnums = config.strictEnums ?? false;
     this.numericAsString = config.numericAsString ?? false;
     this.params = config.params || {};
     this.headers = config.headers || {};
@@ -136,6 +141,7 @@ export class ODataApiOptions implements ODataApiConfigOptions {
     return {
       version: this.version,
       stringAsEnum: this.stringAsEnum,
+      strictEnums: this.strictEnums,
       numericAsString: this.numericAsString,
       deleteRefBy: this.deleteRefBy,
       nonParenthesisForEmptyParameterFunction: this.nonParenthesisForEmptyParameterFunction,

@@ -96,6 +96,9 @@ export class ODataEnumTypeParser<E> extends ODataAnnotatable implements FieldPar
   deserialize(value: string, options?: ParserOptions): E {
     // string -> number
     const parserOptions = { ...this.parserOptions, ...options };
+    if (parserOptions.strictEnums && value != null) {
+      this.assertValid(value);
+    }
     if (this.flags) {
       return this.fields(value).reduce((acc, f) => acc | f.value, 0) as E;
     } else {
@@ -108,6 +111,9 @@ export class ODataEnumTypeParser<E> extends ODataAnnotatable implements FieldPar
     // Enum are string | number
     // string | number -> string
     const parserOptions = { ...this.parserOptions, ...options };
+    if (parserOptions.strictEnums && value != null) {
+      this.assertValid(value);
+    }
     if (this.flags) {
       let names = this.fields(value as number).map((f) => f.name);
       if (names.length === 0) names = [`${value}`];
@@ -127,6 +133,37 @@ export class ODataEnumTypeParser<E> extends ODataAnnotatable implements FieldPar
     const serialized = this.serialize(value, parserOptions);
     if (serialized === undefined) return undefined;
     return parserOptions?.stringAsEnum ? raw(`'${serialized}'`) : raw(serialized);
+  }
+
+  private assertValid(value: unknown): void {
+    if (!this.flags) {
+      if (
+        (typeof value !== 'string' && typeof value !== 'number') ||
+        this.field(value) === undefined
+      ) {
+        this.throwInvalidValue(value);
+      }
+      return;
+    }
+
+    if (typeof value === 'string') {
+      if (value !== '0' && value.split(',').some((name) => this.field(name.trim()) === undefined)) {
+        this.throwInvalidValue(value);
+      }
+      return;
+    }
+
+    if (typeof value === 'number') {
+      const matched = this.fields(value).reduce((acc, field) => acc | field.value, 0);
+      if (value !== 0 && matched !== value) this.throwInvalidValue(value);
+      return;
+    }
+
+    this.throwInvalidValue(value);
+  }
+
+  private throwInvalidValue(value: unknown): never {
+    throw new Error(`Invalid value '${String(value)}' for enum '${this.namespace}.${this.name}'`);
   }
 
   // Json Schema

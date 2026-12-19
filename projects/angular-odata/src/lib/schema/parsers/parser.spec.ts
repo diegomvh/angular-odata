@@ -156,6 +156,12 @@ describe('ODataClient', () => {
               parameters: {
                 entity: { name: 'entity', type: 'ParserTesting.Testing' },
                 Notes: { name: 'Notes', type: 'Edm.String' },
+                ColorParam: { name: 'ColorParam', type: 'ParserTesting.Color' },
+                ColorsParam: {
+                  name: 'ColorsParam',
+                  type: 'ParserTesting.Color',
+                  collection: true,
+                },
                 Complexes: { name: 'Complexes', type: 'ParserTesting.Complex', collection: true },
               },
               return: { type: 'ParserTesting.Testing' },
@@ -206,6 +212,23 @@ describe('ODataClient', () => {
     expect(field.deserialize('Female', schema.api.options)).toEqual(PersonGender.Female);
   });
 
+  it('should validate scalar enum values when strict enum parsing is enabled', () => {
+    const parser = api.parserForType<Color>('ParserTesting.Color') as ODataEnumTypeParser<Color>;
+    const options = { ...api.options, strictEnums: true };
+
+    expect(parser.deserialize('Yellow', options)).toEqual(Color.Yellow);
+    expect(parser.serialize(Color.Yellow, options)).toEqual('Yellow');
+    expect(parser.encode(Color.Yellow, options)).toEqual(raw(`'Yellow'`));
+    expect(
+      parser.serialize(Color.Yellow, { strictEnums: true, stringAsEnum: false }),
+    ).toEqual(`ParserTesting.Color'Yellow'`);
+    expect(() => parser.deserialize('Unknown', options)).toThrow(/ParserTesting\.Color/);
+    expect(() => parser.serialize(99 as Color, options)).toThrow(/ParserTesting\.Color/);
+    expect(() => parser.encode(99 as Color, options)).toThrow(/ParserTesting\.Color/);
+    expect(parser.deserialize('Unknown')).toBeUndefined();
+    expect(parser.serialize('Unknown' as unknown as Color)).toEqual('Unknown');
+  });
+
   it('should serialize flags', () => {
     const parser = client.parserForType(`${CUSTOM_NAMESPACE}.FlagEnums`) as ODataEnumTypeParser<FlagEnums>;
     expect(parser !== undefined).toBeTruthy();
@@ -219,6 +242,19 @@ describe('ODataClient', () => {
     expect(parser !== undefined).toBeTruthy();
     expect(parser.deserialize('Flag4')).toEqual(FlagEnums.Flag4);
     expect(parser.deserialize('0')).toEqual(<FlagEnums>0);
+  });
+
+  it('should validate flag enum values when strict enum parsing is enabled', () => {
+    const parser = client.parserForType<FlagEnums>(
+      `${CUSTOM_NAMESPACE}.FlagEnums`,
+    ) as ODataEnumTypeParser<FlagEnums>;
+    const options = { strictEnums: true, stringAsEnum: true };
+
+    expect(parser.deserialize('Flag1,Flag4', options)).toEqual(FlagEnums.Flag1 | FlagEnums.Flag4);
+    expect(parser.deserialize('0', options)).toEqual(0);
+    expect(parser.serialize(FlagEnums.Flag1 | FlagEnums.Flag4, options)).toEqual('Flag1,Flag4');
+    expect(() => parser.deserialize('Flag1,Unknown', options)).toThrow(/FlagEnums/);
+    expect(() => parser.serialize(9 as FlagEnums, options)).toThrow(/FlagEnums/);
   });
 
   it('should pack flags', () => {
@@ -428,6 +464,27 @@ describe('ODataClient', () => {
     });
   });
 
+  it('should validate enum collections and preserve nullable and omitted fields', () => {
+    const parser = api.parserForType<any>('ParserTesting.EnumCollections') as Parser<any>;
+    const options = { ...api.options, strictEnums: true };
+
+    expect(parser.deserialize({ color: null }, options)).toEqual({ color: null });
+    expect(parser.serialize({ color: null }, options)).toEqual({ color: null });
+    expect(parser.serialize({}, options)).toEqual({});
+    expect(() => parser.deserialize({ colors: ['Red', 'Unknown'] }, options)).toThrow(
+      /ParserTesting\.Color/,
+    );
+    expect(() =>
+      parser.serialize({ colors: [Color.Red, 99 as Color] }, options),
+    ).toThrow(/ParserTesting\.Color/);
+
+    const field = api
+      .findStructuredType<any>('ParserTesting.EnumCollections')!
+      .field('colors') as ODataStructuredTypeFieldParser<any>;
+    expect(field.encode([Color.Red], options)).toEqual([raw(`'Red'`)]);
+    expect(() => field.encode([Color.Red, 99 as Color], options)).toThrow(/ParserTesting\.Color/);
+  });
+
   it('should serialize collection of enums', () => {
     const parser = api.parserForType<any>('ParserTesting.EnumCollections') as Parser<any>;
     const value = {
@@ -493,6 +550,23 @@ describe('ODataClient', () => {
         },
       ],
     });
+  });
+
+  it('should validate callable enum parameters and preserve omitted parameters', () => {
+    const parser = api.findCallable<any>('ParserTesting.TestingAction') as Parser<any>;
+    const options = { ...api.options, strictEnums: true };
+
+    expect(
+      parser.serialize(
+        { ColorParam: Color.Yellow, ColorsParam: [Color.Red] },
+        options,
+      ),
+    ).toEqual({ ColorParam: 'Yellow', ColorsParam: ['Red'] });
+    expect(parser.serialize({ ColorParam: undefined }, options)).toEqual({});
+    expect(() => parser.serialize({ ColorParam: 99 }, options)).toThrow(/ParserTesting\.Color/);
+    expect(() =>
+      parser.encode({ ColorsParam: [Color.Red, 'Unknown'] }, options),
+    ).toThrow(/ParserTesting\.Color/);
   });
 
   it('should defaults attrs for entity', () => {
