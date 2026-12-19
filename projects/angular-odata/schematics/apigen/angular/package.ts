@@ -149,7 +149,7 @@ export class Package {
       if (callable !== undefined) {
         callable.addOverload(f);
       } else {
-        callables.push(new Callable(this, f));
+        callables.push(new Callable(this, f, options.nullableByDefault ?? false));
       }
       return callables;
     }, [] as Callable[]);
@@ -158,7 +158,7 @@ export class Package {
       if (callable !== undefined) {
         callable.addOverload(a);
       } else {
-        callables.push(new Callable(this, a));
+        callables.push(new Callable(this, a, options.nullableByDefault ?? false));
       }
       return callables;
     }, [] as Callable[]);

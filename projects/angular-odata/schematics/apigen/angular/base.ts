@@ -28,6 +28,7 @@ export class Callable {
   constructor(
     protected pkg: Package,
     protected callable: CsdlCallable,
+    private nullableByDefault: boolean,
   ) {
     this.callables.push(callable);
   }
@@ -112,6 +113,83 @@ export class Callable {
     };
   }
 
+  private parameterType(param: CsdlParameter): string {
+    const type = `${this.typescriptType(param.Type)}${param.Collection ? '[]' : ''}`;
+    return this.nullableByDefault && !param.Collection && (param.Nullable ?? true)
+      ? `${type} | null`
+      : type;
+  }
+
+  private parameterVariants(parameters: CsdlParameter[]): string[][] {
+    // Legacy mode keeps the single merged signature built from the first declaration of each name.
+    if (!this.nullableByDefault) return [parameters.map((p) => this.parameterType(p))];
+    const variants = this.callables.map((callable) =>
+      parameters.map((param) => {
+        const actual = (callable.Parameter ?? []).find(
+          (p) => p !== callable.bindingParameter() && p.Name === param.Name,
+        );
+        // A missing overload parameter remains omittable, but cannot take another overload's value.
+        return actual ? this.parameterType(actual) : 'never';
+      }),
+    );
+    return variants.filter(
+      (variant, index) =>
+        variants.findIndex((other) => other.join('\0') === variant.join('\0')) === index,
+    );
+  }
+
+  private parameterObjectType(parameters: CsdlParameter[], optional: CsdlParameter[]): string {
+    if (parameters.length === 0) return 'null';
+    return this.parameterVariants(parameters)
+      .map(
+        (types) =>
+          `{${parameters.map((p, i) => `${p.Name}${optional.includes(p) ? '?' : ''}: ${types[i]}`).join(', ')}}`,
+      )
+      .join(' | ');
+  }
+
+  private methodArguments(
+    parameters: CsdlParameter[],
+    optional: CsdlParameter[],
+    prefix: string[],
+    optionsType: string,
+  ): string {
+    const variants = this.parameterVariants(parameters);
+    if (variants.length === 1) {
+      return [
+        ...prefix,
+        ...parameters.map(
+          (p, i) => `${p.Name}${optional.includes(p) ? '?' : ''}: ${variants[0][i]}`,
+        ),
+        `options?: ${optionsType}`,
+      ].join(', ');
+    }
+    const names = [
+      ...prefix.map((p) => p.split(':')[0]),
+      ...parameters.map((p) => p.Name),
+      'options',
+    ];
+    const tuples = variants.map((types) =>
+      [
+        ...prefix,
+        ...parameters.map(
+          (p, i) => `${p.Name}${optional.includes(p) ? '?' : ''}: ${types[i]}`,
+        ),
+        `options?: ${optionsType}`,
+      ].join(', '),
+    );
+    return `...[${names.join(', ')}]: ${tuples.map((tuple) => `[${tuple}]`).join(' | ')}`;
+  }
+
+  /** Non-primitive parameter types referenced by the generated signatures. */
+  parameterImportTypes(): string[] {
+    const { required, optional } = this.parameters();
+    const params = this.nullableByDefault
+      ? this.callables.flatMap((c) => (c.Parameter ?? []).filter((p) => p !== c.bindingParameter()))
+      : [...required, ...optional];
+    return params.map((p) => p.Type).filter((t) => !t.startsWith('Edm.'));
+  }
+
   returnType() {
     return this.callable.ReturnType;
   }
@@ -133,15 +211,7 @@ export class Callable {
     const keyed = binding !== undefined && !binding.Collection;
     const keyParameter = keyed ? `key: EntityKey<${bindingType}>` : '';
     const key = keyed ? `key` : '';
-    const parametersType =
-      parameters.length === 0
-        ? 'null'
-        : `{${parameters
-            .map((p) => {
-              const op = optional.includes(p);
-              return `${p.Name}${op ? '?' : ''}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`;
-            })
-            .join(', ')}}`;
+    const parametersType = this.parameterObjectType(parameters, optional);
     if (binding === undefined) {
       // Unbound callables are addressed by their entity container import name.
       return `public ${methodName}() {
@@ -173,24 +243,14 @@ export class Callable {
 
     const bindingType = binding !== undefined ? this.typescriptType(binding.Type) : '';
     const baseMethod = isFunction ? 'callFunction' : 'callAction';
+    const types = this.parameterObjectType(parameters, optional);
     const parametersCall =
-      parameters.length === 0 ? 'null' : `{${parameters.map((p) => p.Name).join(', ')}}`;
+      parameters.length === 0
+        ? 'null'
+        : `{${parameters.map((p) => p.Name).join(', ')}}${this.parameterVariants(parameters).length > 1 ? ` as ${types}` : ''}`;
 
     // Method arguments
     const keyed = binding !== undefined && !binding.Collection;
-    let args = keyed ? [`key: EntityKey<${bindingType}>`] : [];
-    args = [
-      ...args,
-      ...(required.length === 0
-        ? []
-        : required.map((p) => `${p.Name}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
-    ];
-    args = [
-      ...args,
-      ...(optional.length === 0
-        ? []
-        : optional.map((p) => `${p.Name}?: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
-    ];
     const optionsType =
       returnType !== undefined && this.isPrimitive(returnType.Type)
         ? isFunction
@@ -199,13 +259,18 @@ export class Callable {
         : isFunction
           ? `ODataFunctionOptions<${retType}>`
           : `ODataActionOptions<${retType}>`;
-    args.push(`options?: ${optionsType}`);
+    const args = this.methodArguments(
+      parameters,
+      optional,
+      keyed ? [`key: EntityKey<${bindingType}>`] : [],
+      optionsType,
+    );
 
     // Key parameter
     const key = keyed ? `key` : '';
 
     // Render
-    return `public call${methodName}(${args.join(', ')}) {
+    return `public call${methodName}(${args}) {
     return this.${baseMethod}(${parametersCall}, this.${methodResourceName}(${key}), '${responseType}', options);
   }`;
   }
@@ -248,23 +313,11 @@ export class Callable {
               : ` as Observable<${returnModel!.importedName(imports)}<${returnEntityType!.importedName(imports)}>>`;
 
     const baseMethod = isFunction ? 'callFunction' : 'callAction';
+    const types = this.parameterObjectType(parameters, optional);
     const parametersCall =
-      parameters.length === 0 ? 'null' : `{${parameters.map((p) => p.Name).join(', ')}}`;
-
-    // Method arguments
-    let args: string[] = [];
-    args = [
-      ...args,
-      ...(required.length === 0
-        ? []
-        : required.map((p) => `${p.Name}: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
-    ];
-    args = [
-      ...args,
-      ...(optional.length === 0
-        ? []
-        : optional.map((p) => `${p.Name}?: ${this.typescriptType(p.Type)}${p.Collection ? '[]' : ''}`)),
-    ];
+      parameters.length === 0
+        ? 'null'
+        : `{${parameters.map((p) => p.Name).join(', ')}}${this.parameterVariants(parameters).length > 1 ? ` as ${types}` : ''}`;
     const optionsType =
       returnType !== undefined && this.isPrimitive(returnType.Type)
         ? isFunction
@@ -273,15 +326,10 @@ export class Callable {
         : isFunction
           ? `ODataFunctionOptions<${retType}>`
           : `ODataActionOptions<${retType}>`;
-    const fargs = [...args, `options?: ${optionsType}`];
-
-    let types = 'null';
-    if (parameters.length > 0) {
-      types = `{${args.join(', ')}}`;
-    }
+    const fargs = this.methodArguments(parameters, optional, [], optionsType);
 
     // Render
-    return `public ${methodName}(${fargs.join(', ')}) {
+    return `public ${methodName}(${fargs}) {
     return this.${baseMethod}<${types}, ${retType}>('${callableNamespaceQualifiedName}', ${parametersCall}, '${responseType}', options)${callableReturnType};
   }`;
   }
