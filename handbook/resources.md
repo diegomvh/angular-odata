@@ -140,6 +140,13 @@ The `call*` helpers choose how the response is read: `callProperty`, `callEntity
 `callEntities`, `callModel`, `callCollection`, `callArraybuffer` and `callBlob`. Generated
 services include typed methods for every callable. See [Code generation](code-generation.html).
 
+With callable metadata configured, `undefined` parameters are omitted. Nullable parameters
+serialize `null` as JSON null in action bodies or the `null` literal in function URLs. Collection
+parameters cannot themselves be null; their elements may be null unless `Nullable="false"`.
+Explicit nulls that violate these rules throw a synchronous parser error before the request.
+When overloads share a name and binding, the runtime currently merges their parameter metadata;
+the last declaration of a shared parameter determines its parser and nullability.
+
 `callEntities` returns only the first page of a function that returns a collection. To follow
 the server's next links, use `callAll` and `callMany`, the function counterparts of `fetchAll`
 and `fetchMany`. They emit `{ entities, annots }`, and every page keeps the parameters, the query

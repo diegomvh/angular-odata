@@ -35,7 +35,7 @@
     },
     "nullableByDefault": {
       "type": "boolean",
-      "description": "Treat omitted Nullable attributes on single-valued properties as nullable.",
+      "description": "Treat omitted Nullable attributes on single-valued properties as nullable and honor callable parameter nullability.",
       "default": false
     },
     "project": {

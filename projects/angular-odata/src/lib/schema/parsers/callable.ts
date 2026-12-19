@@ -7,6 +7,7 @@ import {
 } from '../../types';
 import { ODataEnumTypeParser } from './enum-type';
 import { ODataStructuredTypeParser } from './structured-type';
+import { raw } from '../../resources/query';
 
 export class ODataParameterParser<T> {
   name: string;
@@ -26,17 +27,29 @@ export class ODataParameterParser<T> {
 
   serialize(value: T, options?: ParserOptions): any {
     const parserOptions = { ...this.parserOptions, ...options };
-    return Array.isArray(value)
-      ? value.map((v) => this.parser.serialize(v, parserOptions))
-      : this.parser.serialize(value, parserOptions);
+    return this.mapValue(value, (v) => this.parser.serialize(v, parserOptions), null);
   }
 
   //Encode
   encode(value: any, options?: ParserOptions): any {
     const parserOptions = { ...this.parserOptions, ...options };
-    return Array.isArray(value)
-      ? value.map((v) => this.parser.encode(v, parserOptions))
-      : this.parser.encode(value, parserOptions);
+    return this.mapValue(value, (v) => this.parser.encode(v, parserOptions), raw('null'));
+  }
+
+  private mapValue(value: any, parse: (value: any) => any, nullValue: any): any {
+    if (value === null && this.collection) {
+      throw new Error(`Collection parameter '${this.name}' cannot be null`);
+    }
+    const parseElement = (element: any) => {
+      if (element !== null) return parse(element);
+      if (this.nullable === false) {
+        throw new Error(
+          `Parameter '${this.name}' does not allow null${this.collection ? ' elements' : ''}`,
+        );
+      }
+      return nullValue;
+    };
+    return Array.isArray(value) ? value.map(parseElement) : parseElement(value);
   }
 
   configure({
