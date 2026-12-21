@@ -86,6 +86,51 @@ describe('ODataMetadata', () => {
     expect(people.entityType).toEqual(`${TRIPPIN_NAMESPACE}.Person`);
   });
 
+  it('should include singleton configs in their respective containers', () => {
+    const config = ODataMetadata.fromJson({
+      Version: '4.0',
+      References: [],
+      Schemas: [
+        {
+          Namespace: 'Example',
+          EntityContainer: [
+            {
+              Name: 'FirstContainer',
+              Singleton: [
+                {
+                  Name: 'Me',
+                  Type: 'Example.User',
+                  Annotation: [{ Term: 'Example.Caption', String: 'Current user' }],
+                },
+              ],
+            },
+            {
+              Name: 'SecondContainer',
+              Singleton: [{ Name: 'Settings', Type: 'Example.Settings' }],
+            },
+          ],
+        },
+      ],
+    }).toConfig();
+    const containers = config.schemas?.[0]?.containers ?? [];
+
+    expect(containers.map((container) => container.name)).toEqual([
+      'FirstContainer',
+      'SecondContainer',
+    ]);
+    expect(containers[0].singletons?.[0]).toMatchObject({
+      name: 'Me',
+      type: 'Example.User',
+      service: {},
+      annotations: [{ term: 'Example.Caption', string: 'Current user' }],
+    });
+    expect(containers[1].singletons?.[0]).toMatchObject({
+      name: 'Settings',
+      type: 'Example.Settings',
+      service: {},
+    });
+  });
+
   it('should create annotations for schema', () => {
     const config = TripPinMetadata.toConfig({
       name: TRIPPIN_CONFIG_NAME,

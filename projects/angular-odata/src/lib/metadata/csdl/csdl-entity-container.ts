@@ -80,6 +80,7 @@ export class CsdlEntityContainer extends CsdlAnnotable {
       ...super.toConfig(),
       name: this.Name,
       entitySets: this.EntitySet?.map((t) => t.toConfig()),
+      singletons: this.Singleton?.map((t) => t.toConfig()),
     };
   }
 }
