@@ -23,7 +23,7 @@ ng generate angular-odata:apigen --name=TripPin --metadata='https://services.oda
 | `project`           | Angular project. Defaults to the current project.                                                                                      |
 | `models`            | Generate model and collection classes. Default: `true`.                                                                                |
 | `staticMetadata`    | Save the metadata to `metadata.json` and build the configuration from it, instead of fetching `$metadata` at startup. Default: `true`. |
-| `nullableByDefault` | Treat omitted `Nullable` attributes on single-valued properties as nullable. Default: `false` to preserve existing generated types. |
+| `nullableByDefault` | Treat omitted `Nullable` on single-valued properties as nullable and honor callable parameter nullability. Default: `false` for compatibility. |
 
 OData CSDL 4.0 defaults omitted `Nullable` to `true` for single-valued structural and navigation
 properties. Enable `nullableByDefault` to opt into this behavior. An omitted or explicitly true
@@ -45,10 +45,24 @@ label?: string | null;
 
 The option does not change collection types: collection nullability concerns elements, and
 omitting the facet does not make the collection itself nullable. Nullable collection-element typing
-is not changed here. Callable parameter and return types are also unchanged. See [OData CSDL 4.0
+is not changed here. Callable return types are also unchanged. See [OData CSDL 4.0
 §6.2.1 and §7.1.3](https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Attribute_Nullable)
 and [PR #107](https://github.com/diegomvh/angular-odata/pull/107), which added handling for
 explicit `Nullable="true"`.
+
+For callable input parameters, the default legacy mode ignores nullability facets, including
+explicit `Nullable="true"`. With `nullableByDefault: true`, omitted or explicitly true facets
+add `| null` to single values or to collection elements; explicit `Nullable="false"` remains
+non-nullable. Collections themselves are never nullable. A parameter's `OptionalParameter`
+annotation and overload presence continue to determine whether it can be omitted, independently
+of whether it accepts `null`.
+When overloads of one operation and binding declare different parameter types or facets, the
+opt-in mode also generates one signature per overload instead of merging the first declaration of
+each parameter. Leaving the option disabled preserves legacy callable parameter types. Enabling it and regenerating
+may widen input signatures, which can affect type assignments and overrides. See
+[OData CSDL 4.0 §12.4.3](https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Toc453752594).
+Runtime serialization enforces callable nullability independently of this generation option;
+see [Functions and actions](resources.html#functions-and-actions).
 
 The schematic creates a folder named after the API. For TripPin, the demo application has:
 

@@ -95,12 +95,7 @@ export class Service extends Base {
       if (ret !== undefined && !ret.Type.startsWith('Edm.')) {
         imports.push(ret.Type);
       }
-      const { binding, required, optional } = call.parameters();
-      for (let param of [...required, ...optional]) {
-        if (!param.Type.startsWith('Edm.')) {
-          imports.push(param.Type);
-        }
-      }
+      imports.push(...call.parameterImportTypes());
     }
     return imports;
   }
