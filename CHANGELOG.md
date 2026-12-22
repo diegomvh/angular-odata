@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ODataModel.revision()` and `ODataCollection.revision()` to detect changes in the data of the
+  same instance, including pooled models refreshed from the server
+
 ### Changed
 
 - **Breaking:** `ODataModel.clone()` and `ODataCollection.clone()` are shallow by default and
@@ -17,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Deep clones no longer take nested entities from the model pool nor reparent them away from
   the original
+- The client id is no longer taken as a dynamic property when assigning to open types
 
 ## [0.143.0] - 2026-02-20
 

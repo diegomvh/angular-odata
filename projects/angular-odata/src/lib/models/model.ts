@@ -49,6 +49,7 @@ export class ODataModel<T> {
   _attributes: Map<string, ODataModelAttribute<any>> = new Map<string, ODataModelAttribute<any>>();
   _annotations!: ODataEntityAnnotations<T>;
   _state: ODataModelState = ODataModelState.Detached;
+  _revision: number = 0;
   _meta: ODataModelOptions<T>;
   // Events
   events$: ODataModelEventEmitter<T>;
@@ -90,6 +91,7 @@ export class ODataModel<T> {
       data = Objects.merge(this.defaults(), data as { [name: string]: any }) as Partial<T>;
 
     this.assign(data, { reset });
+    this._revision = 0;
   }
 
   public static factory<T>(
@@ -197,6 +199,18 @@ export class ODataModel<T> {
 
   annots() {
     return this._annotations;
+  }
+
+  /**
+   * The revision of the data of the model.
+   * It starts at 0 and grows every time a value of the model, or of a nested model or
+   * collection, changes: by assignment, reset, fetch or save. Two reads that return the
+   * same revision mean that the data did not change in between.
+   * Only compare revisions of the same instance; the step between revisions is not meaningful.
+   * @returns The current revision
+   */
+  revision(): number {
+    return this._revision;
   }
 
   key({
@@ -356,6 +370,7 @@ export class ODataModel<T> {
   }
 
   clear({ silent = false }: { silent?: boolean } = {}) {
+    if (this._attributes.size > 0) this._revision++;
     this._attributes.clear();
     if (!silent) {
       this.events$.trigger(ODataModelEventType.Update);

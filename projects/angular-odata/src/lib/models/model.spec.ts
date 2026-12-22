@@ -519,6 +519,95 @@ describe('ODataModel', () => {
     });
   });
 
+  describe('revision', () => {
+    it('should start at zero', () => {
+      expect(loaded().revision()).toBe(0);
+      expect(created({ FirstName: 'New' }).revision()).toBe(0);
+      expect(loaded().clone({ deep: true }).revision()).toBe(0);
+    });
+
+    it('should grow when a value changes, also silently', () => {
+      const model = loaded();
+      model.FirstName = 'Rusty';
+      const revision = model.revision();
+      expect(revision).toBeGreaterThan(0);
+      model.assign({ LastName: 'White' }, { silent: true });
+      expect(model.revision()).toBeGreaterThan(revision);
+    });
+
+    it('should not grow when the same value is set', () => {
+      const model = loaded();
+      model.FirstName = 'Russell';
+      model.assign({ LastName: 'Whyte' });
+      model.assign(RUSSELL, { reset: true });
+      expect(model.revision()).toBe(0);
+    });
+
+    it('should not take the client id as a dynamic property of an open type', () => {
+      const model = loaded();
+      model.assign(RUSSELL, { reset: true });
+      expect((model.toEntity() as any).AddressInfo[0]).not.toHaveProperty('_cid');
+    });
+
+    it('should grow on reset and clear', () => {
+      const model = loaded();
+      model.FirstName = 'Rusty';
+      let revision = model.revision();
+      model.reset();
+      expect(model.revision()).toBeGreaterThan(revision);
+      revision = model.revision();
+      model.reset();
+      expect(model.revision()).toBe(revision);
+      model.clear();
+      expect(model.revision()).toBeGreaterThan(revision);
+    });
+
+    it('should grow when a nested model changes', () => {
+      const model = loaded({ ...RUSSELL, Photo: { Id: 1, Name: 'me' } });
+      (model.Photo as any).Name = 'other';
+      expect(model.revision()).toBeGreaterThan(0);
+      const revision = model.revision();
+      model.assign({ Photo: { Id: 1, Name: 'again' } }, { silent: true });
+      expect(model.revision()).toBeGreaterThan(revision);
+    });
+
+    it('should grow when a nested collection changes', () => {
+      const model = loaded();
+      const revision = model.revision();
+      model.assign({
+        AddressInfo: [
+          ...RUSSELL.AddressInfo,
+          { Address: 'Other', City: RUSSELL.AddressInfo[0].City },
+        ],
+      });
+      expect(model.revision()).toBeGreaterThan(revision);
+    });
+
+    it('should detect fresh data on a pooled model', async () => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = loaded();
+      const snapshot = model.clone<PersonModel>();
+      const revision = model.revision();
+
+      // Same data from the server: same revision
+      let promise = firstValueFrom(model.fetch());
+      http.expectOne(`${TRIPPIN_SERVICE_ROOT}People('russellwhyte')`).flush(RUSSELL);
+      await promise;
+      expect(model.revision()).toBe(revision);
+
+      // Fresh data from the server: new revision
+      promise = firstValueFrom(model.fetch());
+      http
+        .expectOne(`${TRIPPIN_SERVICE_ROOT}People('russellwhyte')`)
+        .flush({ ...RUSSELL, FirstName: 'Rusty' });
+      const result = await promise;
+      expect(result).toBe(model);
+      expect(model.revision()).toBeGreaterThan(revision);
+      expect(model.equals(snapshot)).toBe(true);
+      expect(model.toJson()).not.toEqual(snapshot.toJson());
+    });
+  });
+
   describe('assign', () => {
     it('should assign values and report update', () => {
       const model = loaded();

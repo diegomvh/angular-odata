@@ -540,6 +540,7 @@ export class ODataModelAttribute<T> {
   private value?: T | ODataModel<T> | ODataCollection<T, ODataModel<T>> | null;
   private change?: T | ODataModel<T> | ODataCollection<T, ODataModel<T>> | null;
   private subscription?: Subscription;
+  private seen?: { value: ODataModel<T> | ODataCollection<T, ODataModel<T>>; revision: number };
   events$ = new ODataModelEventEmitter<T>();
 
   constructor(
@@ -626,6 +627,23 @@ export class ODataModelAttribute<T> {
     return modified;
   }
 
+  /**
+   * Record the revision of the nested model or collection held by the attribute.
+   * @returns true if the same nested value changed its revision since the last record
+   */
+  syncRevision(): boolean {
+    const value = this.get();
+    if (!(ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value))) {
+      this.seen = undefined;
+      return false;
+    }
+    const nested = value as ODataModel<T> | ODataCollection<T, ODataModel<T>>;
+    const revision = nested.revision();
+    const changed = this.seen?.value === nested && this.seen.revision !== revision;
+    this.seen = { value: nested, revision };
+    return changed;
+  }
+
   isModified({ include_navigation = false }: { include_navigation?: boolean } = {}): boolean {
     const current = this.get();
     return (
@@ -672,6 +690,7 @@ export type ODataModelEntry<T, M extends ODataModel<T>> = {
   model: M;
   key?: EntityKey<T> | { [name: string]: any };
   subscription?: Subscription;
+  revision?: number;
 };
 
 export class ODataModelOptions<T> {
@@ -1419,9 +1438,11 @@ export class ODataModelOptions<T> {
         if (attr.isModified({ include_navigation: true })) {
           attr.reset();
           changes.push(key);
+          self._revision++;
         }
       });
     }
+    if (name !== undefined && changes.length > 0) self._revision++;
     if (!silent && changes.length > 0) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
@@ -1465,6 +1486,7 @@ export class ODataModelOptions<T> {
       .forEach(([k, v]) => ((<any>clone)[k] = Objects.clone(v)));
 
     clone._state = ODataModelState.Unchanged;
+    clone._revision = 0;
     return clone;
   }
 
@@ -1498,7 +1520,8 @@ export class ODataModelOptions<T> {
       .forEach(([key, value]) => {
         const field = this.findField(key, { reset });
 
-        if (field !== undefined || this.isOpenType()) {
+        // The client id is never a dynamic property of an open type
+        if (field !== undefined || (this.isOpenType() && key !== this.cid)) {
           // Delegated to private setter
           if (
             this.set(self, field ?? key, value, {
@@ -1516,7 +1539,11 @@ export class ODataModelOptions<T> {
           // Basic assignment
           const current = (<any>self)[key];
           (<any>self)[key] = value;
-          if (current !== value) changes.push(key);
+          if (current !== value) {
+            changes.push(key);
+            // The client id is identity, not data
+            if (key !== this.cid) self._revision++;
+          }
         }
       });
 
@@ -1606,6 +1633,7 @@ export class ODataModelOptions<T> {
     if (modelField === undefined) throw new Error(`No field with name ${field as string}`);
 
     let modified = false;
+    let changed: boolean | undefined = undefined;
     let attr = self._attributes.get(modelField.name);
 
     // Ensures that the attribute exists
@@ -1632,6 +1660,7 @@ export class ODataModelOptions<T> {
           currentCollection._annotations = modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntitiesAnnotations<F>;
+          changed = false;
           currentCollection.assign(value as Partial<T>[] | { [name: string]: any }[], {
             add,
             merge,
@@ -1652,6 +1681,7 @@ export class ODataModelOptions<T> {
           currentModel._annotations = modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntityAnnotations<F>;
+          changed = false;
           currentModel.assign(value as F | { [name: string]: any }, {
             add,
             merge,
@@ -1700,6 +1730,9 @@ export class ODataModelOptions<T> {
       modified = attr.set(value, reset, reparent);
     }
 
+    // Assignments on nested values are reported by their revision, the rest by the value
+    if (attr.syncRevision() || (changed ?? modified)) self._revision++;
+
     if (!silent && modified) {
       self.events$.trigger(ODataModelEventType.Change, {
         attr,
@@ -1715,6 +1748,7 @@ export class ODataModelOptions<T> {
   private _link<F>(self: ODataModel<T>, attr: ODataModelAttribute<F>) {
     attr.events$.subscribe((event: ODataModelEvent<any>) => {
       if (event.canContinueWith(self)) {
+        if (attr.syncRevision()) self._revision++;
         if (event.model === attr.get()) {
           if (event.type === ODataModelEventType.Change && attr.navigation && event.options?.key) {
             const ref = (attr.get() as ODataModel<any>).referential(attr);

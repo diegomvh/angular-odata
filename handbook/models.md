@@ -88,15 +88,16 @@ if (friend) {
 
 Other useful methods:
 
-| Method                                                   | Description                                           |
-| -------------------------------------------------------- | ----------------------------------------------------- |
-| `isNew()`                                                | `true` when the model has no key.                     |
-| `isValid()`, `validate()`                                | Validate the values against the schema.               |
-| `toEntity()`, `toJson()`                                 | Convert the model to a plain object.                  |
-| `assign(values)`, `reset()`, `clear()`                   | Change or reset the values.                           |
-| `query((q) => ...)`                                      | Change the query options used by `fetch()`.           |
-| `fetchNavigationProperty(name, 'model' \| 'collection')` | Fetch a navigation property as a model or collection. |
-| `clone({ deep? })`                                       | Copy the model (see [Cloning](#cloning)).             |
+| Method                                                   | Description                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------- |
+| `isNew()`                                                | `true` when the model has no key.                                   |
+| `isValid()`, `validate()`                                | Validate the values against the schema.                             |
+| `toEntity()`, `toJson()`                                 | Convert the model to a plain object.                                |
+| `assign(values)`, `reset()`, `clear()`                   | Change or reset the values.                                         |
+| `query((q) => ...)`                                      | Change the query options used by `fetch()`.                         |
+| `fetchNavigationProperty(name, 'model' \| 'collection')` | Fetch a navigation property as a model or collection.               |
+| `clone({ deep? })`                                       | Copy the model (see [Cloning](#cloning)).                           |
+| `revision()`                                             | Revision of the data (see [Detecting changes](#detecting-changes)). |
 
 ### Cloning
 
@@ -120,6 +121,39 @@ deep.Photo.Name = 'Other'; // russell.Photo is unchanged
 
 Collections work the same way: `collection.clone()` shares the models and
 `collection.clone({ deep: true })` clones them. Removed entries are left out of the copy.
+
+### Detecting changes
+
+A model can keep its key, and even be the same instance (the model pool reuses it), while its
+data changes: a value was assigned or the server returned fresh data. `equals()` tells whether
+two models are the same entity; `revision()` tells whether the data of a model changed.
+
+`revision()` starts at 0 and grows every time a value of the model changes, also with
+`silent: true`, and every time a nested model or collection changes. Assigning or fetching the
+same data leaves it as it is. Collections have `revision()` too: it grows when models are added,
+removed or moved, or when the data of one of them changes.
+
+```typescript
+const revision = russell.revision();
+await firstValueFrom(russell.fetch());
+if (russell.revision() !== revision) {
+  // Fresh data from the server
+}
+```
+
+Only compare revisions of the same instance; the size of the step is not meaningful. To know
+what changed, keep a clone and compare the serialized data:
+
+```typescript
+const snapshot = russell.clone({ deep: true });
+// ...
+if (russell.revision() !== revision) {
+  const changed = !Types.isEqual(russell.toJson(), snapshot.toJson());
+}
+```
+
+A change made with `silent: true` directly on a nested model is not reported to the models that
+hold it until the next change that goes through them.
 
 ## Using collections
 

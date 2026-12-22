@@ -572,6 +572,49 @@ describe('ODataCollection', () => {
     });
   });
 
+  describe('revision', () => {
+    it('should start at zero', () => {
+      expect(loaded().revision()).toBe(0);
+      expect(loaded().clone({ deep: true }).revision()).toBe(0);
+    });
+
+    it('should grow on add and remove', async () => {
+      const collection = loaded();
+      await firstValueFrom(
+        collection.add(newPerson({ UserName: 'new', FirstName: 'New' }), { server: false }),
+      );
+      const revision = collection.revision();
+      expect(revision).toBeGreaterThan(0);
+      await firstValueFrom(collection.remove(collection.get(0)!, { server: false, silent: true }));
+      expect(collection.revision()).toBeGreaterThan(revision);
+    });
+
+    it('should grow when a model changes', () => {
+      const collection = loaded();
+      collection.get(0)!.FirstName = 'Rusty';
+      expect(collection.revision()).toBeGreaterThan(0);
+    });
+
+    it('should grow on sort only when the order changes', () => {
+      const collection = loaded();
+      collection.sort([{ field: 'FirstName' }]);
+      const revision = collection.revision();
+      expect(revision).toBeGreaterThan(0);
+      collection.sort([{ field: 'FirstName' }]);
+      expect(collection.revision()).toBe(revision);
+    });
+
+    it('should not grow when the same data is assigned', () => {
+      const collection = loaded();
+      collection.assign(PEOPLE, { reset: true });
+      expect(collection.revision()).toBe(0);
+      collection.assign([PEOPLE[0], { ...PEOPLE[1], FirstName: 'Other' }, PEOPLE[2]], {
+        reset: true,
+      });
+      expect(collection.revision()).toBeGreaterThan(0);
+    });
+  });
+
   describe('events', () => {
     it('should bubble model changes with the model index', () => {
       const collection = loaded();
