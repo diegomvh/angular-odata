@@ -470,6 +470,53 @@ describe('ODataModel', () => {
       expect(clone.equals(model)).toBe(true);
       expect(clone.toJson()).toEqual(model.toJson());
     });
+
+    it('should clone shallow by default sharing nested models', () => {
+      const model = loaded({ ...RUSSELL, Photo: { Id: 1, Name: 'me' } });
+      const photo = model.Photo as any;
+      const clone = model.clone<PersonModel>();
+      expect(clone.Photo).toBe(photo);
+      expect(photo._parent[0]).toBe(model);
+      clone.FirstName = 'Rusty';
+      expect(model.FirstName).toBe('Russell');
+    });
+
+    it('should clone deep without touching the original or the pool', () => {
+      const model = loaded({ ...RUSSELL, Photo: { Id: 1, Name: 'me' } });
+      const photo = model.Photo as any;
+      const clone = model.clone<PersonModel>({ deep: true });
+      const clonePhoto = clone.Photo as any;
+      expect(clonePhoto).not.toBe(photo);
+      expect(clonePhoto._parent[0]).toBe(clone);
+      expect(photo._parent[0]).toBe(model);
+      expect(clone.toJson()).toEqual(model.toJson());
+      clonePhoto.Name = 'other';
+      expect(photo.Name).toBe('me');
+      expect(loaded({ ...RUSSELL, Photo: { Id: 1 } }).Photo).toBe(photo);
+    });
+
+    it('should copy primitive collections instead of sharing them', () => {
+      const model = loaded();
+      const clone = model.clone<PersonModel>();
+      expect(clone.Emails).toEqual(model.Emails);
+      expect(clone.Emails).not.toBe(model.Emails);
+    });
+
+    it('should clone into a clean model with the current values', () => {
+      const model = loaded({ ...RUSSELL, Photo: { Id: 1, Name: 'me' } });
+      model.FirstName = 'Rusty';
+      (model.Photo as any).Name = 'other';
+      for (const deep of [false, true]) {
+        const clone = model.clone<PersonModel>({ deep });
+        expect(clone.FirstName).toBe('Rusty');
+        expect(clone.isModified()).toBe(false);
+        expect(clone._state).toBe(ODataModelState.Unchanged);
+        expect(clone.toJson()).toEqual(model.toJson());
+      }
+      expect(
+        model.clone<PersonModel>({ deep: true }).isModified({ include_navigation: true }),
+      ).toBe(false);
+    });
   });
 
   describe('assign', () => {

@@ -96,7 +96,30 @@ Other useful methods:
 | `assign(values)`, `reset()`, `clear()`                   | Change or reset the values.                           |
 | `query((q) => ...)`                                      | Change the query options used by `fetch()`.           |
 | `fetchNavigationProperty(name, 'model' \| 'collection')` | Fetch a navigation property as a model or collection. |
-| `clone()`                                                | Copy the model.                                       |
+| `clone({ deep? })`                                       | Copy the model (see [Cloning](#cloning)).             |
+
+### Cloning
+
+`clone()` returns a new model outside the model pool. Every attribute of the copy is unchanged
+and holds the current value of the original, pending changes included, so `isModified()` is
+`false` on the copy. The copy gets its own client id but `equals()` still matches it by key.
+
+By default the copy is **shallow**: primitive values are copied, but nested models and
+collections (navigation properties and complex types) are the same instances as in the
+original. Pass `deep: true` to clone the whole tree; the nested copies belong to the clone and
+the original, its children and the pool are left untouched.
+
+```typescript
+const shallow = russell.clone();
+shallow.Photo === russell.Photo; // true
+
+const deep = russell.clone({ deep: true });
+deep.Photo === russell.Photo; // false
+deep.Photo.Name = 'Other'; // russell.Photo is unchanged
+```
+
+Collections work the same way: `collection.clone()` shares the models and
+`collection.clone({ deep: true })` clones them. Removed entries are left out of the copy.
 
 ## Using collections
 

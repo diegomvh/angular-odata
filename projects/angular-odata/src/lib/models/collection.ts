@@ -327,15 +327,30 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     );
   }
 
-  clone<C extends ODataCollection<T, M>>() {
-    return new (<typeof ODataCollection>this.constructor)(
-      this.toEntities(INCLUDE_DEEP) as Partial<T>[],
-      {
-        parent: this._parent,
-        resource: this.resource()?.clone(),
-        annots: this.annots().clone(),
-      },
-    ) as C;
+  /**
+   * Create a copy of the collection.
+   * The copy is a new instance with every entry unchanged; removed entries are left out.
+   * @param deep If true, the models are cloned too.
+   * Otherwise (the default) the copy shares them with this collection.
+   * @returns The cloned collection
+   */
+  clone<C extends ODataCollection<T, M>>({ deep = false }: { deep?: boolean } = {}) {
+    const clone = new (<typeof ODataCollection>this.constructor)([], {
+      parent: this._parent,
+      resource: this._resource?.clone() as ODataEntitySetResource<T> | undefined,
+      annots: this.annots().clone(),
+      model: this._model,
+    }) as ODataCollection<T, M>;
+    this._entries
+      .filter((e) => e.state !== ODataModelState.Deleted)
+      .forEach((e) =>
+        clone._addModel(deep ? (e.model.clone({ deep }) as M) : e.model, {
+          silent: true,
+          reset: true,
+          reparent: deep,
+        }),
+      );
+    return clone as C;
   }
 
   private _request<T, R>(obs$: Observable<T>, mapCallback: (response: T) => R): Observable<R> {

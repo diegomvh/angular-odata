@@ -539,6 +539,37 @@ describe('ODataCollection', () => {
       expect(clone.equals(collection)).toBe(false);
       expect(clone.toJson()).toEqual(collection.toJson());
     });
+
+    it('should clone shallow by default sharing the models', () => {
+      const collection = loaded();
+      const clone = collection.clone<PeopleCollection>();
+      expect(clone.models()).toEqual(collection.models());
+      clone.models().forEach((m, i) => expect(m).toBe(collection.get(i)));
+      expect((collection.get(0) as any)._parent[0]).toBe(collection);
+    });
+
+    it('should clone deep into distinct models', () => {
+      const collection = loaded();
+      const clone = collection.clone<PeopleCollection>({ deep: true });
+      clone.models().forEach((m, i) => {
+        expect(m).not.toBe(collection.get(i));
+        expect((m as any)._parent[0]).toBe(clone);
+      });
+      clone.get(0)!.FirstName = 'Rusty';
+      expect(collection.get(0)!.FirstName).toBe('Russell');
+    });
+
+    it('should clone into a clean collection without removed entries', async () => {
+      const collection = loaded();
+      await firstValueFrom(collection.remove(collection.get(1)!, { server: false }));
+      collection.get(0)!.FirstName = 'Rusty';
+      for (const deep of [false, true]) {
+        const clone = collection.clone<PeopleCollection>({ deep });
+        expect(userNames(clone)).toEqual(['russellwhyte', 'ronaldmundy']);
+        expect(clone.isModified()).toBe(deep ? false : true);
+        expect(clone.get(0)!.FirstName).toBe('Rusty');
+      }
+    });
   });
 
   describe('events', () => {

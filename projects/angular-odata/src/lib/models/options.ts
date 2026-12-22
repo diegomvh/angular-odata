@@ -574,6 +574,10 @@ export class ODataModelAttribute<T> {
     return this._field.name;
   }
 
+  get field() {
+    return this._field;
+  }
+
   get fieldName() {
     return this._field.field;
   }
@@ -1421,6 +1425,47 @@ export class ODataModelOptions<T> {
     if (!silent && changes.length > 0) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
+  }
+
+  /**
+   * Create a clean copy of the given model.
+   * The copy never goes through the model pool, every attribute is unchanged
+   * and holds the current value of the original.
+   * @param self The model to clone
+   * @param deep If true, nested models and collections are cloned too; otherwise they are shared
+   * @returns The cloned model
+   */
+  clone<M extends ODataModel<T>>(self: M, { deep = false }: { deep?: boolean } = {}): M {
+    const Model = self.constructor as typeof ODataModel;
+    const clone = new Model({}, {
+      parent: self._parent,
+      resource: self._resource?.clone() as ODataEntityResource<T> | undefined,
+      annots: self.annots().clone(),
+      reset: true,
+    }) as M;
+
+    // Attributes
+    self._attributes.forEach((attr) => {
+      const value = attr.get();
+      if (value === undefined) return;
+      const nested = ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value);
+      const copy = !nested
+        ? Objects.clone(value)
+        : !deep
+          ? value
+          : ODataModelOptions.isModel(value)
+            ? (value as ODataModel<any>).clone({ deep })
+            : (value as ODataCollection<any, ODataModel<any>>).clone({ deep });
+      this.set(clone, attr.field, copy, { reset: true, silent: true, reparent: nested && deep });
+    });
+
+    // Non field attributes
+    Object.entries(self)
+      .filter(([k]) => !self._attributes.has(k) && !k.startsWith('_') && !k.endsWith('$'))
+      .forEach(([k, v]) => ((<any>clone)[k] = Objects.clone(v)));
+
+    clone._state = ODataModelState.Unchanged;
+    return clone;
   }
 
   assign(

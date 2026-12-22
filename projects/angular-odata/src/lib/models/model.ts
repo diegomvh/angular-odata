@@ -390,12 +390,16 @@ export class ODataModel<T> {
     }) as this;
   }
 
-  clone<M extends ODataModel<T>>(): M {
-    return new (<typeof ODataModel>this.constructor)(this.toEntity(INCLUDE_DEEP) as Partial<T>, {
-      parent: this._parent,
-      resource: this.resource()?.clone(),
-      annots: this.annots().clone(),
-    }) as M;
+  /**
+   * Create a copy of the model.
+   * The copy is a new instance outside the model pool, with every attribute unchanged
+   * and holding the current value of this model.
+   * @param deep If true, nested models and collections are cloned too.
+   * Otherwise (the default) the copy shares them with this model.
+   * @returns The cloned model
+   */
+  clone<M extends ODataModel<T>>({ deep = false }: { deep?: boolean } = {}): M {
+    return this._meta.clone(this, { deep }) as unknown as M;
   }
 
   private _request<T, R>(obs$: Observable<T>, mapCallback: (response: T) => R): Observable<R> {

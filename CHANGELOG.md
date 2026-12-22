@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `ODataModel.clone()` and `ODataCollection.clone()` are shallow by default and
+  share nested models and collections; pass `{ deep: true }` to clone the whole tree
+- Clones are clean: every attribute and entry is unchanged and holds the current value
+
+### Fixed
+
+- Deep clones no longer take nested entities from the model pool nor reparent them away from
+  the original
+
 ## [0.143.0] - 2026-02-20
 
 ### Added
