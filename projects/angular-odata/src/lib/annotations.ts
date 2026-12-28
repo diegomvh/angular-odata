@@ -1,6 +1,7 @@
 import type { ODataContext, ODataVersionHelper } from './helper';
 
 import type { ODataMetadataType } from './types';
+import { Types } from './utils/types';
 
 export abstract class ODataAnnotations<T> {
   constructor(
@@ -13,11 +14,34 @@ export abstract class ODataAnnotations<T> {
     return this.helper.attributes(data, metadata) as Partial<T>;
   }
 
-  update(data: { [name: string]: any }) {
-    this.annotations = new Map<string, any>([
-      ...this.annotations,
-      ...this.helper.annotations(data),
-    ]);
+  /**
+   * Add the annotations found in the data.
+   * @param data The data with the annotations
+   * @returns true if any annotation changed
+   */
+  update(data: { [name: string]: any }): boolean {
+    const current = this.annotations;
+    const updates = [...this.helper.annotations(data)];
+    this.annotations = new Map<string, any>([...current, ...updates]);
+    return updates.some(([name, value]) => !Types.isEqual(current.get(name), value));
+  }
+
+  /**
+   * Compare the content of the annotations.
+   * @param other The annotations to compare with
+   * @returns true if both have the same annotations and context
+   */
+  isEqualTo(other: ODataAnnotations<any>): boolean {
+    return (
+      this === other ||
+      (this.entitySet === other.entitySet &&
+        this.type === other.type &&
+        this.annotations.size === other.annotations.size &&
+        [...this.annotations].every(
+          ([name, value]) =>
+            other.annotations.has(name) && Types.isEqual(value, other.annotations.get(name)),
+        ))
+    );
   }
 
   get entitySet() {

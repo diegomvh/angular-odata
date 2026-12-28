@@ -28,7 +28,8 @@ import { EdmType, JsonSchemaOptions, ParserOptions } from '../types';
 import { Objects, Types } from '../utils';
 import { ODataCollection } from './collection';
 import { ODataModel } from './model';
-import { EventEmitter } from '@angular/core';
+import { EventEmitter, untracked } from '@angular/core';
+import { Untracked } from './reactive';
 import { ODataEntitiesAnnotations, ODataEntityAnnotations } from '../annotations';
 
 export enum ODataModelEventType {
@@ -597,6 +598,7 @@ export class ODataModelAttribute<T> {
     reparent: boolean = false,
   ) {
     const current = this.get();
+    const state = this.state;
 
     if (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current))
       this.unlink(
@@ -624,6 +626,11 @@ export class ODataModelAttribute<T> {
     if (ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value)) {
       this.link(value as ODataModel<T> | ODataCollection<T, ODataModel<T>>, reparent);
     }
+    // A nested value can be replaced by another instance of the same entity
+    const replaced =
+      this.get() !== current &&
+      (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current));
+    if (modified || replaced || this.state !== state) this._model._touch();
     return modified;
   }
 
@@ -658,7 +665,10 @@ export class ODataModelAttribute<T> {
   reset() {
     if (ODataModelOptions.isModel(this.change) || ODataModelOptions.isCollection(this.change))
       this.unlink(this.change as ODataModel<T> | ODataCollection<T, ODataModel<T>>);
-    this.state = ODataModelState.Unchanged;
+    if (this.state !== ODataModelState.Unchanged) {
+      this.state = ODataModelState.Unchanged;
+      this._model._touch();
+    }
     if (ODataModelOptions.isModel(this.value) || ODataModelOptions.isCollection(this.value))
       this.link(this.value as ODataModel<T> | ODataCollection<T, ODataModel<T>>);
   }
@@ -1243,6 +1253,7 @@ export class ODataModelOptions<T> {
     self: ODataModel<T>,
     { include_navigation = false }: { include_navigation?: boolean } = {},
   ): boolean {
+    self._track();
     return [...self._attributes.values()]
       .filter((attr) => !attr.navigation || include_navigation)
       .some((attr) => attr.isModified({ include_navigation }));
@@ -1282,7 +1293,7 @@ export class ODataModelOptions<T> {
 
   asEntity<R, M extends ODataModel<T>>(self: M, ctx: (model: M) => R): R {
     // Clone query from resource
-    let query = self.resource()?.cloneQuery<T>();
+    const query = untracked(() => self.resource()?.cloneQuery<T>());
     // Build new resource
     const resource = this.modelResourceFactory(query);
     return this.withResource(self, resource, ctx);
@@ -1314,6 +1325,7 @@ export class ODataModelOptions<T> {
       chain?: (ODataModel<any> | ODataCollection<any, ODataModel<any>>)[];
     } = {},
   ): T | { [name: string]: any } {
+    self._track();
     let entity: any = [...self._attributes.values()]
       .filter(
         // Chain
@@ -1418,6 +1430,7 @@ export class ODataModelOptions<T> {
     return entity as T | { [name: string]: any };
   }
 
+  @Untracked()
   reset(self: ODataModel<T>, { name, silent = false }: { name?: string; silent?: boolean } = {}) {
     let changes: string[] = [];
     if (name !== undefined) {
@@ -1438,11 +1451,11 @@ export class ODataModelOptions<T> {
         if (attr.isModified({ include_navigation: true })) {
           attr.reset();
           changes.push(key);
-          self._revision++;
+          self._touch(true);
         }
       });
     }
-    if (name !== undefined && changes.length > 0) self._revision++;
+    if (name !== undefined && changes.length > 0) self._touch(true);
     if (!silent && changes.length > 0) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
@@ -1456,6 +1469,7 @@ export class ODataModelOptions<T> {
    * @param deep If true, nested models and collections are cloned too; otherwise they are shared
    * @returns The cloned model
    */
+  @Untracked()
   clone<M extends ODataModel<T>>(self: M, { deep = false }: { deep?: boolean } = {}): M {
     const Model = self.constructor as typeof ODataModel;
     const clone = new Model({}, {
@@ -1490,6 +1504,7 @@ export class ODataModelOptions<T> {
     return clone;
   }
 
+  @Untracked()
   assign(
     self: ODataModel<T>,
     entity: Partial<T> | { [name: string]: any },
@@ -1512,7 +1527,7 @@ export class ODataModelOptions<T> {
     const changes: string[] = [];
 
     // Update annotations
-    self.annots().update(entity);
+    if (self.annots().update(entity)) self._touch();
     // Update attributes
     const attrs = self.annots().attributes(entity, 'full');
     Object.entries(attrs)
@@ -1542,7 +1557,7 @@ export class ODataModelOptions<T> {
           if (current !== value) {
             changes.push(key);
             // The client id is identity, not data
-            if (key !== this.cid) self._revision++;
+            if (key !== this.cid) self._touch(true);
           }
         }
       });
@@ -1573,29 +1588,39 @@ export class ODataModelOptions<T> {
     if (attr !== undefined) {
       const value = attr.get();
       if ((attr.navigation && value === null) || ODataModelOptions.isModel(value)) {
-        // Check for reference
-        const referenced = this.resolveReferenced(self, attr, {
-          resolve: false,
-        });
-        if (value !== null && referenced !== null && referenced !== undefined) {
-          (value as ODataModel<F>).assign(referenced as Partial<F>, {
-            silent: true,
-          });
-        } else if (value !== null && referenced === null) {
-          // New value is null
-          (attr as ODataModelAttribute<F>).set(null);
-        } else if (value === null && referenced !== null) {
-          // New value is undefined
-          (attr as ODataModelAttribute<F>).set(undefined);
-        }
+        // Reading can write the reference: never as part of the caller's reactive context
+        untracked(() => this._syncReference(self, attr, value));
       }
+      // After the synchronization, so the caller does not depend on an outdated version
+      self._track();
       return value;
-    } else if (typeof field === 'string' && !field.startsWith('_') && !field.endsWith('$')) {
+    }
+    self._track();
+    if (typeof field === 'string' && !field.startsWith('_') && !field.endsWith('$')) {
       return (self as any)[field];
     }
     return undefined;
   }
 
+  /** Keep a nested model in line with the referential constraints of the model that holds it. */
+  private _syncReference<F>(self: ODataModel<T>, attr: ODataModelAttribute<any>, value: any) {
+    const referenced = this.resolveReferenced(self, attr, {
+      resolve: false,
+    });
+    if (value !== null && referenced !== null && referenced !== undefined) {
+      (value as ODataModel<F>).assign(referenced as Partial<F>, {
+        silent: true,
+      });
+    } else if (value !== null && referenced === null) {
+      // New value is null
+      (attr as ODataModelAttribute<F>).set(null);
+    } else if (value === null && referenced !== null) {
+      // New value is undefined
+      (attr as ODataModelAttribute<F>).set(undefined);
+    }
+  }
+
+  @Untracked()
   set<F>(
     self: ODataModel<T>,
     field: ODataModelField<F> | string,
@@ -1731,7 +1756,7 @@ export class ODataModelOptions<T> {
     }
 
     // Assignments on nested values are reported by their revision, the rest by the value
-    if (attr.syncRevision() || (changed ?? modified)) self._revision++;
+    if (attr.syncRevision() || (changed ?? modified)) self._touch(true);
 
     if (!silent && modified) {
       self.events$.trigger(ODataModelEventType.Change, {
@@ -1748,7 +1773,7 @@ export class ODataModelOptions<T> {
   private _link<F>(self: ODataModel<T>, attr: ODataModelAttribute<F>) {
     attr.events$.subscribe((event: ODataModelEvent<any>) => {
       if (event.canContinueWith(self)) {
-        if (attr.syncRevision()) self._revision++;
+        if (attr.syncRevision()) self._touch(true);
         if (event.model === attr.get()) {
           if (event.type === ODataModelEventType.Change && attr.navigation && event.options?.key) {
             const ref = (attr.get() as ODataModel<any>).referential(attr);

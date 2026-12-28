@@ -69,6 +69,9 @@ export class PersonComponent {
 }
 ```
 
+To fetch again when a signal changes, without subscribing, use `odataResource()`. See
+[Signals](signals.html).
+
 ## Reading the schema
 
 `structuredTypeSchema` gives access to the schema of the entity type, for example to build

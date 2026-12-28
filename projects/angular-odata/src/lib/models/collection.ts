@@ -1,4 +1,5 @@
-import { forkJoin, Observable, of, throwError } from 'rxjs';
+import { untracked } from '@angular/core';
+import { defer, forkJoin, Observable, of, throwError } from 'rxjs';
 import { defaultIfEmpty, finalize, map, switchMap } from 'rxjs/operators';
 import { DEFAULT_VERSION } from '../constants';
 import { ODataHelper } from '../helper';
@@ -26,9 +27,13 @@ import {
   ODataModelOptions,
   ODataModelState,
 } from './options';
+import { ODataReactive, Untracked } from './reactive';
 import { ODataEntitiesAnnotations, ODataEntityAnnotations } from '../annotations';
 
-export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> {
+export class ODataCollection<T, M extends ODataModel<T>>
+  extends ODataReactive
+  implements Iterable<M>
+{
   static model: typeof ODataModel<any> | null = null;
   _parent: [ODataModel<any>, ODataModelField<any>] | null = null;
   _resource:
@@ -44,12 +49,20 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
       | ODataPropertyResource<T>
       | null;
   }[] = [];
-  _annotations!: ODataEntitiesAnnotations<T>;
+  _annots!: ODataEntitiesAnnotations<T>;
+  get _annotations(): ODataEntitiesAnnotations<T> {
+    return this._annots;
+  }
+  set _annotations(annots: ODataEntitiesAnnotations<T>) {
+    const previous = this._annots;
+    this._annots = annots;
+    if (previous !== undefined && !previous.isEqualTo(annots)) this._touch();
+  }
   _entries: ODataModelEntry<T, M>[] = [];
   _model: typeof ODataModel;
-  _revision: number = 0;
 
   models() {
+    this._track();
     return this._entries.filter((e) => e.state !== ODataModelState.Deleted).map((e) => e.model);
   }
 
@@ -78,6 +91,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
       reset?: boolean;
     } = {},
   ) {
+    super();
     const Klass = this.constructor as typeof ODataCollection;
     if (!model && Klass.model !== null) model = Klass.model;
     if (!model) throw new Error('Collection: Collection need model');
@@ -251,6 +265,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
   }
 
   annots() {
+    this._track();
     return this._annotations;
   }
 
@@ -259,10 +274,21 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
    * It starts at 0 and grows every time the collection changes: models added, removed or
    * moved, or a change in the data of one of its models.
    * Only compare revisions of the same instance; the step between revisions is not meaningful.
+   * This method is reactive.
    * @returns The current revision
    */
   revision(): number {
+    this._track();
     return this._revision;
+  }
+
+  /**
+   * Whether the collection has requests in progress: fetch, save, destroy, functions or actions.
+   * A request starts when its observable is subscribed. This method is reactive.
+   * @returns true while there are requests in progress
+   */
+  loading(): boolean {
+    return this._pending() > 0;
   }
 
   private modelFactory(
@@ -308,6 +334,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     field_mapping?: boolean;
     chain?: (ODataModel<any> | ODataCollection<any, ODataModel<any>>)[];
   } = {}): (Partial<T> | { [name: string]: any })[] {
+    this._track();
     return this._entries
       .filter(
         ({ model, state }) => state !== ODataModelState.Deleted && chain.every((c) => c !== model),
@@ -334,6 +361,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
   }
 
   isModified({ include_navigation }: { include_navigation?: boolean } = {}) {
+    this._track();
     return (
       this._entries.some((e) => e.state !== ODataModelState.Unchanged) ||
       this.models().some((m) => m.isModified({ include_navigation }))
@@ -347,6 +375,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
    * Otherwise (the default) the copy shares them with this collection.
    * @returns The cloned collection
    */
+  @Untracked()
   clone<C extends ODataCollection<T, M>>({ deep = false }: { deep?: boolean } = {}) {
     const clone = new (<typeof ODataCollection>this.constructor)([], {
       parent: this._parent,
@@ -371,12 +400,19 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     this.events$.trigger(ODataModelEventType.Request, {
       options: { observable: obs$ },
     });
-    return obs$.pipe(
-      map((response) => mapCallback(response)),
-      finalize(() => this.events$.trigger(ODataModelEventType.Sync)),
-    );
+    return defer(() => {
+      untracked(() => this._pending.update((count) => count + 1));
+      return obs$.pipe(
+        map((response) => untracked(() => mapCallback(response))),
+        finalize(() => {
+          untracked(() => this._pending.update((count) => count - 1));
+          this.events$.trigger(ODataModelEventType.Sync);
+        }),
+      );
+    });
   }
 
+  @Untracked()
   fetch({
     add,
     merge,
@@ -414,6 +450,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     });
   }
 
+  @Untracked()
   fetchAll({
     add,
     merge,
@@ -444,6 +481,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     });
   }
 
+  @Untracked()
   fetchMany(
     top: number,
     {
@@ -479,6 +517,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     });
   }
 
+  @Untracked()
   fetchOne({
     add,
     merge,
@@ -517,6 +556,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
    * @param method The method to use
    * @param options HttpOptions
    */
+  @Untracked()
   save({
     relModel = false,
     method,
@@ -589,6 +629,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
       this._entries = this._entries
         .filter((entry) => entry.state !== ODataModelState.Deleted)
         .map((entry) => ({ ...entry, state: ODataModelState.Unchanged }));
+      this._touch();
       return this.models();
     });
   }
@@ -640,7 +681,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     if (entry !== undefined && entry.state !== ODataModelState.Deleted) {
       if (merge) {
         entry.model.assign(model.toEntity(INCLUDE_DEEP) as T);
-        if (this._syncRevision(entry)) this._revision++;
+        if (this._syncRevision(entry)) this._touch(true);
       }
       return entry.model;
     }
@@ -676,7 +717,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     // Now add
     if (position !== undefined) this._entries.splice(position, 0, entry);
     else this._entries.push(entry);
-    this._revision++;
+    this._touch(true);
 
     if (!silent) {
       model.events$.trigger(ODataModelEventType.Add, {
@@ -688,6 +729,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     return entry.model;
   }
 
+  @Untracked()
   add(
     model: M,
     {
@@ -757,7 +799,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
       entry.state = ODataModelState.Deleted;
       this._entries.push(entry);
     }
-    this._revision++;
+    this._touch(true);
 
     // Trigger Event
     if (!silent) {
@@ -771,6 +813,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     return entry.model;
   }
 
+  @Untracked()
   remove(
     model: M,
     {
@@ -796,11 +839,12 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     if (index === position) return entry.model;
     this._entries.splice(index, 1);
     this._entries.splice(position, 0, entry);
-    this._revision++;
+    this._touch(true);
 
     return entry.model;
   }
 
+  @Untracked()
   create(
     attrs: T = {} as T,
     { silent = false, server = true }: { silent?: boolean; server?: boolean } = {},
@@ -812,6 +856,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     );
   }
 
+  @Untracked()
   set(path: string | string[], value: any, {}: {} & ModelFieldOptions) {
     const pathArray = (Types.isArray(path) ? path : (path as string).match(/([^[.\]])+/g)) as any[];
     if (pathArray.length === 0) return undefined;
@@ -850,6 +895,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     return value !== undefined;
   }
 
+  @Untracked()
   reset({ path, silent = false }: { path?: string | string[]; silent?: boolean } = {}) {
     let toAdd: ODataModelEntry<T, M>[] = [];
     let toChange: ODataModelEntry<T, M>[] = [];
@@ -887,7 +933,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     toChange.forEach((entry) => {
       entry.model.reset({ path, silent });
       entry.state = ODataModelState.Unchanged;
-      if (this._syncRevision(entry)) this._revision++;
+      if (this._syncRevision(entry)) this._touch(true);
     });
     if (!silent && (toAdd.length > 0 || toRemove.length > 0 || toChange.length > 0)) {
       this.events$.trigger(ODataModelEventType.Reset, {
@@ -900,13 +946,15 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     }
   }
 
+  @Untracked()
   clear({ silent = false }: { silent?: boolean } = {}) {
     const toRemove: M[] = this.models();
     toRemove.forEach((m) => {
       this._removeModel(m, { silent });
     });
-    if (this._entries.length > 0) this._revision++;
+    const changed = this._entries.length > 0;
     this._entries = [];
+    if (changed) this._touch(true);
     if (!silent) {
       this.events$.trigger(ODataModelEventType.Update, {
         options: { removed: toRemove },
@@ -914,6 +962,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     }
   }
 
+  @Untracked()
   assign(
     objects: Partial<T>[] | { [name: string]: any }[] | M[],
     {
@@ -956,11 +1005,14 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
               ? (model.toEntity({ client_id: true, ...INCLUDE_DEEP }) as { [name: string]: any })
               : (obj as { [name: string]: any });
           entry.model.assign(entity, { add, merge, remove, reset, silent });
-          if (this._syncRevision(entry)) this._revision++;
+          if (this._syncRevision(entry)) this._touch(true);
           // Model Change?
           if (entry.model.isModified()) toMerge.push(entry.model);
         }
-        if (reset) entry.state = ODataModelState.Unchanged;
+        if (reset && entry.state !== ODataModelState.Unchanged) {
+          entry.state = ODataModelState.Unchanged;
+          this._touch();
+        }
         if (!models.includes(entry.model)) {
           models.push(entry.model);
         }
@@ -1003,6 +1055,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     return models;
   }
 
+  @Untracked()
   query(ctx: (q: ODataQueryOptionsHandler<T>, s?: ODataStructuredType<T>) => void) {
     const resource = this.resource();
     if (resource) {
@@ -1012,6 +1065,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     return this;
   }
 
+  @Untracked()
   callFunction<P, R>(
     name: string,
     params: P | null,
@@ -1038,6 +1092,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     }
   }
 
+  @Untracked()
   callAction<P, R>(
     name: string,
     params: P | null,
@@ -1077,7 +1132,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     }
     entry.subscription = entry.model.events$.subscribe((event: ODataModelEvent<T>) => {
       if (event.canContinueWith(this)) {
-        if (this._syncRevision(entry)) this._revision++;
+        if (this._syncRevision(entry)) this._touch(true);
         if (event.model === entry.model) {
           if (event.type === ODataModelEventType.Destroy) {
             this._removeModel(entry.model, { reset: true });
@@ -1245,9 +1300,11 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
 
   _sortBy: { field: string | keyof T; order?: 1 | -1 }[] | null = null;
   isSorted() {
+    this._track();
     return this._sortBy !== null;
   }
 
+  @Untracked()
   sort(
     by: {
       field: string | keyof T;
@@ -1261,7 +1318,7 @@ export class ODataCollection<T, M extends ODataModel<T>> implements Iterable<M> 
     this._entries = this._entries.sort((e1: ODataModelEntry<T, M>, e2: ODataModelEntry<T, M>) =>
       this._compare(e1, e2, by, 0),
     );
-    if (this.models().some((m, i) => m !== order[i])) this._revision++;
+    this._touch(this.models().some((m, i) => m !== order[i]));
     if (!silent) {
       this.events$.trigger(ODataModelEventType.Sort);
     }

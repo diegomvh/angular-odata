@@ -1,4 +1,5 @@
-import { forkJoin, NEVER, Observable, throwError } from 'rxjs';
+import { untracked } from '@angular/core';
+import { defer, forkJoin, NEVER, Observable, throwError } from 'rxjs';
 import { finalize, map } from 'rxjs/operators';
 import {
   EntityKey,
@@ -27,11 +28,12 @@ import {
   ModelInterface,
   ODataModelState,
 } from './options';
+import { ODataReactive, Untracked } from './reactive';
 import type { EdmType, ParserOptions } from '../types';
 import type { ODataEntityAnnotations } from '../annotations';
 import type { ODataEntity } from '../resources/response';
 
-export class ODataModel<T> {
+export class ODataModel<T> extends ODataReactive {
   // Properties
   static options: ModelOptions;
   static meta: ODataModelOptions<any>;
@@ -47,9 +49,16 @@ export class ODataModel<T> {
     resource: ODataResource<T> | null;
   }[] = [];
   _attributes: Map<string, ODataModelAttribute<any>> = new Map<string, ODataModelAttribute<any>>();
-  _annotations!: ODataEntityAnnotations<T>;
+  _annots!: ODataEntityAnnotations<T>;
+  get _annotations(): ODataEntityAnnotations<T> {
+    return this._annots;
+  }
+  set _annotations(annots: ODataEntityAnnotations<T>) {
+    const previous = this._annots;
+    this._annots = annots;
+    if (previous !== undefined && !previous.isEqualTo(annots)) this._touch();
+  }
   _state: ODataModelState = ODataModelState.Detached;
-  _revision: number = 0;
   _meta: ODataModelOptions<T>;
   // Events
   events$: ODataModelEventEmitter<T>;
@@ -74,6 +83,7 @@ export class ODataModel<T> {
       reset?: boolean;
     } = {},
   ) {
+    super();
     const Klass = this.constructor as typeof ODataModel;
     if (Klass.meta === undefined) throw new Error(`Model: Can't create model without metadata`);
     this._meta = Klass.meta;
@@ -198,6 +208,7 @@ export class ODataModel<T> {
   }
 
   annots() {
+    this._track();
     return this._annotations;
   }
 
@@ -207,10 +218,21 @@ export class ODataModel<T> {
    * collection, changes: by assignment, reset, fetch or save. Two reads that return the
    * same revision mean that the data did not change in between.
    * Only compare revisions of the same instance; the step between revisions is not meaningful.
+   * This method is reactive.
    * @returns The current revision
    */
   revision(): number {
+    this._track();
     return this._revision;
+  }
+
+  /**
+   * Whether the model has requests in progress: fetch, save, destroy, functions or actions.
+   * A request starts when its observable is subscribed. This method is reactive.
+   * @returns true while there are requests in progress
+   */
+  loading(): boolean {
+    return this._pending() > 0;
   }
 
   key({
@@ -324,6 +346,7 @@ export class ODataModel<T> {
     return this.toEntity(INCLUDE_DEEP);
   }
 
+  @Untracked()
   set(path: keyof T | string | string[], value: any, { type }: { type?: EdmType | string } = {}) {
     const pathArray = (Types.isArray(path) ? path : (path as string).match(/([^[.\]])+/g)) as any[];
     if (pathArray.length === 0) return undefined;
@@ -356,6 +379,7 @@ export class ODataModel<T> {
     return value !== undefined;
   }
 
+  @Untracked()
   reset({ path, silent = false }: { path?: keyof T | string | string[]; silent?: boolean } = {}) {
     const pathArray: string[] = (
       path === undefined ? [] : Types.isArray(path) ? path : (path as string).match(/([^[.\]])+/g)
@@ -369,9 +393,11 @@ export class ODataModel<T> {
     }
   }
 
+  @Untracked()
   clear({ silent = false }: { silent?: boolean } = {}) {
-    if (this._attributes.size > 0) this._revision++;
+    const changed = this._attributes.size > 0;
     this._attributes.clear();
+    if (changed) this._touch(true);
     if (!silent) {
       this.events$.trigger(ODataModelEventType.Update);
     }
@@ -421,12 +447,19 @@ export class ODataModel<T> {
     this.events$.trigger(ODataModelEventType.Request, {
       options: { observable: obs$ },
     });
-    return obs$.pipe(
-      map((response) => mapCallback(response)),
-      finalize(() => this.events$.trigger(ODataModelEventType.Sync)),
-    );
+    return defer(() => {
+      untracked(() => this._pending.update((count) => count + 1));
+      return obs$.pipe(
+        map((response) => untracked(() => mapCallback(response))),
+        finalize(() => {
+          untracked(() => this._pending.update((count) => count - 1));
+          this.events$.trigger(ODataModelEventType.Sync);
+        }),
+      );
+    });
   }
 
+  @Untracked()
   fetch({
     ...options
   }: ODataOptions & {
@@ -452,6 +485,7 @@ export class ODataModel<T> {
     });
   }
 
+  @Untracked()
   save({
     method,
     navigation = false,
@@ -522,6 +556,7 @@ export class ODataModel<T> {
     });
   }
 
+  @Untracked()
   destroy({
     ...options
   }: ODataOptions & {
@@ -556,6 +591,7 @@ export class ODataModel<T> {
    * Create an execution context for change the internal query of a resource
    * @param ctx Function to execute
    */
+  @Untracked()
   query(ctx: (q: ODataQueryOptionsHandler<T>, s?: ODataStructuredType<T>) => void): this {
     const resource = this.resource();
     return resource ? (this._meta.query(this, resource, ctx) as this) : this;
@@ -635,6 +671,7 @@ export class ODataModel<T> {
     responseType: 'arraybuffer',
     options?: ODataFunctionOptions<R>,
   ): Observable<ArrayBuffer>;
+  @Untracked()
   protected callFunction<P, R>(
     name: string,
     params: P | null,
@@ -701,6 +738,7 @@ export class ODataModel<T> {
     responseType: 'arraybuffer',
     options?: ODataActionOptions<R>,
   ): Observable<ArrayBuffer>;
+  @Untracked()
   protected callAction<P, R>(
     name: string,
     params: P | null,
@@ -746,6 +784,7 @@ export class ODataModel<T> {
     });
   }
 
+  @Untracked()
   fetchNavigationProperty<S>(
     name: keyof T | string,
     responseType: 'model' | 'collection',
@@ -761,6 +800,7 @@ export class ODataModel<T> {
     }
   }
 
+  @Untracked()
   fetchAttribute<P>(
     name: keyof T,
     options: ODataQueryableOptions<P> = {},
@@ -815,19 +855,28 @@ export class ODataModel<T> {
     const field = this._meta.findField<P>(name);
     if (!field) throw Error(`getAttribute: Can't find attribute ${name as string}`);
 
-    let model = this._meta.get(this, field) as P | ODataModel<P> | ODataCollection<P, ODataModel<P>> | null;
-    if (field.isStructuredType() && model === undefined) {
-      if (field.collection) {
-        model = field.collectionFactory({ parent: this });
-      } else {
-        const ref = field.navigation ? (this.referenced(field) as P) : undefined;
-        model = ref === null ? null : field.modelFactory({ parent: this, value: ref });
+    const value = untracked(() => {
+      let model = this._meta.get(this, field) as
+        | P
+        | ODataModel<P>
+        | ODataCollection<P, ODataModel<P>>
+        | null;
+      if (field.isStructuredType() && model === undefined) {
+        if (field.collection) {
+          model = field.collectionFactory({ parent: this });
+        } else {
+          const ref = field.navigation ? (this.referenced(field) as P) : undefined;
+          model = ref === null ? null : field.modelFactory({ parent: this, value: ref });
+        }
+        this._meta.set(this, field, model, { reset: true });
       }
-      this._meta.set(this, field, model, {reset: true});
-    }
-    return model;
+      return model;
+    });
+    this._track();
+    return value;
   }
 
+  @Untracked()
   setAttribute<N>(
     name: keyof T,
     model: ODataModel<N> | ODataCollection<N, ODataModel<N>> | null,
@@ -858,6 +907,7 @@ export class ODataModel<T> {
     return this._request(obs$, (model) => this.assign({ [name]: model }));
   }
 
+  @Untracked()
   setReference<N>(
     name: keyof T | string,
     model: ODataModel<N> | ODataCollection<N, ODataModel<N>> | null,

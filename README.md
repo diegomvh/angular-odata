@@ -89,8 +89,8 @@ Applications that use NgModules can import `ODataModule.forRoot({ config })` ins
 ### 3. Query your service
 
 ```typescript
-import { Component, inject, signal } from '@angular/core';
-import { ODataClient } from 'angular-odata';
+import { Component, inject } from '@angular/core';
+import { ODataClient, odataResource } from 'angular-odata';
 
 interface Person {
   UserName: string;
@@ -101,25 +101,22 @@ interface Person {
 @Component({
   selector: 'app-people',
   template: `
-    @for (person of people(); track person.UserName) {
-      <p>{{ person.FirstName }} {{ person.LastName }}</p>
+    @if (people.hasValue()) {
+      @for (person of people.value(); track person.UserName) {
+        <p>{{ person.FirstName }} {{ person.LastName }}</p>
+      }
     }
   `,
 })
 export class PeopleComponent {
   private client = inject(ODataClient);
-  people = signal<Person[]>([]);
-
-  ngOnInit() {
-    this.client
-      .entitySet<Person>('People')
-      .query((q) => {
+  people = odataResource(
+    () =>
+      this.client.entitySet<Person>('People').query((q) => {
         q.orderBy('LastName');
         q.top(10);
-      })
-      .fetch()
-      .subscribe(({ entities }) => this.people.set(entities ?? []));
-  }
+      }),
+  );
 }
 ```
 
@@ -183,7 +180,7 @@ people.fetchAll().subscribe(({ entities }) => console.log(entities.length));
 
 ## Compatibility
 
-- **Angular**: 20 or later.
+- **Angular**: 21 or later.
 - **OData**: version 4 is fully supported; versions 3 and 2 have basic support.
 
 ## Contributing

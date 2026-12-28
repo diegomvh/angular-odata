@@ -98,6 +98,7 @@ Other useful methods:
 | `fetchNavigationProperty(name, 'model' \| 'collection')` | Fetch a navigation property as a model or collection.               |
 | `clone({ deep? })`                                       | Copy the model (see [Cloning](#cloning)).                           |
 | `revision()`                                             | Revision of the data (see [Detecting changes](#detecting-changes)). |
+| `loading()`                                              | `true` while there are requests in progress.                        |
 
 ### Cloning
 
@@ -184,6 +185,11 @@ class. For a field named `Friends`:
 ```typescript
 scott.Friends$().subscribe((friends) => console.log(friends?.models()));
 ```
+
+## Signals
+
+Reading a model or a collection in a template, `computed` or `effect` is reactive. See
+[Signals](signals.html).
 
 ## Events
 

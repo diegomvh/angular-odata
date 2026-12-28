@@ -11,11 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `ODataModel.revision()` and `ODataCollection.revision()` to detect changes in the data of the
   same instance, including pooled models refreshed from the server
+- Models and collections are reactive: reading them in a template, `computed` or `effect` updates
+  it when they change, also in `OnPush` and zoneless applications
+- `odataResource()` to fetch resources that depend on signals, with the value, annotations, loading
+  state and errors as signals
+- `ODataModel.loading()` and `ODataCollection.loading()`
+- `isEqualTo()` in the annotations; `update()` returns whether an annotation changed
 
 ### Changed
 
 - **Breaking:** `ODataModel.clone()` and `ODataCollection.clone()` are shallow by default and
   share nested models and collections; pass `{ deep: true }` to clone the whole tree
+- **Breaking:** Angular 21 or later is required
+- **Breaking:** `loading` is now a method of the models. Models created from the metadata rename a
+  field with that name to `loading_`; a field declared in a model class hides the method
 - Clones are clean: every attribute and entry is unchanged and holds the current value
 
 ### Fixed

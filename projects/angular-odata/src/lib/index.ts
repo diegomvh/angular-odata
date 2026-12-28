@@ -21,6 +21,9 @@ export * from './models/index';
 // Resources
 export * from './resources/index';
 
+// Signals
+export * from './signals/index';
+
 // Cache
 export * from './cache/index';
 
