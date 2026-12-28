@@ -6,7 +6,7 @@ import { normalize } from '@angular-devkit/core';
 import { ODataMetadataParser } from './parser';
 
 export function metadata(options: ApiGenSchema) {
-  return async (tree: Tree, context: SchematicContext) => {
+  return async (tree: Tree, context: SchematicContext): Promise<Tree> => {
     const workspace = await getWorkspace(tree);
     const name = workspace.projects.keys().next().value ?? '';
     const project = workspace.projects.get(name);

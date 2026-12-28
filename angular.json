@@ -13,14 +13,16 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/angular-odata/tsconfig.lib.json",
+            "outputPath": "dist/angular-odata"
+          },
           "configurations": {
             "production": {
               "tsConfig": "projects/angular-odata/tsconfig.lib.prod.json"
             },
-            "development": {
-              "tsConfig": "projects/angular-odata/tsconfig.lib.json"
-            }
+            "development": {}
           },
           "defaultConfiguration": "production"
         },

@@ -6,9 +6,9 @@ Angular OData client library (v0.151.0) for Angular 21+. Provides typed models, 
 
 ## Tech Stack
 
-- **Framework:** Angular 21+ (`@angular/core`, `@angular/common`, etc.)
-- **Language:** TypeScript ~5.9 (strict mode)
-- **Build:** `@angular/build:ng-packagr`
+- **Framework:** the workspace builds with Angular 22; the library supports Angular 21+
+- **Language:** TypeScript ~6.0 (strict mode)
+- **Build:** `@angular/build:library` (entry points in the `exports` of `projects/angular-odata/package.json`)
 - **Test:** Vitest via `@angular/build:unit-test` — run with `ng test --watch=false`
 - **Format:** Prettier (single quotes, printWidth 100)
 - **Package manager:** npm 11.6+

@@ -2,6 +2,9 @@
   "name": "angular-odata",
   "version": "0.170.0",
   "license": "MIT",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "description": "Client side OData typescript library for Angular",
   "repository": {
     "type": "git",
@@ -28,7 +31,7 @@
     "build": "../../node_modules/.bin/tsc -p tsconfig.schematics.json",
     "copy:schemas": "cp --parents schematics/*/schema.json ../../dist/angular-odata/",
     "copy:files": "cp --parents -p schematics/*/files/**/* ../../dist/angular-odata/",
-    "copy:collection": "cp schematics/collection.json ../../dist/angular-odata/schematics/collection.json",
+    "copy:collection": "cp schematics/collection.json schematics/package.json ../../dist/angular-odata/schematics/",
     "postbuild": "npm run copy:schemas && npm run copy:files && npm run copy:collection"
   },
   "peerDependencies": {

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `ODataModel.clone()` and `ODataCollection.clone()` are shallow by default and
   share nested models and collections; pass `{ deep: true }` to clone the whole tree
 - **Breaking:** Angular 21 or later is required
+- The library is built with Angular 22 and `@angular/build:library` instead of `ng-packagr`; the
+  package declares `"type": "module"`
 - **Breaking:** `loading` is now a method of the models. Models created from the metadata rename a
   field with that name to `loading_`; a field declared in a model class hides the method
 - Clones are clean: every attribute and entry is unchanged and holds the current value
