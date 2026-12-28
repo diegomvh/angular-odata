@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -116,12 +123,23 @@
   <li class="breadcrumb-item" >ODataIndexedDBCache</li>
 </ol>
 
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/cache/indexeddb.ts</code>
+</div>
+
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
             <a href="#info" 
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,13 +151,6 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/cache/indexeddb.ts</code>
-        </p>
-
 
 
             <p class="comment">
@@ -151,218 +162,285 @@
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/ODataInMemoryCache.html" target="_self" >ODataInMemoryCache</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_database" >_database</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_hydrated" >_hydrated</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_pending" >_pending</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_persistent" >_persistent</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_ready" >_ready</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_writes" >_writes</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#store" >store</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#version" >version</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_nextExpiry" >_nextExpiry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#entries" >entries</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_error" >_error</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_onError" >_onError</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#maxAge" >maxAge</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier"></span>
                                 <a href="#clearEntries" >clearEntries</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier"></span>
                                 <a href="#deleteEntry" >deleteEntry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#disablePersistence" >disablePersistence</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#forget" >forget</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Async</span>
                                 <a href="#initialize" >initialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#loadFromDb" >loadFromDb</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#openDb" >openDb</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#persist" >persist</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#ready" >ready</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier"></span>
                                 <a href="#reportError" >reportError</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier"></span>
                                 <a href="#setEntry" >setEntry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#expireEntry" >expireEntry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#flush" >flush</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#get" >get</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#prune" >prune</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#put" >put</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#size" >size</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#buildEntry" >buildEntry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#buildKey" >buildKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#checkError" >checkError</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#getResponse" >getResponse</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#isEntry" >isEntry</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isExpired" >isExpired</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#isResponseJson" >isResponseJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#matches" >matches</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#putResponse" >putResponse</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#reportCorruption" >reportCorruption</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#scope" >scope</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#snapshot" >snapshot</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#tags" >tags</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#validateMaxAge" >validateMaxAge</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -371,7 +449,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(undefined: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>constructor(: <a href="../interfaces/ODataCache.html" target="_self">ODataCacheOptions &amp; literal type</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -396,7 +474,7 @@
                                                 <tr>
                                                   
                                                         <td>
-                                                                        <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                                        <code><a href="../interfaces/ODataCache.html" target="_self" >ODataCacheOptions &amp; literal type</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -713,7 +791,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:6</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:6</a></code>
 </div>
                         </td>
                     </tr>
@@ -746,7 +824,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:5</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:5</a></code>
 </div>
                         </td>
                     </tr>
@@ -781,7 +859,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:37</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:37</a></code>
 </div>
                         </td>
                     </tr>
@@ -816,7 +894,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:36</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:36</a></code>
 </div>
                         </td>
                     </tr>
@@ -849,7 +927,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:35</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:35</a></code>
 </div>
                         </td>
                     </tr>
@@ -893,7 +971,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:186</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:186</a></code>
 </div>
                         </td>
                     </tr>
@@ -939,7 +1017,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:181</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:181</a></code>
 </div>
                         </td>
                     </tr>
@@ -1001,7 +1079,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>disablePersistence(cause: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>disablePersistence(cause: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -1070,7 +1148,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>forget(options: <a href="../undefineds/ODataCacheFilter.html" target="_self">ODataCacheFilter</a>)</code>
+                    <code>forget(options: <a href="../miscellaneous/typealiases.html#ODataCacheFilter" target="_self">ODataCacheFilter</a>)</code>
                 </td>
             </tr>
 
@@ -1083,7 +1161,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:193</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:193</a></code>
 </div>
                         </td>
                     </tr>
@@ -1299,7 +1377,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>persist(operation: (store: IDBObjectStore) => void, removal: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>persist(operation: (store: IDBObjectStore) => void, removal: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -1426,7 +1504,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>reportError(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cause?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>reportError(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cause?: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -1439,7 +1517,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:44</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:44</a></code>
 </div>
                         </td>
                     </tr>
@@ -1514,7 +1592,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>setEntry(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, entry: <a href="../objects/OData.html" target="_self">ODataCacheEntry&lt;unknown&gt;</a>)</code>
+                    <code>setEntry(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, entry: <a href="../miscellaneous/variables.html#OData" target="_self">ODataCacheEntry&lt;unknown&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -1527,7 +1605,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:174</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:174</a></code>
 </div>
                         </td>
                     </tr>
@@ -1614,7 +1692,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:22</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:22</a></code>
 </div>
                         </td>
                     </tr>
@@ -1689,7 +1767,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:91</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:91</a></code>
 </div>
                         </td>
                     </tr>
@@ -1723,7 +1801,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>get(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, undefined: literal type)</code>
+                    <code>get&lt;T&gt;(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, : { scope?: string[] })</code>
                 </td>
             </tr>
 
@@ -1736,7 +1814,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:69</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:69</a></code>
 </div>
                         </td>
                     </tr>
@@ -1789,7 +1867,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ scope?: string[] }</code>
                                             </td>
 
                                             <td>
@@ -1846,7 +1924,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:31</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataInMemoryCache.html#source" target="_self" >ODataInMemoryCache:31</a></code>
 </div>
                         </td>
                     </tr>
@@ -1878,7 +1956,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>put(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, payload: T, undefined: literal type)</code>
+                    <code>put&lt;T&gt;(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, payload: T, : { maxAge?: number; scope?: string[]; tags?: string[] })</code>
                 </td>
             </tr>
 
@@ -1891,7 +1969,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:51</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:51</a></code>
 </div>
                         </td>
                     </tr>
@@ -1962,7 +2040,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ maxAge?: number; scope?: string[]; tags?: string[] }</code>
                                             </td>
 
                                             <td>
@@ -2018,7 +2096,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:97</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:97</a></code>
 </div>
                         </td>
                     </tr>
@@ -2050,7 +2128,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>buildEntry(payload: T, undefined: literal type)</code>
+<code>buildEntry&lt;T&gt;(payload: T, : { maxAge?: number; tags?: string[] })</code>
                 </td>
             </tr>
 
@@ -2063,7 +2141,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:96</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:96</a></code>
 </div>
                         </td>
                     </tr>
@@ -2113,7 +2191,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ maxAge?: number; tags?: string[] }</code>
                                             </td>
 
                                             <td>
@@ -2165,7 +2243,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:115</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:115</a></code>
 </div>
                         </td>
                     </tr>
@@ -2248,7 +2326,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:139</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:139</a></code>
 </div>
                         </td>
                     </tr>
@@ -2291,7 +2369,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:228</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:228</a></code>
 </div>
                         </td>
                     </tr>
@@ -2355,7 +2433,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>isEntry(value: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>isEntry(value: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -2368,7 +2446,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:143</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:143</a></code>
 </div>
                         </td>
                     </tr>
@@ -2428,7 +2506,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>isExpired(entry: <a href="../objects/OData.html" target="_self">ODataCacheEntry&lt;any&gt;</a>)</code>
+<code>isExpired(entry: <a href="../miscellaneous/variables.html#OData" target="_self">ODataCacheEntry&lt;any&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -2441,7 +2519,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:53</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:53</a></code>
 </div>
                         </td>
                     </tr>
@@ -2511,7 +2589,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>isResponseJson(value: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>isResponseJson(value: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -2524,7 +2602,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:177</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:177</a></code>
 </div>
                         </td>
                     </tr>
@@ -2586,7 +2664,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>matches(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, entry: <a href="../objects/OData.html" target="_self">ODataCacheEntry&lt;unknown&gt;</a>, undefined: <a href="../undefineds/ODataCacheFilter.html" target="_self">ODataCacheFilter</a>)</code>
+                    <code>matches(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, entry: <a href="../miscellaneous/variables.html#OData" target="_self">ODataCacheEntry&lt;unknown&gt;</a>, : <a href="../miscellaneous/typealiases.html#ODataCacheFilter" target="_self">ODataCacheFilter</a>)</code>
                 </td>
             </tr>
 
@@ -2599,7 +2677,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:161</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:161</a></code>
 </div>
                         </td>
                     </tr>
@@ -2695,7 +2773,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:214</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:214</a></code>
 </div>
                         </td>
                     </tr>
@@ -2771,7 +2849,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>reportCorruption(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cause?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>reportCorruption(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, cause?: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -2784,7 +2862,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:135</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:135</a></code>
 </div>
                         </td>
                     </tr>
@@ -2871,7 +2949,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:62</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:62</a></code>
 </div>
                         </td>
                     </tr>
@@ -2954,7 +3032,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:201</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:201</a></code>
 </div>
                         </td>
                     </tr>
@@ -3027,7 +3105,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:79</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:79</a></code>
 </div>
                         </td>
                     </tr>
@@ -3110,7 +3188,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:119</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataBaseCache.html#source" target="_self" >ODataBaseCache:119</a></code>
 </div>
                         </td>
                     </tr>
@@ -3158,6 +3236,7 @@
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -3413,6 +3492,24 @@ export class ODataIndexedDBCache extends ODataInMemoryCache {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -3428,7 +3525,6 @@ export class ODataIndexedDBCache extends ODataInMemoryCache {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

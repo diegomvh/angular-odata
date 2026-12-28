@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -136,48 +143,18 @@ export class PeopleService extends ODataEntitySetService&lt;Person&gt; {
 }</code></pre></div><p>The service gives you resources and shortcuts:</p>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Method</th>
-<th>Description</th>
-</tr>
+<tr><th>Method</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>entities()</code></td>
-<td>A new <code>ODataEntitySetResource</code> for the entity set.</td>
-</tr>
-<tr>
-<td><code>entity(key)</code></td>
-<td>A new <code>ODataEntityResource</code> for one entity.</td>
-</tr>
-<tr>
-<td><code>fetchAll()</code>, <code>fetchMany(top)</code>, <code>fetchOne()</code></td>
-<td>Shortcuts for the same methods of the entity set resource.</td>
-</tr>
-<tr>
-<td><code>create(attrs)</code></td>
-<td>Creates an entity.</td>
-</tr>
-<tr>
-<td><code>update(key, attrs)</code>, <code>modify(key, attrs)</code></td>
-<td>Replace (PUT) or update (PATCH) an entity.</td>
-</tr>
-<tr>
-<td><code>destroy(key)</code></td>
-<td>Deletes an entity.</td>
-</tr>
-<tr>
-<td><code>fetchOrCreate(key, attrs)</code></td>
-<td>Fetches an entity and creates it when the server answers 404.</td>
-</tr>
-<tr>
-<td><code>save(attrs)</code></td>
-<td>Creates or updates the entity, depending on whether <code>attrs</code> contains the key. Entities with compound keys require an explicit <code>method</code>.</td>
-</tr>
-<tr>
-<td><code>model(attrs)</code>, <code>collection(entities)</code></td>
-<td>Create a <a href="models-and-collections.html">model or collection</a> bound to the entity set.</td>
-</tr>
+<tr><td><code>entities()</code></td><td>A new <code>ODataEntitySetResource</code> for the entity set.</td></tr>
+<tr><td><code>entity(key)</code></td><td>A new <code>ODataEntityResource</code> for one entity.</td></tr>
+<tr><td><code>fetchAll()</code>, <code>fetchMany(top)</code>, <code>fetchOne()</code></td><td>Shortcuts for the same methods of the entity set resource.</td></tr>
+<tr><td><code>create(attrs)</code></td><td>Creates an entity.</td></tr>
+<tr><td><code>update(key, attrs)</code>, <code>modify(key, attrs)</code></td><td>Replace (PUT) or update (PATCH) an entity.</td></tr>
+<tr><td><code>destroy(key)</code></td><td>Deletes an entity.</td></tr>
+<tr><td><code>fetchOrCreate(key, attrs)</code></td><td>Fetches an entity and creates it when the server answers 404.</td></tr>
+<tr><td><code>save(attrs)</code></td><td>Creates or updates the entity, depending on whether <code>attrs</code> contains the key. Entities with compound keys require an explicit <code>method</code>.</td></tr>
+<tr><td><code>model(attrs)</code>, <code>collection(entities)</code></td><td>Create a <a href="models-and-collections.html">model or collection</a> bound to the entity set.</td></tr>
 </tbody>
 </table>
 <p>This component, adapted from the demo application, loads one person with its photo, trips
@@ -211,7 +188,9 @@ export class PersonComponent {
         }
       });
   }
-}</code></pre></div><h2>Reading the schema</h2>
+}</code></pre></div><p>To fetch again when a signal changes, without subscribing, use <code>odataResource()</code>. See
+<a href="signals.html">Signals</a>.</p>
+<h2>Reading the schema</h2>
 <p><code>structuredTypeSchema</code> gives access to the schema of the entity type, for example to build
 the columns of a table from the metadata:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const schema = this.peopleService.structuredTypeSchema;
@@ -287,6 +266,24 @@ export class PeopleService extends ODataEntitySetService&lt;Person&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -302,7 +299,6 @@ export class PeopleService extends ODataEntitySetService&lt;Person&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

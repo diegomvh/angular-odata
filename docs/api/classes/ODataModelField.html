@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataModelField</li>
+  <li class="breadcrumb-item" >ODataModelField&lt;F&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/models/options.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,171 +151,203 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/models/options.ts</code>
-        </p>
 
 
 
 
 
+            </div>
 
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#default" >default</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#field" >field</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#max" >max</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#min" >min</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#minLength" >minLength</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#options" >options</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#parser" >parser</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#parserOptions" >parserOptions</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#pattern" >pattern</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#annotatedValue" >annotatedValue</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#annotationsFactory" >annotationsFactory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#collectionFactory" >collectionFactory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#configure" >configure</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#defaults" >defaults</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#deserialize" >deserialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#encode" >encode</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#enumType" >enumType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#hasReferentials" >hasReferentials</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isComputed" >isComputed</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isEdmType" >isEdmType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isEnumType" >isEnumType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isKey" >isKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isOptimisticConcurrency" >isOptimisticConcurrency</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isStructuredType" >isStructuredType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#modelFactory" >modelFactory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#resourceFactory" >resourceFactory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#serialize" >serialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#structuredType" >structuredType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#validate" >validate</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-                    <tr>
-                        <td class="col-md-4">
-                            <h6><b>Accessors</b></h6>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-md-4">
-                            <ul class="index-list">
-                                <li>
-                                    <a href="#type" >type</a>
-                                </li>
-                                <li>
-                                    <a href="#navigation" >navigation</a>
-                                </li>
-                                <li>
-                                    <a href="#collection" >collection</a>
-                                </li>
-                                <li>
-                                    <a href="#referentials" >referentials</a>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-        </tbody>
-    </table>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#type" >type</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#navigation" >navigation</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#collection" >collection</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#referentials" >referentials</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -306,12 +356,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(options: <a href="../objects/OData.html" target="_self">ODataModelOptions&lt;any&gt;</a>, undefined: <a href="../objects/OData.html" target="_self">ODataModelFieldOptions&lt;F&gt;</a>)</code>
+<code>constructor(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataModelOptions&lt;any&gt;</a>, : <a href="../miscellaneous/variables.html#OData" target="_self">ODataModelFieldOptions&lt;F&gt;</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="317" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:317</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="318" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:318</a></div>
                             </td>
                         </tr>
 
@@ -385,7 +435,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="312" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:312</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="313" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:313</a></div>
                         </td>
                     </tr>
 
@@ -411,7 +461,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="309" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:309</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="310" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:310</a></div>
                         </td>
                     </tr>
 
@@ -438,7 +488,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="315" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:315</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="316" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:316</a></div>
                         </td>
                     </tr>
 
@@ -465,7 +515,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="314" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:314</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="315" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:315</a></div>
                         </td>
                     </tr>
 
@@ -492,7 +542,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="313" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:313</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="314" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:314</a></div>
                         </td>
                     </tr>
 
@@ -518,7 +568,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="308" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:308</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="309" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:309</a></div>
                         </td>
                     </tr>
 
@@ -544,7 +594,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="311" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:311</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="312" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:312</a></div>
                         </td>
                     </tr>
 
@@ -570,7 +620,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="310" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:310</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="311" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:311</a></div>
                         </td>
                     </tr>
 
@@ -597,7 +647,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="317" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:317</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="318" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:318</a></div>
                         </td>
                     </tr>
 
@@ -624,7 +674,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="316" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:316</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="317" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:317</a></div>
                         </td>
                     </tr>
 
@@ -651,15 +701,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>annotatedValue(term: string | RegExp)</code>
+<code>annotatedValue&lt;T&gt;(term: string | RegExp)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="346"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:346</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="347"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:347</a></div>
                         </td>
                     </tr>
 
@@ -726,15 +776,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>annotationsFactory(base: <a href="../classes/ODataEntityAnnotations.html" target="_self">ODataEntityAnnotations&lt;T&gt;</a>)</code>
+<code>annotationsFactory&lt;T, F&gt;(base: <a href="../classes/ODataEntityAnnotations.html" target="_self">ODataEntityAnnotations&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="476"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:476</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="477"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:477</a></div>
                         </td>
                     </tr>
 
@@ -802,15 +852,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>collectionFactory(undefined: literal type)</code>
+<code>collectionFactory&lt;F&gt;(: <a href="../classes/ODataModel.html" target="_self">{ parent: ODataModel&lt;any&gt;; value?: [] | []; reset?: boolean }</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="517"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:517</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="518"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:518</a></div>
                         </td>
                     </tr>
 
@@ -840,7 +890,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../classes/ODataModel.html" target="_self" >{ parent: ODataModel&lt;any&gt;; value?: [] | []; reset?: boolean }</a></code>
                                             </td>
 
                                             <td>
@@ -876,15 +926,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>configure(undefined: literal type)</code>
+<code>configure(: { options: ParserOptions })</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="350"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:350</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:351</a></div>
                         </td>
                     </tr>
 
@@ -906,7 +956,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ options: ParserOptions }</code>
                                             </td>
 
                                             <td>
@@ -949,8 +999,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="439"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:439</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="440"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:440</a></div>
                         </td>
                     </tr>
 
@@ -986,8 +1036,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="445"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:445</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="446"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:446</a></div>
                         </td>
                     </tr>
 
@@ -1065,8 +1115,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="455"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:455</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="456"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:456</a></div>
                         </td>
                     </tr>
 
@@ -1144,8 +1194,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="394"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:394</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="395"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:395</a></div>
                         </td>
                     </tr>
 
@@ -1181,8 +1231,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="367"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:367</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="368"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:368</a></div>
                         </td>
                     </tr>
 
@@ -1218,8 +1268,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="359"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:359</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="360"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:360</a></div>
                         </td>
                     </tr>
 
@@ -1255,8 +1305,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="390"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:390</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="391"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:391</a></div>
                         </td>
                     </tr>
 
@@ -1292,8 +1342,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="386"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:386</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="387"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:387</a></div>
                         </td>
                     </tr>
 
@@ -1329,8 +1379,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="355"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:355</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="356"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:356</a></div>
                         </td>
                     </tr>
 
@@ -1366,8 +1416,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="363"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:363</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="364"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:364</a></div>
                         </td>
                     </tr>
 
@@ -1403,8 +1453,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="375"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:375</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="376"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:376</a></div>
                         </td>
                     </tr>
 
@@ -1433,15 +1483,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>modelFactory(undefined: literal type)</code>
+<code>modelFactory&lt;F&gt;(: <a href="../classes/ODataModel.html" target="_self">{ parent: ODataModel&lt;any&gt;; value?: Partial | literal type; reset?: boolean }</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="484"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:484</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="485"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:485</a></div>
                         </td>
                     </tr>
 
@@ -1471,7 +1521,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../classes/ODataModel.html" target="_self" >{ parent: ODataModel&lt;any&gt;; value?: Partial | literal type; reset?: boolean }</a></code>
                                             </td>
 
                                             <td>
@@ -1507,15 +1557,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>resourceFactory(base: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;T&gt;</a>)</code>
+<code>resourceFactory&lt;T, F&gt;(base: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="460"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:460</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="461"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:461</a></div>
                         </td>
                     </tr>
 
@@ -1590,8 +1640,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="450"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:450</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="451"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:451</a></div>
                         </td>
                     </tr>
 
@@ -1669,8 +1719,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="379"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:379</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="380"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:380</a></div>
                         </td>
                     </tr>
 
@@ -1699,15 +1749,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>validate(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, undefined: literal type)</code>
+<code>validate(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, : { method: "create" | "update" | "modify"; navigation?: boolean })</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="401"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:401</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="402"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:402</a></div>
                         </td>
                     </tr>
 
@@ -1741,7 +1791,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ method: &quot;create&quot; | &quot;update&quot; | &quot;modify&quot;; navigation?: boolean }</code>
                                             </td>
 
                                             <td>
@@ -1770,6 +1820,7 @@
 
 
 
+
             <section data-compodoc="block-accessors">
     <h3 id="accessors">
         Accessors
@@ -1790,7 +1841,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="334" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:334</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="335" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:335</a></div>
                                 </td>
                             </tr>
 
@@ -1812,7 +1863,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="338" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:338</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="339" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:339</a></div>
                                 </td>
                             </tr>
 
@@ -1834,7 +1885,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="342" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:342</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="343" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:343</a></div>
                                 </td>
                             </tr>
 
@@ -1856,7 +1907,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="371" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:371</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="372" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:372</a></div>
                                 </td>
                             </tr>
 
@@ -1897,7 +1948,8 @@ import { EdmType, JsonSchemaOptions, ParserOptions } from &#x27;../types&#x27;;
 import { Objects, Types } from &#x27;../utils&#x27;;
 import { ODataCollection } from &#x27;./collection&#x27;;
 import { ODataModel } from &#x27;./model&#x27;;
-import { EventEmitter } from &#x27;@angular/core&#x27;;
+import { EventEmitter, untracked } from &#x27;@angular/core&#x27;;
+import { Untracked } from &#x27;./reactive&#x27;;
 import { ODataEntitiesAnnotations, ODataEntityAnnotations } from &#x27;../annotations&#x27;;
 
 export enum ODataModelEventType {
@@ -2409,6 +2461,7 @@ export class ODataModelAttribute&lt;T&gt; {
   private value?: T | ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; | null;
   private change?: T | ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; | null;
   private subscription?: Subscription;
+  private seen?: { value: ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;; revision: number };
   events$ &#x3D; new ODataModelEventEmitter&lt;T&gt;();
 
   constructor(
@@ -2443,6 +2496,10 @@ export class ODataModelAttribute&lt;T&gt; {
     return this._field.name;
   }
 
+  get field() {
+    return this._field;
+  }
+
   get fieldName() {
     return this._field.field;
   }
@@ -2461,6 +2518,7 @@ export class ODataModelAttribute&lt;T&gt; {
     reparent: boolean &#x3D; false,
   ) {
     const current &#x3D; this.get();
+    const state &#x3D; this.state;
 
     if (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current))
       this.unlink(
@@ -2488,7 +2546,29 @@ export class ODataModelAttribute&lt;T&gt; {
     if (ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value)) {
       this.link(value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;, reparent);
     }
+    // A nested value can be replaced by another instance of the same entity
+    const replaced &#x3D;
+      this.get() !&#x3D;&#x3D; current &amp;&amp;
+      (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current));
+    if (modified || replaced || this.state !&#x3D;&#x3D; state) this._model._touch();
     return modified;
+  }
+
+  /**
+   * Record the revision of the nested model or collection held by the attribute.
+   * @returns true if the same nested value changed its revision since the last record
+   */
+  syncRevision(): boolean {
+    const value &#x3D; this.get();
+    if (!(ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value))) {
+      this.seen &#x3D; undefined;
+      return false;
+    }
+    const nested &#x3D; value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;;
+    const revision &#x3D; nested.revision();
+    const changed &#x3D; this.seen?.value &#x3D;&#x3D;&#x3D; nested &amp;&amp; this.seen.revision !&#x3D;&#x3D; revision;
+    this.seen &#x3D; { value: nested, revision };
+    return changed;
   }
 
   isModified({ include_navigation &#x3D; false }: { include_navigation?: boolean } &#x3D; {}): boolean {
@@ -2505,7 +2585,10 @@ export class ODataModelAttribute&lt;T&gt; {
   reset() {
     if (ODataModelOptions.isModel(this.change) || ODataModelOptions.isCollection(this.change))
       this.unlink(this.change as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;);
-    this.state &#x3D; ODataModelState.Unchanged;
+    if (this.state !&#x3D;&#x3D; ODataModelState.Unchanged) {
+      this.state &#x3D; ODataModelState.Unchanged;
+      this._model._touch();
+    }
     if (ODataModelOptions.isModel(this.value) || ODataModelOptions.isCollection(this.value))
       this.link(this.value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;);
   }
@@ -2537,6 +2620,7 @@ export type ODataModelEntry&lt;T, M extends ODataModel&lt;T&gt;&gt; &#x3D; {
   model: M;
   key?: EntityKey&lt;T&gt; | { [name: string]: any };
   subscription?: Subscription;
+  revision?: number;
 };
 
 export class ODataModelOptions&lt;T&gt; {
@@ -3089,6 +3173,7 @@ export class ODataModelOptions&lt;T&gt; {
     self: ODataModel&lt;T&gt;,
     { include_navigation &#x3D; false }: { include_navigation?: boolean } &#x3D; {},
   ): boolean {
+    self._track();
     return [...self._attributes.values()]
       .filter((attr) &#x3D;&gt; !attr.navigation || include_navigation)
       .some((attr) &#x3D;&gt; attr.isModified({ include_navigation }));
@@ -3128,7 +3213,7 @@ export class ODataModelOptions&lt;T&gt; {
 
   asEntity&lt;R, M extends ODataModel&lt;T&gt;&gt;(self: M, ctx: (model: M) &#x3D;&gt; R): R {
     // Clone query from resource
-    let query &#x3D; self.resource()?.cloneQuery&lt;T&gt;();
+    const query &#x3D; untracked(() &#x3D;&gt; self.resource()?.cloneQuery&lt;T&gt;());
     // Build new resource
     const resource &#x3D; this.modelResourceFactory(query);
     return this.withResource(self, resource, ctx);
@@ -3160,6 +3245,7 @@ export class ODataModelOptions&lt;T&gt; {
       chain?: (ODataModel&lt;any&gt; | ODataCollection&lt;any, ODataModel&lt;any&gt;&gt;)[];
     } &#x3D; {},
   ): T | { [name: string]: any } {
+    self._track();
     let entity: any &#x3D; [...self._attributes.values()]
       .filter(
         // Chain
@@ -3264,6 +3350,7 @@ export class ODataModelOptions&lt;T&gt; {
     return entity as T | { [name: string]: any };
   }
 
+  @Untracked()
   reset(self: ODataModel&lt;T&gt;, { name, silent &#x3D; false }: { name?: string; silent?: boolean } &#x3D; {}) {
     let changes: string[] &#x3D; [];
     if (name !&#x3D;&#x3D; undefined) {
@@ -3284,14 +3371,60 @@ export class ODataModelOptions&lt;T&gt; {
         if (attr.isModified({ include_navigation: true })) {
           attr.reset();
           changes.push(key);
+          self._touch(true);
         }
       });
     }
+    if (name !&#x3D;&#x3D; undefined &amp;&amp; changes.length &gt; 0) self._touch(true);
     if (!silent &amp;&amp; changes.length &gt; 0) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
   }
 
+  /**
+   * Create a clean copy of the given model.
+   * The copy never goes through the model pool, every attribute is unchanged
+   * and holds the current value of the original.
+   * @param self The model to clone
+   * @param deep If true, nested models and collections are cloned too; otherwise they are shared
+   * @returns The cloned model
+   */
+  @Untracked()
+  clone&lt;M extends ODataModel&lt;T&gt;&gt;(self: M, { deep &#x3D; false }: { deep?: boolean } &#x3D; {}): M {
+    const Model &#x3D; self.constructor as typeof ODataModel;
+    const clone &#x3D; new Model({}, {
+      parent: self._parent,
+      resource: self._resource?.clone() as ODataEntityResource&lt;T&gt; | undefined,
+      annots: self.annots().clone(),
+      reset: true,
+    }) as M;
+
+    // Attributes
+    self._attributes.forEach((attr) &#x3D;&gt; {
+      const value &#x3D; attr.get();
+      if (value &#x3D;&#x3D;&#x3D; undefined) return;
+      const nested &#x3D; ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value);
+      const copy &#x3D; !nested
+        ? Objects.clone(value)
+        : !deep
+          ? value
+          : ODataModelOptions.isModel(value)
+            ? (value as ODataModel&lt;any&gt;).clone({ deep })
+            : (value as ODataCollection&lt;any, ODataModel&lt;any&gt;&gt;).clone({ deep });
+      this.set(clone, attr.field, copy, { reset: true, silent: true, reparent: nested &amp;&amp; deep });
+    });
+
+    // Non field attributes
+    Object.entries(self)
+      .filter(([k]) &#x3D;&gt; !self._attributes.has(k) &amp;&amp; !k.startsWith(&#x27;_&#x27;) &amp;&amp; !k.endsWith(&#x27;$&#x27;))
+      .forEach(([k, v]) &#x3D;&gt; ((&lt;any&gt;clone)[k] &#x3D; Objects.clone(v)));
+
+    clone._state &#x3D; ODataModelState.Unchanged;
+    clone._revision &#x3D; 0;
+    return clone;
+  }
+
+  @Untracked()
   assign(
     self: ODataModel&lt;T&gt;,
     entity: Partial&lt;T&gt; | { [name: string]: any },
@@ -3314,7 +3447,7 @@ export class ODataModelOptions&lt;T&gt; {
     const changes: string[] &#x3D; [];
 
     // Update annotations
-    self.annots().update(entity);
+    if (self.annots().update(entity)) self._touch();
     // Update attributes
     const attrs &#x3D; self.annots().attributes(entity, &#x27;full&#x27;);
     Object.entries(attrs)
@@ -3322,7 +3455,8 @@ export class ODataModelOptions&lt;T&gt; {
       .forEach(([key, value]) &#x3D;&gt; {
         const field &#x3D; this.findField(key, { reset });
 
-        if (field !&#x3D;&#x3D; undefined || this.isOpenType()) {
+        // The client id is never a dynamic property of an open type
+        if (field !&#x3D;&#x3D; undefined || (this.isOpenType() &amp;&amp; key !&#x3D;&#x3D; this.cid)) {
           // Delegated to private setter
           if (
             this.set(self, field ?? key, value, {
@@ -3340,7 +3474,11 @@ export class ODataModelOptions&lt;T&gt; {
           // Basic assignment
           const current &#x3D; (&lt;any&gt;self)[key];
           (&lt;any&gt;self)[key] &#x3D; value;
-          if (current !&#x3D;&#x3D; value) changes.push(key);
+          if (current !&#x3D;&#x3D; value) {
+            changes.push(key);
+            // The client id is identity, not data
+            if (key !&#x3D;&#x3D; this.cid) self._touch(true);
+          }
         }
       });
 
@@ -3370,29 +3508,39 @@ export class ODataModelOptions&lt;T&gt; {
     if (attr !&#x3D;&#x3D; undefined) {
       const value &#x3D; attr.get();
       if ((attr.navigation &amp;&amp; value &#x3D;&#x3D;&#x3D; null) || ODataModelOptions.isModel(value)) {
-        // Check for reference
-        const referenced &#x3D; this.resolveReferenced(self, attr, {
-          resolve: false,
-        });
-        if (value !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; undefined) {
-          (value as ODataModel&lt;F&gt;).assign(referenced as Partial&lt;F&gt;, {
-            silent: true,
-          });
-        } else if (value !&#x3D;&#x3D; null &amp;&amp; referenced &#x3D;&#x3D;&#x3D; null) {
-          // New value is null
-          (attr as ODataModelAttribute&lt;F&gt;).set(null);
-        } else if (value &#x3D;&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null) {
-          // New value is undefined
-          (attr as ODataModelAttribute&lt;F&gt;).set(undefined);
-        }
+        // Reading can write the reference: never as part of the caller&#x27;s reactive context
+        untracked(() &#x3D;&gt; this._syncReference(self, attr, value));
       }
+      // After the synchronization, so the caller does not depend on an outdated version
+      self._track();
       return value;
-    } else if (typeof field &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; !field.startsWith(&#x27;_&#x27;) &amp;&amp; !field.endsWith(&#x27;$&#x27;)) {
+    }
+    self._track();
+    if (typeof field &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; !field.startsWith(&#x27;_&#x27;) &amp;&amp; !field.endsWith(&#x27;$&#x27;)) {
       return (self as any)[field];
     }
     return undefined;
   }
 
+  /** Keep a nested model in line with the referential constraints of the model that holds it. */
+  private _syncReference&lt;F&gt;(self: ODataModel&lt;T&gt;, attr: ODataModelAttribute&lt;any&gt;, value: any) {
+    const referenced &#x3D; this.resolveReferenced(self, attr, {
+      resolve: false,
+    });
+    if (value !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; undefined) {
+      (value as ODataModel&lt;F&gt;).assign(referenced as Partial&lt;F&gt;, {
+        silent: true,
+      });
+    } else if (value !&#x3D;&#x3D; null &amp;&amp; referenced &#x3D;&#x3D;&#x3D; null) {
+      // New value is null
+      (attr as ODataModelAttribute&lt;F&gt;).set(null);
+    } else if (value &#x3D;&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null) {
+      // New value is undefined
+      (attr as ODataModelAttribute&lt;F&gt;).set(undefined);
+    }
+  }
+
+  @Untracked()
   set&lt;F&gt;(
     self: ODataModel&lt;T&gt;,
     field: ODataModelField&lt;F&gt; | string,
@@ -3430,6 +3578,7 @@ export class ODataModelOptions&lt;T&gt; {
     if (modelField &#x3D;&#x3D;&#x3D; undefined) throw new Error(&#x60;No field with name ${field as string}&#x60;);
 
     let modified &#x3D; false;
+    let changed: boolean | undefined &#x3D; undefined;
     let attr &#x3D; self._attributes.get(modelField.name);
 
     // Ensures that the attribute exists
@@ -3456,6 +3605,7 @@ export class ODataModelOptions&lt;T&gt; {
           currentCollection._annotations &#x3D; modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntitiesAnnotations&lt;F&gt;;
+          changed &#x3D; false;
           currentCollection.assign(value as Partial&lt;T&gt;[] | { [name: string]: any }[], {
             add,
             merge,
@@ -3476,6 +3626,7 @@ export class ODataModelOptions&lt;T&gt; {
           currentModel._annotations &#x3D; modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntityAnnotations&lt;F&gt;;
+          changed &#x3D; false;
           currentModel.assign(value as F | { [name: string]: any }, {
             add,
             merge,
@@ -3524,6 +3675,9 @@ export class ODataModelOptions&lt;T&gt; {
       modified &#x3D; attr.set(value, reset, reparent);
     }
 
+    // Assignments on nested values are reported by their revision, the rest by the value
+    if (attr.syncRevision() || (changed ?? modified)) self._touch(true);
+
     if (!silent &amp;&amp; modified) {
       self.events$.trigger(ODataModelEventType.Change, {
         attr,
@@ -3539,6 +3693,7 @@ export class ODataModelOptions&lt;T&gt; {
   private _link&lt;F&gt;(self: ODataModel&lt;T&gt;, attr: ODataModelAttribute&lt;F&gt;) {
     attr.events$.subscribe((event: ODataModelEvent&lt;any&gt;) &#x3D;&gt; {
       if (event.canContinueWith(self)) {
+        if (attr.syncRevision()) self._touch(true);
         if (event.model &#x3D;&#x3D;&#x3D; attr.get()) {
           if (event.type &#x3D;&#x3D;&#x3D; ODataModelEventType.Change &amp;&amp; attr.navigation &amp;&amp; event.options?.key) {
             const ref &#x3D; (attr.get() as ODataModel&lt;any&gt;).referential(attr);
@@ -3597,6 +3752,24 @@ export class ODataModelOptions&lt;T&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -3612,7 +3785,6 @@ export class ODataModelOptions&lt;T&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

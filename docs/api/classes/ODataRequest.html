@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataRequest</li>
+  <li class="breadcrumb-item" >ODataRequest&lt;T&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/resources/request.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,105 +151,116 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/resources/request.ts</code>
-        </p>
 
 
 
 
 
+            </div>
 
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#_body" >_body</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#_headers" >_headers</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#_method" >_method</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#_params" >_params</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#_path" >_path</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Readonly</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_responseType" >_responseType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#api" >api</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#bodyQueryOptions" >bodyQueryOptions</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#cacheInvalidation" >cacheInvalidation</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#context" >context</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#fetchPolicy" >fetchPolicy</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#ignoreCacheControl" >ignoreCacheControl</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#maxAge" >maxAge</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#observe" >observe</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#reportProgress" >reportProgress</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                 <a href="#resource" >resource</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Readonly</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#withCredentials" >withCredentials</a>
@@ -239,85 +268,105 @@
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Static</span>
                                 <a href="#factory" >factory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isBatch" >isBatch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isFetch" >isFetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isMutate" >isMutate</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isQueryBody" >isQueryBody</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-                    <tr>
-                        <td class="col-md-4">
-                            <h6><b>Accessors</b></h6>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-md-4">
-                            <ul class="index-list">
-                                <li>
-                                    <a href="#responseType" >responseType</a>
-                                </li>
-                                <li>
-                                    <a href="#path" >path</a>
-                                </li>
-                                <li>
-                                    <a href="#method" >method</a>
-                                </li>
-                                <li>
-                                    <a href="#body" >body</a>
-                                </li>
-                                <li>
-                                    <a href="#params" >params</a>
-                                </li>
-                                <li>
-                                    <a href="#headers" >headers</a>
-                                </li>
-                                <li>
-                                    <a href="#pathWithParams" >pathWithParams</a>
-                                </li>
-                                <li>
-                                    <a href="#url" >url</a>
-                                </li>
-                                <li>
-                                    <a href="#urlWithParams" >urlWithParams</a>
-                                </li>
-                                <li>
-                                    <a href="#cacheKey" >cacheKey</a>
-                                </li>
-                                <li>
-                                    <a href="#cacheScope" >cacheScope</a>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-        </tbody>
-    </table>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#responseType" >responseType</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#path" >path</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#method" >method</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#body" >body</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#params" >params</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#headers" >headers</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#pathWithParams" >pathWithParams</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#url" >url</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#urlWithParams" >urlWithParams</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#cacheKey" >cacheKey</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#cacheScope" >cacheScope</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -326,7 +375,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(init: literal type)</code>
+<code>constructor(init: <a href="../miscellaneous/enumerations.html#QueryOption" target="_self">{ method: string; api: ODataApi; resource: ODataResource&lt;T&gt;; body: any; observe: &quot;events&quot; | &quot;response&quot;; context?: HttpContext; etag?: string; headers?: HttpHeaders | literal type; reportProgress?: boolean; params?: HttpParams | literal type; responseType?: &quot;arraybuffer&quot; | &quot;blob&quot; | &quot;json&quot; | &quot;text&quot; | &quot;value&quot; | &quot;property&quot; | &quot;entity&quot; | &quot;entities&quot;; fetchPolicy?: FetchPolicy; ignoreCacheControl?: boolean; cacheInvalidation?: CacheInvalidation; maxAge?: number; parserOptions?: ParserOptions; withCredentials?: boolean; bodyQueryOptions?: QueryOption[] }</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -352,7 +401,7 @@
                                                         <td>init</td>
                                                   
                                                         <td>
-                                                                    <code>literal type</code>
+                                                                        <code><a href="../miscellaneous/enumerations.html#QueryOption" target="_self" >{ method: string; api: ODataApi; resource: ODataResource&lt;T&gt;; body: any; observe: &quot;events&quot; | &quot;response&quot;; context?: HttpContext; etag?: string; headers?: HttpHeaders | literal type; reportProgress?: boolean; params?: HttpParams | literal type; responseType?: &quot;arraybuffer&quot; | &quot;blob&quot; | &quot;json&quot; | &quot;text&quot; | &quot;value&quot; | &quot;property&quot; | &quot;entity&quot; | &quot;entities&quot;; fetchPolicy?: FetchPolicy; ignoreCacheControl?: boolean; cacheInvalidation?: CacheInvalidation; maxAge?: number; parserOptions?: ParserOptions; withCredentials?: boolean; bodyQueryOptions?: QueryOption[] }</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -866,7 +915,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>factory(api: <a href="../classes/ODataApi.html" target="_self">ODataApi</a>, method: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>factory(api: <a href="../classes/ODataApi.html" target="_self">ODataApi</a>, method: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -933,7 +982,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1105,6 +1154,7 @@
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -1762,6 +1812,24 @@ export class ODataRequest&lt;T&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -1777,7 +1845,6 @@ export class ODataRequest&lt;T&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

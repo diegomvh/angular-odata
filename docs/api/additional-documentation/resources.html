@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -220,6 +227,12 @@ russell
 client.action&lt;null, null&gt;(&#39;ResetDataSource&#39;).call(null).subscribe();</code></pre></div><p>The <code>call*</code> helpers choose how the response is read: <code>callProperty</code>, <code>callEntity</code>,
 <code>callEntities</code>, <code>callModel</code>, <code>callCollection</code>, <code>callArraybuffer</code> and <code>callBlob</code>. Generated
 services include typed methods for every callable. See <a href="code-generation.html">Code generation</a>.</p>
+<p>With callable metadata configured, <code>undefined</code> parameters are omitted. Nullable parameters
+serialize <code>null</code> as JSON null in action bodies or the <code>null</code> literal in function URLs. Collection
+parameters cannot themselves be null; their elements may be null unless <code>Nullable=&quot;false&quot;</code>.
+Explicit nulls that violate these rules throw a synchronous parser error before the request.
+When overloads share a name and binding, the runtime currently merges their parameter metadata;
+the last declaration of a shared parameter determines its parser and nullability.</p>
 <p><code>callEntities</code> returns only the first page of a function that returns a collection. To follow
 the server&#39;s next links, use <code>callAll</code> and <code>callMany</code>, the function counterparts of <code>fetchAll</code>
 and <code>fetchMany</code>. They emit <code>{ entities, annots }</code>, and every page keeps the parameters, the query
@@ -303,6 +316,24 @@ console.log(airports.toString()); // Airports?$top=5</code></pre></div>
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -318,7 +349,6 @@ console.log(airports.toString()); // Airports?$top=5</code></pre></div>
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

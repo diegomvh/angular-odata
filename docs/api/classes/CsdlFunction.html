@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -116,12 +123,23 @@
   <li class="breadcrumb-item" >CsdlFunction</li>
 </ol>
 
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts</code>
+</div>
+
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
             <a href="#info" 
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,13 +151,6 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/metadata/csdl/csdl-function-action.ts</code>
-        </p>
-
 
 
             <p class="comment">
@@ -151,82 +162,116 @@
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/CsdlCallable.html" target="_self" >CsdlCallable</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#IsComposable" >IsComposable</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#EntitySetPath" >EntitySetPath</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#IsBound" >IsBound</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#Name" >Name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#Parameter" >Parameter</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#ReturnType" >ReturnType</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#toConfig" >toConfig</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#toJson" >toJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#bindingParameter" >bindingParameter</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fullName" >fullName</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#namespace" >namespace</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -235,7 +280,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(schema: <a href="../classes/CsdlSchema.html" target="_self">CsdlSchema</a>, undefined: literal type)</code>
+<code>constructor(schema: <a href="../classes/CsdlSchema.html" target="_self">CsdlSchema</a>, : <a href="../classes/Type.html" target="_self">{ Name: string; ReturnType: any; IsBound?: boolean; EntitySetPath?: string; IsComposable?: boolean; Parameter?: any[] }</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -272,7 +317,7 @@
                                                 <tr>
                                                   
                                                         <td>
-                                                                    <code>literal type</code>
+                                                                        <code><a href="../classes/Type.html" target="_self" >{ Name: string; ReturnType: any; IsBound?: boolean; EntitySetPath?: string; IsComposable?: boolean; Parameter?: any[] }</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -347,7 +392,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:10</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:10</a></code>
 </div>
                         </td>
                     </tr>
@@ -381,7 +426,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:9</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:9</a></code>
 </div>
                         </td>
                     </tr>
@@ -414,7 +459,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:7</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:7</a></code>
 </div>
                         </td>
                     </tr>
@@ -448,7 +493,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:11</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:11</a></code>
 </div>
                         </td>
                     </tr>
@@ -482,7 +527,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:8</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:8</a></code>
 </div>
                         </td>
                     </tr>
@@ -592,7 +637,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:94</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:94</a></code>
 </div>
                         </td>
                     </tr>
@@ -602,7 +647,7 @@
                 <td class="col-md-4">
 
                         <div class="io-description">
-                            <b>Returns : </b>    <code>{ IsComposable: boolean; }</code>
+                            <b>Returns : </b>    <code>{ IsComposable: boolean | undefined; }</code>
 
                         </div>
                 </td>
@@ -635,7 +680,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:59</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:59</a></code>
 </div>
                         </td>
                     </tr>
@@ -680,7 +725,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:65</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:65</a></code>
 </div>
                         </td>
                     </tr>
@@ -723,7 +768,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:55</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:55</a></code>
 </div>
                         </td>
                     </tr>
@@ -766,7 +811,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:62</a></code>
+                                <div class="io-line">        <code><a href="../classes/CsdlCallable.html#source" target="_self" >CsdlCallable:62</a></code>
 </div>
                         </td>
                     </tr>
@@ -784,6 +829,7 @@
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -1223,6 +1269,24 @@ export class CsdlReturnType {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -1238,7 +1302,6 @@ export class CsdlReturnType {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

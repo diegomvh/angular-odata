@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -116,12 +123,23 @@
   <li class="breadcrumb-item" >ODataApi</li>
 </ol>
 
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/api.ts</code>
+</div>
+
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
             <a href="#info" 
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,13 +151,6 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/api.ts</code>
-        </p>
-
 
             <p class="comment">
                 <h3>Description</h3>
@@ -152,251 +163,314 @@
 
 
 
+            </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_requestCapture" >_requestCapture</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#cache" >cache</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#collections" >collections</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#creation" >creation</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#default" >default</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#errorHandler" >errorHandler</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#memo" >memo</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#metadataUrl" >metadataUrl</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#models" >models</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#options" >options</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#parsers" >parsers</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#populateFromMetadata" >populateFromMetadata</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#references" >references</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#requester" >requester</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#schemas" >schemas</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#serviceRootUrl" >serviceRootUrl</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#version" >version</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#action" >action</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#batch" >batch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#cacheGeneration" >cacheGeneration</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#callable" >callable</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#captureRequests" >captureRequests</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#collectionForType" >collectionForType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#configure" >configure</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#configureModel" >configureModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#createCollection" >createCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#createModel" >createModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#createSchema" >createSchema</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#entitySet" >entitySet</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#enumType" >enumType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#executeRequest" >executeRequest</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findCallable" >findCallable</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findCollection" >findCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findEntitySet" >findEntitySet</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findEntitySetForEntityType" >findEntitySetForEntityType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findEnumType" >findEnumType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findModel" >findModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findSchema" >findSchema</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findSingleton" >findSingleton</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findStructuredType" >findStructuredType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#findTypeDefinition" >findTypeDefinition</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fromJson" >fromJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fromJson" >fromJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fromJson" >fromJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#function" >function</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#handleCacheFetch" >handleCacheFetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#handleRequest" >handleRequest</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#handleRequester" >handleRequester</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#initialize" >initialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#invalidateCache" >invalidateCache</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isCacheMiss" >isCacheMiss</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#metadata" >metadata</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#modelForType" >modelForType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#optionsForType" >optionsForType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Public</span>
                                 <a href="#parserForType" >parserForType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#populate" >populate</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#request" >request</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#singleton" >singleton</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#structuredType" >structuredType</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -405,7 +479,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(config: <a href="../undefineds/ODataApiConfig.html" target="_self">ODataApiConfig</a>)</code>
+<code>constructor(config: <a href="../miscellaneous/typealiases.html#ODataApiConfig" target="_self">ODataApiConfig</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -521,7 +595,7 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>    <code>literal type</code>
+                        <i>Type : </i>    <code>{  }</code>
 
                     </td>
                 </tr>
@@ -632,7 +706,7 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>    <code>literal type</code>
+                        <i>Type : </i>        <code><a href="../interfaces/Parser.html" target="_self" >{ enumTypes: Map&lt;string, ODataEnumType | undefined&gt;; structuredTypes: Map&lt;string, ODataStructuredType | undefined&gt;; callables: Map&lt;string, ODataCallable | undefined&gt;; entitySets: Map&lt;string, ODataEntitySet | undefined&gt;; singletons: Map&lt;string, ODataSingleton | undefined&gt;; parsers: Map&lt;string, Parser&lt;any&gt;&gt;; options: Map&lt;string, ODataModelOptions | undefined&gt; }</a></code>
 
                     </td>
                 </tr>
@@ -697,7 +771,7 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>    <code>literal type</code>
+                        <i>Type : </i>    <code>{  }</code>
 
                     </td>
                 </tr>
@@ -981,7 +1055,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>action(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>action&lt;P, R&gt;(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1189,7 +1263,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>callable(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>callable&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1264,7 +1338,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>captureRequests(capture: (request: <a href="../classes/ODataRequest.html">ODataRequest<any></a>) => void, callback: () => void)</code>
+<code>captureRequests&lt;R&gt;(capture: (request: <a href="../classes/ODataRequest.html">ODataRequest<any></a>) => void, callback: () => void)</code>
                 </td>
             </tr>
 
@@ -1353,7 +1427,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>collectionForType(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>collectionForType&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1467,7 +1541,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>configureModel(structured: <a href="../objects/OData.html" target="_self">ODataStructuredType&lt;T&gt;</a>, model: <a href="../undefineds/now.html" target="_self">unknown&lt;T&gt;</a>)</code>
+                    <code>configureModel&lt;T&gt;(structured: <a href="../miscellaneous/variables.html#OData" target="_self">ODataStructuredType&lt;T&gt;</a>, model: <a href="../classes/ODataModel.html" target="_self">typeof ODataModel&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -1518,7 +1592,7 @@
                                         <tr>
                                                 <td>model</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown&lt;T&gt;</a></code>
+                                                            <code><a href="../classes/ODataModel.html" target="_self" >typeof ODataModel&lt;T&gt;</a></code>
                                             </td>
 
                                             <td>
@@ -1556,7 +1630,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>createCollection(structured: <a href="../objects/OData.html" target="_self">ODataStructuredType&lt;T&gt;</a>, model?: <a href="../undefineds/now.html" target="_self">unknown&lt;T&gt;</a>)</code>
+                    <code>createCollection&lt;T&gt;(structured: <a href="../miscellaneous/variables.html#OData" target="_self">ODataStructuredType&lt;T&gt;</a>, model?: <a href="../classes/ODataModel.html" target="_self">typeof ODataModel&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -1607,7 +1681,7 @@
                                         <tr>
                                                 <td>model</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown&lt;T&gt;</a></code>
+                                                            <code><a href="../classes/ODataModel.html" target="_self" >typeof ODataModel&lt;T&gt;</a></code>
                                             </td>
 
                                             <td>
@@ -1645,7 +1719,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>createModel(structured: <a href="../objects/OData.html" target="_self">ODataStructuredType&lt;T&gt;</a>)</code>
+                    <code>createModel&lt;T&gt;(structured: <a href="../miscellaneous/variables.html#OData" target="_self">ODataStructuredType&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -1722,7 +1796,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>createSchema(config: <a href="../undefineds/ODataSchemaConfig.html" target="_self">ODataSchemaConfig</a>)</code>
+                    <code>createSchema(config: <a href="../miscellaneous/typealiases.html#ODataSchemaConfig" target="_self">ODataSchemaConfig</a>)</code>
                 </td>
             </tr>
 
@@ -1789,7 +1863,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>entitySet(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>entitySet&lt;T&gt;(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1866,7 +1940,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>enumType(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>enumType&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1941,7 +2015,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>executeRequest(req: <a href="../classes/ODataRequest.html" target="_self">ODataRequest&lt;any&gt;</a>, requester: <a href="../undefineds/now.html" target="_self">unknown</a>, cacheReady: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>executeRequest(req: <a href="../classes/ODataRequest.html" target="_self">ODataRequest&lt;any&gt;</a>, requester: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>, cacheReady: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -2043,7 +2117,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>findCallable(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, bindingType?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>findCallable&lt;R&gt;(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, bindingType?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2132,7 +2206,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>findCollection(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>findCollection&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2347,7 +2421,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>findEnumType(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>findEnumType&lt;T&gt;(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2424,7 +2498,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>findModel(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>findModel&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2639,7 +2713,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>findStructuredType(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>findStructuredType&lt;T&gt;(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2785,7 +2859,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fromJson(json: literal type)</code>
+<code>fromJson&lt;P, R&gt;(json: <a href="../miscellaneous/variables.html#OData" target="_self">{ segments: ODataSegment[]; options: {  } }</a>)</code>
                 </td>
             </tr>
 
@@ -2825,7 +2899,7 @@
                                         <tr>
                                                 <td>json</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ segments: ODataSegment[]; options: {  } }</a></code>
                                             </td>
 
                                             <td>
@@ -2861,7 +2935,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fromJson(json: literal type)</code>
+<code>fromJson&lt;E&gt;(json: <a href="../miscellaneous/variables.html#OData" target="_self">{ segments: ODataSegment[]; options: {  } }</a>)</code>
                 </td>
             </tr>
 
@@ -2900,7 +2974,7 @@
                                         <tr>
                                                 <td>json</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ segments: ODataSegment[]; options: {  } }</a></code>
                                             </td>
 
                                             <td>
@@ -2936,7 +3010,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fromJson(json: literal type)</code>
+<code>fromJson(json: <a href="../miscellaneous/variables.html#OData" target="_self">{ segments: ODataSegment[]; options: {  } }</a>)</code>
                 </td>
             </tr>
 
@@ -2967,7 +3041,7 @@
                                         <tr>
                                                 <td>json</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ segments: ODataSegment[]; options: {  } }</a></code>
                                             </td>
 
                                             <td>
@@ -3003,7 +3077,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>function(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>function&lt;P, R&gt;(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -3258,7 +3332,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>handleRequester(req: <a href="../classes/ODataRequest.html" target="_self">ODataRequest&lt;any&gt;</a>, requester: <a href="../undefineds/now.html" target="_self">unknown | undefined</a>)</code>
+                    <code>handleRequester(req: <a href="../classes/ODataRequest.html" target="_self">ODataRequest&lt;any&gt;</a>, requester: <a href="../miscellaneous/functions.html#now" target="_self">unknown | undefined</a>)</code>
                 </td>
             </tr>
 
@@ -3485,7 +3559,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>isCacheMiss(error: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>isCacheMiss(error: <a href="../miscellaneous/functions.html#now" target="_self">unknown</a>)</code>
                 </td>
             </tr>
 
@@ -3597,7 +3671,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>modelForType(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>modelForType&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -3674,7 +3748,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>optionsForType(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, undefined: literal type)</code>
+                    <code>optionsForType&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, : <a href="../miscellaneous/variables.html#OData" target="_self">{ structuredType?: ODataStructuredType&lt;T&gt;; config?: ModelOptions }</a>)</code>
                 </td>
             </tr>
 
@@ -3727,7 +3801,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ structuredType?: ODataStructuredType&lt;T&gt;; config?: ModelOptions }</a></code>
                                             </td>
 
                                             <td>
@@ -3768,7 +3842,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>parserForType(type: <a href="../classes/Type.html" target="_self">string | EdmType</a>, bindingType?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>parserForType&lt;T&gt;(type: <a href="../classes/Type.html" target="_self">string | EdmType</a>, bindingType?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -3857,7 +3931,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>populate(undefined: literal type)</code>
+                    <code>populate(: <a href="../miscellaneous/variables.html#OData" target="_self">{ schemas?: ODataSchemaConfig[]; references?: ODataReferenceConfig[]; models?: {  }; collections?: {  } }</a>)</code>
                 </td>
             </tr>
 
@@ -3887,7 +3961,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ schemas?: ODataSchemaConfig[]; references?: ODataReferenceConfig[]; models?: {  }; collections?: {  } }</a></code>
                                             </td>
 
                                             <td>
@@ -3923,7 +3997,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>request(method: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>request&lt;T&gt;(method: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -3986,7 +4060,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -4022,7 +4096,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>singleton(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>singleton&lt;T&gt;(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -4099,7 +4173,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>structuredType(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>structuredType&lt;T&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -4162,6 +4236,7 @@
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -5061,6 +5136,24 @@ export class ODataApi {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -5076,7 +5169,6 @@ export class ODataApi {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

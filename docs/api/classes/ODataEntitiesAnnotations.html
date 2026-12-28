@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataEntitiesAnnotations</li>
+  <li class="breadcrumb-item" >ODataEntitiesAnnotations&lt;T&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/annotations.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,126 +151,165 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/annotations.ts</code>
-        </p>
-
 
 
             <p class="comment">
                 <h3>Extends</h3>
             </p>
             <p class="comment">
-                            <code><a href="../classes/ODataAnnotations.html" target="_self" >ODataAnnotations</a></code>
+                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataAnnotations&lt;T&gt;</a></code>
             </p>
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataAnnotations&lt;T&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_functions" >_functions</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Public</span>
                                 <a href="#helper" >helper</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#clone" >clone</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#data" >data</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#entity" >entity</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#function" >function</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#union" >union</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#withoutNextLink" >withoutNextLink</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#attributes" >attributes</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#isEqualTo" >isEqualTo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#update" >update</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-                    <tr>
-                        <td class="col-md-4">
-                            <h6><b>Accessors</b></h6>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-md-4">
-                            <ul class="index-list">
-                                <li>
-                                    <a href="#readLink" >readLink</a>
-                                </li>
-                                <li>
-                                    <a href="#count" >count</a>
-                                </li>
-                                <li>
-                                    <a href="#nextLink" >nextLink</a>
-                                </li>
-                                <li>
-                                    <a href="#deltaLink" >deltaLink</a>
-                                </li>
-                                <li>
-                                    <a href="#top" >top</a>
-                                </li>
-                                <li>
-                                    <a href="#skip" >skip</a>
-                                </li>
-                                <li>
-                                    <a href="#skiptoken" >skiptoken</a>
-                                </li>
-                                <li>
-                                    <a href="#functions" >functions</a>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-        </tbody>
-    </table>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#readLink" >readLink</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#count" >count</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#nextLink" >nextLink</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#deltaLink" >deltaLink</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#top" >top</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#skip" >skip</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#skiptoken" >skiptoken</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#functions" >functions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 </section>
 
 
@@ -276,13 +333,13 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>    <code>literal type</code>
+                        <i>Type : </i>    <code>{  }</code>
 
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="205" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:205</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="229" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:229</a></div>
                         </td>
                     </tr>
 
@@ -315,7 +372,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:7</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:8</a></code>
 </div>
                         </td>
                     </tr>
@@ -356,7 +413,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:150</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:174</a></code>
 </div>
                         </td>
                     </tr>
@@ -386,7 +443,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>data(data: literal type)</code>
+<code>data(data: {  })</code>
                 </td>
             </tr>
 
@@ -399,7 +456,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:164</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:188</a></code>
 </div>
                         </td>
                     </tr>
@@ -423,7 +480,7 @@
                                         <tr>
                                                 <td>data</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{  }</code>
                                             </td>
 
                                             <td>
@@ -466,8 +523,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="217"
-                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:217</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:241</a></div>
                         </td>
                     </tr>
 
@@ -503,8 +560,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="213"
-                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:213</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="237"
+                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:237</a></div>
                         </td>
                     </tr>
 
@@ -576,7 +633,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:142</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:166</a></code>
 </div>
                         </td>
                     </tr>
@@ -643,8 +700,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="158"
-                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:158</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:182</a></div>
                         </td>
                     </tr>
 
@@ -679,7 +736,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>attributes(data: literal type, metadata: <a href="../undefineds/ODataMetadataType.html" target="_self">ODataMetadataType</a>)</code>
+<code>attributes(data: {  }, metadata: <a href="../miscellaneous/typealiases.html#ODataMetadataType" target="_self">ODataMetadataType</a>)</code>
                 </td>
             </tr>
 
@@ -692,7 +749,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:12</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:13</a></code>
 </div>
                         </td>
                     </tr>
@@ -716,7 +773,7 @@
                                         <tr>
                                                 <td>data</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{  }</code>
                                             </td>
 
                                             <td>
@@ -755,16 +812,16 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="update"></a>
+                    <a name="isEqualTo"></a>
                     <span class="name">
-                        <span ><b>update</b></span>
-                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>isEqualTo</b></span>
+                        <a href="#isEqualTo"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>update(data: literal type)</code>
+<code>isEqualTo(other: <a href="../miscellaneous/variables.html#OData" target="_self">ODataAnnotations&lt;any&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -777,7 +834,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:16</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:34</a></code>
 </div>
                         </td>
                     </tr>
@@ -785,6 +842,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Compare the content of the annotations.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -795,13 +854,14 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                                <td>data</td>
+                                                <td>other</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataAnnotations&lt;any&gt;</a></code>
                                             </td>
 
                                             <td>
@@ -809,22 +869,109 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>The annotations to compare with</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
 
                         </div>
                             <div class="io-description">
+                                <p>true if both have the same annotations and context</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update(data: {  })</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Inherited from         <code><a href="../classes/ODataAnnotations.html" target="_self" >ODataAnnotations</a></code>
+</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotations.html#source" target="_self" >ODataAnnotations:22</a></code>
+</div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Add the annotations found in the data.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
                                 
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>{  }</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The data with the annotations</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true if any annotation changed</p>
+
                             </div>
                 </td>
             </tr>
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -850,7 +997,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="168" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:168</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="192" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:192</a></div>
                                 </td>
                             </tr>
 
@@ -872,7 +1019,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="172" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:172</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="196" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:196</a></div>
                                 </td>
                             </tr>
 
@@ -894,7 +1041,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:176</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="200" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:200</a></div>
                                 </td>
                             </tr>
 
@@ -916,7 +1063,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="180" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:180</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="204" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:204</a></div>
                                 </td>
                             </tr>
 
@@ -938,7 +1085,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="184" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:184</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="208" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:208</a></div>
                                 </td>
                             </tr>
 
@@ -960,7 +1107,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="189" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:189</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="213" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:213</a></div>
                                 </td>
                             </tr>
 
@@ -982,7 +1129,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="194" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:194</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="218" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:218</a></div>
                                 </td>
                             </tr>
 
@@ -1004,7 +1151,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="206" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:206</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="230" class="link-to-prism">projects/angular-odata/src/lib/annotations.ts:230</a></div>
                                 </td>
                             </tr>
 
@@ -1018,6 +1165,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type { ODataContext, ODataVersionHelper } from &#x27;./helper&#x27;;
 
 import type { ODataMetadataType } from &#x27;./types&#x27;;
+import { Types } from &#x27;./utils/types&#x27;;
 
 export abstract class ODataAnnotations&lt;T&gt; {
   constructor(
@@ -1030,11 +1178,34 @@ export abstract class ODataAnnotations&lt;T&gt; {
     return this.helper.attributes(data, metadata) as Partial&lt;T&gt;;
   }
 
-  update(data: { [name: string]: any }) {
-    this.annotations &#x3D; new Map&lt;string, any&gt;([
-      ...this.annotations,
-      ...this.helper.annotations(data),
-    ]);
+  /**
+   * Add the annotations found in the data.
+   * @param data The data with the annotations
+   * @returns true if any annotation changed
+   */
+  update(data: { [name: string]: any }): boolean {
+    const current &#x3D; this.annotations;
+    const updates &#x3D; [...this.helper.annotations(data)];
+    this.annotations &#x3D; new Map&lt;string, any&gt;([...current, ...updates]);
+    return updates.some(([name, value]) &#x3D;&gt; !Types.isEqual(current.get(name), value));
+  }
+
+  /**
+   * Compare the content of the annotations.
+   * @param other The annotations to compare with
+   * @returns true if both have the same annotations and context
+   */
+  isEqualTo(other: ODataAnnotations&lt;any&gt;): boolean {
+    return (
+      this &#x3D;&#x3D;&#x3D; other ||
+      (this.entitySet &#x3D;&#x3D;&#x3D; other.entitySet &amp;&amp;
+        this.type &#x3D;&#x3D;&#x3D; other.type &amp;&amp;
+        this.annotations.size &#x3D;&#x3D;&#x3D; other.annotations.size &amp;&amp;
+        [...this.annotations].every(
+          ([name, value]) &#x3D;&gt;
+            other.annotations.has(name) &amp;&amp; Types.isEqual(value, other.annotations.get(name)),
+        ))
+    );
   }
 
   get entitySet() {
@@ -1279,6 +1450,24 @@ export class ODataEntitiesAnnotations&lt;T&gt; extends ODataAnnotations&lt;T&gt;
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -1294,7 +1483,6 @@ export class ODataEntitiesAnnotations&lt;T&gt; extends ODataAnnotations&lt;T&gt;
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataModelEventEmitter</li>
+  <li class="breadcrumb-item" >ODataModelEventEmitter&lt;T&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/models/options.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,69 +151,87 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/models/options.ts</code>
-        </p>
-
 
 
             <p class="comment">
                 <h3>Extends</h3>
             </p>
             <p class="comment">
-                        <code>EventEmitter</code>
+                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >EventEmitter&lt;ODataModelEvent&lt;T&gt;&gt;</a></code>
             </p>
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >EventEmitter&lt;ODataModelEvent&lt;T&gt;&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#collection" >collection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#model" >model</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#trigger" >trigger</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -204,12 +240,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(undefined: literal type)</code>
+<code>constructor(: <a href="../miscellaneous/variables.html#OData" target="_self">{ model?: ODataModel&lt;T&gt;; collection?: ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; }</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="167" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:167</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="168" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:168</a></div>
                             </td>
                         </tr>
 
@@ -229,7 +265,7 @@
                                                 <tr>
                                                   
                                                         <td>
-                                                                    <code>literal type</code>
+                                                                        <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ model?: ODataModel&lt;T&gt;; collection?: ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; }</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -271,7 +307,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="167" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:167</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="168" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:168</a></div>
                         </td>
                     </tr>
 
@@ -298,7 +334,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="166" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:166</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="167" class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:167</a></div>
                         </td>
                     </tr>
 
@@ -325,15 +361,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>trigger(type: <a href="../objects/OData.html" target="_self">ODataModelEventType | string</a>, undefined: literal type)</code>
+<code>trigger(type: <a href="../miscellaneous/variables.html#OData" target="_self">ODataModelEventType | string</a>, : <a href="../miscellaneous/variables.html#OData" target="_self">{ collection?: ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;; attr?: ODataModelAttribute | number; previous?: any; value?: any; options?: any; bubbles?: boolean }</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="181"
-                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:181</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">projects/angular-odata/src/lib/models/options.ts:182</a></div>
                         </td>
                     </tr>
 
@@ -370,7 +406,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ collection?: ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;; attr?: ODataModelAttribute | number; previous?: any; value?: any; options?: any; bubbles?: boolean }</a></code>
                                             </td>
 
                                             <td>
@@ -397,6 +433,7 @@
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -436,7 +473,8 @@ import { EdmType, JsonSchemaOptions, ParserOptions } from &#x27;../types&#x27;;
 import { Objects, Types } from &#x27;../utils&#x27;;
 import { ODataCollection } from &#x27;./collection&#x27;;
 import { ODataModel } from &#x27;./model&#x27;;
-import { EventEmitter } from &#x27;@angular/core&#x27;;
+import { EventEmitter, untracked } from &#x27;@angular/core&#x27;;
+import { Untracked } from &#x27;./reactive&#x27;;
 import { ODataEntitiesAnnotations, ODataEntityAnnotations } from &#x27;../annotations&#x27;;
 
 export enum ODataModelEventType {
@@ -948,6 +986,7 @@ export class ODataModelAttribute&lt;T&gt; {
   private value?: T | ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; | null;
   private change?: T | ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt; | null;
   private subscription?: Subscription;
+  private seen?: { value: ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;; revision: number };
   events$ &#x3D; new ODataModelEventEmitter&lt;T&gt;();
 
   constructor(
@@ -982,6 +1021,10 @@ export class ODataModelAttribute&lt;T&gt; {
     return this._field.name;
   }
 
+  get field() {
+    return this._field;
+  }
+
   get fieldName() {
     return this._field.field;
   }
@@ -1000,6 +1043,7 @@ export class ODataModelAttribute&lt;T&gt; {
     reparent: boolean &#x3D; false,
   ) {
     const current &#x3D; this.get();
+    const state &#x3D; this.state;
 
     if (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current))
       this.unlink(
@@ -1027,7 +1071,29 @@ export class ODataModelAttribute&lt;T&gt; {
     if (ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value)) {
       this.link(value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;, reparent);
     }
+    // A nested value can be replaced by another instance of the same entity
+    const replaced &#x3D;
+      this.get() !&#x3D;&#x3D; current &amp;&amp;
+      (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current));
+    if (modified || replaced || this.state !&#x3D;&#x3D; state) this._model._touch();
     return modified;
+  }
+
+  /**
+   * Record the revision of the nested model or collection held by the attribute.
+   * @returns true if the same nested value changed its revision since the last record
+   */
+  syncRevision(): boolean {
+    const value &#x3D; this.get();
+    if (!(ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value))) {
+      this.seen &#x3D; undefined;
+      return false;
+    }
+    const nested &#x3D; value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;;
+    const revision &#x3D; nested.revision();
+    const changed &#x3D; this.seen?.value &#x3D;&#x3D;&#x3D; nested &amp;&amp; this.seen.revision !&#x3D;&#x3D; revision;
+    this.seen &#x3D; { value: nested, revision };
+    return changed;
   }
 
   isModified({ include_navigation &#x3D; false }: { include_navigation?: boolean } &#x3D; {}): boolean {
@@ -1044,7 +1110,10 @@ export class ODataModelAttribute&lt;T&gt; {
   reset() {
     if (ODataModelOptions.isModel(this.change) || ODataModelOptions.isCollection(this.change))
       this.unlink(this.change as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;);
-    this.state &#x3D; ODataModelState.Unchanged;
+    if (this.state !&#x3D;&#x3D; ODataModelState.Unchanged) {
+      this.state &#x3D; ODataModelState.Unchanged;
+      this._model._touch();
+    }
     if (ODataModelOptions.isModel(this.value) || ODataModelOptions.isCollection(this.value))
       this.link(this.value as ODataModel&lt;T&gt; | ODataCollection&lt;T, ODataModel&lt;T&gt;&gt;);
   }
@@ -1076,6 +1145,7 @@ export type ODataModelEntry&lt;T, M extends ODataModel&lt;T&gt;&gt; &#x3D; {
   model: M;
   key?: EntityKey&lt;T&gt; | { [name: string]: any };
   subscription?: Subscription;
+  revision?: number;
 };
 
 export class ODataModelOptions&lt;T&gt; {
@@ -1628,6 +1698,7 @@ export class ODataModelOptions&lt;T&gt; {
     self: ODataModel&lt;T&gt;,
     { include_navigation &#x3D; false }: { include_navigation?: boolean } &#x3D; {},
   ): boolean {
+    self._track();
     return [...self._attributes.values()]
       .filter((attr) &#x3D;&gt; !attr.navigation || include_navigation)
       .some((attr) &#x3D;&gt; attr.isModified({ include_navigation }));
@@ -1667,7 +1738,7 @@ export class ODataModelOptions&lt;T&gt; {
 
   asEntity&lt;R, M extends ODataModel&lt;T&gt;&gt;(self: M, ctx: (model: M) &#x3D;&gt; R): R {
     // Clone query from resource
-    let query &#x3D; self.resource()?.cloneQuery&lt;T&gt;();
+    const query &#x3D; untracked(() &#x3D;&gt; self.resource()?.cloneQuery&lt;T&gt;());
     // Build new resource
     const resource &#x3D; this.modelResourceFactory(query);
     return this.withResource(self, resource, ctx);
@@ -1699,6 +1770,7 @@ export class ODataModelOptions&lt;T&gt; {
       chain?: (ODataModel&lt;any&gt; | ODataCollection&lt;any, ODataModel&lt;any&gt;&gt;)[];
     } &#x3D; {},
   ): T | { [name: string]: any } {
+    self._track();
     let entity: any &#x3D; [...self._attributes.values()]
       .filter(
         // Chain
@@ -1803,6 +1875,7 @@ export class ODataModelOptions&lt;T&gt; {
     return entity as T | { [name: string]: any };
   }
 
+  @Untracked()
   reset(self: ODataModel&lt;T&gt;, { name, silent &#x3D; false }: { name?: string; silent?: boolean } &#x3D; {}) {
     let changes: string[] &#x3D; [];
     if (name !&#x3D;&#x3D; undefined) {
@@ -1823,14 +1896,60 @@ export class ODataModelOptions&lt;T&gt; {
         if (attr.isModified({ include_navigation: true })) {
           attr.reset();
           changes.push(key);
+          self._touch(true);
         }
       });
     }
+    if (name !&#x3D;&#x3D; undefined &amp;&amp; changes.length &gt; 0) self._touch(true);
     if (!silent &amp;&amp; changes.length &gt; 0) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
   }
 
+  /**
+   * Create a clean copy of the given model.
+   * The copy never goes through the model pool, every attribute is unchanged
+   * and holds the current value of the original.
+   * @param self The model to clone
+   * @param deep If true, nested models and collections are cloned too; otherwise they are shared
+   * @returns The cloned model
+   */
+  @Untracked()
+  clone&lt;M extends ODataModel&lt;T&gt;&gt;(self: M, { deep &#x3D; false }: { deep?: boolean } &#x3D; {}): M {
+    const Model &#x3D; self.constructor as typeof ODataModel;
+    const clone &#x3D; new Model({}, {
+      parent: self._parent,
+      resource: self._resource?.clone() as ODataEntityResource&lt;T&gt; | undefined,
+      annots: self.annots().clone(),
+      reset: true,
+    }) as M;
+
+    // Attributes
+    self._attributes.forEach((attr) &#x3D;&gt; {
+      const value &#x3D; attr.get();
+      if (value &#x3D;&#x3D;&#x3D; undefined) return;
+      const nested &#x3D; ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value);
+      const copy &#x3D; !nested
+        ? Objects.clone(value)
+        : !deep
+          ? value
+          : ODataModelOptions.isModel(value)
+            ? (value as ODataModel&lt;any&gt;).clone({ deep })
+            : (value as ODataCollection&lt;any, ODataModel&lt;any&gt;&gt;).clone({ deep });
+      this.set(clone, attr.field, copy, { reset: true, silent: true, reparent: nested &amp;&amp; deep });
+    });
+
+    // Non field attributes
+    Object.entries(self)
+      .filter(([k]) &#x3D;&gt; !self._attributes.has(k) &amp;&amp; !k.startsWith(&#x27;_&#x27;) &amp;&amp; !k.endsWith(&#x27;$&#x27;))
+      .forEach(([k, v]) &#x3D;&gt; ((&lt;any&gt;clone)[k] &#x3D; Objects.clone(v)));
+
+    clone._state &#x3D; ODataModelState.Unchanged;
+    clone._revision &#x3D; 0;
+    return clone;
+  }
+
+  @Untracked()
   assign(
     self: ODataModel&lt;T&gt;,
     entity: Partial&lt;T&gt; | { [name: string]: any },
@@ -1853,7 +1972,7 @@ export class ODataModelOptions&lt;T&gt; {
     const changes: string[] &#x3D; [];
 
     // Update annotations
-    self.annots().update(entity);
+    if (self.annots().update(entity)) self._touch();
     // Update attributes
     const attrs &#x3D; self.annots().attributes(entity, &#x27;full&#x27;);
     Object.entries(attrs)
@@ -1861,7 +1980,8 @@ export class ODataModelOptions&lt;T&gt; {
       .forEach(([key, value]) &#x3D;&gt; {
         const field &#x3D; this.findField(key, { reset });
 
-        if (field !&#x3D;&#x3D; undefined || this.isOpenType()) {
+        // The client id is never a dynamic property of an open type
+        if (field !&#x3D;&#x3D; undefined || (this.isOpenType() &amp;&amp; key !&#x3D;&#x3D; this.cid)) {
           // Delegated to private setter
           if (
             this.set(self, field ?? key, value, {
@@ -1879,7 +1999,11 @@ export class ODataModelOptions&lt;T&gt; {
           // Basic assignment
           const current &#x3D; (&lt;any&gt;self)[key];
           (&lt;any&gt;self)[key] &#x3D; value;
-          if (current !&#x3D;&#x3D; value) changes.push(key);
+          if (current !&#x3D;&#x3D; value) {
+            changes.push(key);
+            // The client id is identity, not data
+            if (key !&#x3D;&#x3D; this.cid) self._touch(true);
+          }
         }
       });
 
@@ -1909,29 +2033,39 @@ export class ODataModelOptions&lt;T&gt; {
     if (attr !&#x3D;&#x3D; undefined) {
       const value &#x3D; attr.get();
       if ((attr.navigation &amp;&amp; value &#x3D;&#x3D;&#x3D; null) || ODataModelOptions.isModel(value)) {
-        // Check for reference
-        const referenced &#x3D; this.resolveReferenced(self, attr, {
-          resolve: false,
-        });
-        if (value !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; undefined) {
-          (value as ODataModel&lt;F&gt;).assign(referenced as Partial&lt;F&gt;, {
-            silent: true,
-          });
-        } else if (value !&#x3D;&#x3D; null &amp;&amp; referenced &#x3D;&#x3D;&#x3D; null) {
-          // New value is null
-          (attr as ODataModelAttribute&lt;F&gt;).set(null);
-        } else if (value &#x3D;&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null) {
-          // New value is undefined
-          (attr as ODataModelAttribute&lt;F&gt;).set(undefined);
-        }
+        // Reading can write the reference: never as part of the caller&#x27;s reactive context
+        untracked(() &#x3D;&gt; this._syncReference(self, attr, value));
       }
+      // After the synchronization, so the caller does not depend on an outdated version
+      self._track();
       return value;
-    } else if (typeof field &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; !field.startsWith(&#x27;_&#x27;) &amp;&amp; !field.endsWith(&#x27;$&#x27;)) {
+    }
+    self._track();
+    if (typeof field &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; !field.startsWith(&#x27;_&#x27;) &amp;&amp; !field.endsWith(&#x27;$&#x27;)) {
       return (self as any)[field];
     }
     return undefined;
   }
 
+  /** Keep a nested model in line with the referential constraints of the model that holds it. */
+  private _syncReference&lt;F&gt;(self: ODataModel&lt;T&gt;, attr: ODataModelAttribute&lt;any&gt;, value: any) {
+    const referenced &#x3D; this.resolveReferenced(self, attr, {
+      resolve: false,
+    });
+    if (value !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; undefined) {
+      (value as ODataModel&lt;F&gt;).assign(referenced as Partial&lt;F&gt;, {
+        silent: true,
+      });
+    } else if (value !&#x3D;&#x3D; null &amp;&amp; referenced &#x3D;&#x3D;&#x3D; null) {
+      // New value is null
+      (attr as ODataModelAttribute&lt;F&gt;).set(null);
+    } else if (value &#x3D;&#x3D;&#x3D; null &amp;&amp; referenced !&#x3D;&#x3D; null) {
+      // New value is undefined
+      (attr as ODataModelAttribute&lt;F&gt;).set(undefined);
+    }
+  }
+
+  @Untracked()
   set&lt;F&gt;(
     self: ODataModel&lt;T&gt;,
     field: ODataModelField&lt;F&gt; | string,
@@ -1969,6 +2103,7 @@ export class ODataModelOptions&lt;T&gt; {
     if (modelField &#x3D;&#x3D;&#x3D; undefined) throw new Error(&#x60;No field with name ${field as string}&#x60;);
 
     let modified &#x3D; false;
+    let changed: boolean | undefined &#x3D; undefined;
     let attr &#x3D; self._attributes.get(modelField.name);
 
     // Ensures that the attribute exists
@@ -1995,6 +2130,7 @@ export class ODataModelOptions&lt;T&gt; {
           currentCollection._annotations &#x3D; modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntitiesAnnotations&lt;F&gt;;
+          changed &#x3D; false;
           currentCollection.assign(value as Partial&lt;T&gt;[] | { [name: string]: any }[], {
             add,
             merge,
@@ -2015,6 +2151,7 @@ export class ODataModelOptions&lt;T&gt; {
           currentModel._annotations &#x3D; modelField.annotationsFactory(
             self.annots(),
           ) as ODataEntityAnnotations&lt;F&gt;;
+          changed &#x3D; false;
           currentModel.assign(value as F | { [name: string]: any }, {
             add,
             merge,
@@ -2063,6 +2200,9 @@ export class ODataModelOptions&lt;T&gt; {
       modified &#x3D; attr.set(value, reset, reparent);
     }
 
+    // Assignments on nested values are reported by their revision, the rest by the value
+    if (attr.syncRevision() || (changed ?? modified)) self._touch(true);
+
     if (!silent &amp;&amp; modified) {
       self.events$.trigger(ODataModelEventType.Change, {
         attr,
@@ -2078,6 +2218,7 @@ export class ODataModelOptions&lt;T&gt; {
   private _link&lt;F&gt;(self: ODataModel&lt;T&gt;, attr: ODataModelAttribute&lt;F&gt;) {
     attr.events$.subscribe((event: ODataModelEvent&lt;any&gt;) &#x3D;&gt; {
       if (event.canContinueWith(self)) {
+        if (attr.syncRevision()) self._touch(true);
         if (event.model &#x3D;&#x3D;&#x3D; attr.get()) {
           if (event.type &#x3D;&#x3D;&#x3D; ODataModelEventType.Change &amp;&amp; attr.navigation &amp;&amp; event.options?.key) {
             const ref &#x3D; (attr.get() as ODataModel&lt;any&gt;).referential(attr);
@@ -2136,6 +2277,24 @@ export class ODataModelOptions&lt;T&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -2151,7 +2310,6 @@ export class ODataModelOptions&lt;T&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

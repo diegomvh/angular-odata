@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -125,64 +132,22 @@
 <h2><code>ODataApiConfig</code></h2>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Property</th>
-<th>Description</th>
-</tr>
+<tr><th>Property</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>serviceRootUrl</code></td>
-<td>Root URL of the OData service. Required.</td>
-</tr>
-<tr>
-<td><code>metadataUrl</code></td>
-<td>URL of the <code>$metadata</code> document. Defaults to <code>serviceRootUrl</code> + <code>$metadata</code>.</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>Name of the API, needed when you register several APIs.</td>
-</tr>
-<tr>
-<td><code>default</code></td>
-<td>Marks the API used when no name is given.</td>
-</tr>
-<tr>
-<td><code>version</code></td>
-<td>OData version: <code>&#39;4.0&#39;</code> (default), <code>&#39;3.0&#39;</code> or <code>&#39;2.0&#39;</code>.</td>
-</tr>
-<tr>
-<td><code>cache</code></td>
-<td>An <code>ODataCache</code> instance. See <a href="caching.html">Caching</a>.</td>
-</tr>
-<tr>
-<td><code>errorHandler</code></td>
-<td><code>(error, caught) =&gt; Observable&lt;never&gt;</code> called when a request fails.</td>
-</tr>
-<tr>
-<td><code>options</code></td>
-<td>Request and parsing options, described below.</td>
-</tr>
-<tr>
-<td><code>parsers</code></td>
-<td>Custom parsers keyed by EDM type name.</td>
-</tr>
-<tr>
-<td><code>populateFromMetadata</code></td>
-<td>Fetch <code>$metadata</code> at startup and build the schemas from it. Defaults to <code>false</code>.</td>
-</tr>
-<tr>
-<td><code>schemas</code></td>
-<td>Static schema declarations (enums, entities, callables and containers).</td>
-</tr>
-<tr>
-<td><code>references</code></td>
-<td>Referenced schemas (<code>edmx:Reference</code>).</td>
-</tr>
-<tr>
-<td><code>models</code>, <code>collections</code></td>
-<td>Model and collection classes keyed by type name.</td>
-</tr>
+<tr><td><code>serviceRootUrl</code></td><td>Root URL of the OData service. Required.</td></tr>
+<tr><td><code>metadataUrl</code></td><td>URL of the <code>$metadata</code> document. Defaults to <code>serviceRootUrl</code> + <code>$metadata</code>.</td></tr>
+<tr><td><code>name</code></td><td>Name of the API, needed when you register several APIs.</td></tr>
+<tr><td><code>default</code></td><td>Marks the API used when no name is given.</td></tr>
+<tr><td><code>version</code></td><td>OData version: <code>&#39;4.0&#39;</code> (default), <code>&#39;3.0&#39;</code> or <code>&#39;2.0&#39;</code>.</td></tr>
+<tr><td><code>cache</code></td><td>An <code>ODataCache</code> instance. See <a href="caching.html">Caching</a>.</td></tr>
+<tr><td><code>errorHandler</code></td><td><code>(error, caught) =&gt; Observable&lt;never&gt;</code> called when a request fails.</td></tr>
+<tr><td><code>options</code></td><td>Request and parsing options, described below.</td></tr>
+<tr><td><code>parsers</code></td><td>Custom parsers keyed by EDM type name.</td></tr>
+<tr><td><code>populateFromMetadata</code></td><td>Fetch <code>$metadata</code> at startup and build the schemas from it. Defaults to <code>false</code>.</td></tr>
+<tr><td><code>schemas</code></td><td>Static schema declarations (enums, entities, callables and containers).</td></tr>
+<tr><td><code>references</code></td><td>Referenced schemas (<code>edmx:Reference</code>).</td></tr>
+<tr><td><code>models</code>, <code>collections</code></td><td>Model and collection classes keyed by type name.</td></tr>
 </tbody>
 </table>
 <h2>Metadata and type definitions</h2>
@@ -203,80 +168,26 @@ Static configurations must preserve that order. Unbound parameters named
 <h2><code>options</code></h2>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Option</th>
-<th>Description</th>
-</tr>
+<tr><th>Option</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>params</code>, <code>headers</code></td>
-<td>Default query parameters and headers for every request.</td>
-</tr>
-<tr>
-<td><code>withCredentials</code></td>
-<td>Send credentials with cross-site requests.</td>
-</tr>
-<tr>
-<td><code>accept</code></td>
-<td>Values for the <code>Accept</code> header: <code>metadata</code> (<code>&#39;minimal&#39;</code>, <code>&#39;full&#39;</code>, <code>&#39;none&#39;</code>), <code>ieee754Compatible</code>, <code>exponentialDecimals</code>, <code>streaming</code>.</td>
-</tr>
-<tr>
-<td><code>etag</code></td>
-<td>Send <code>If-Match</code> (<code>ifMatch</code>) and <code>If-None-Match</code> (<code>ifNoneMatch</code>) headers.</td>
-</tr>
-<tr>
-<td><code>prefer</code></td>
-<td>Values for the <code>Prefer</code> header: <code>maxPageSize</code>, <code>return</code> (<code>&#39;representation&#39;</code> or <code>&#39;minimal&#39;</code>), <code>continueOnError</code>, <code>includeAnnotations</code>.</td>
-</tr>
-<tr>
-<td><code>stripMetadata</code></td>
-<td>Remove annotations from responses down to the given metadata level.</td>
-</tr>
-<tr>
-<td><code>fetchPolicy</code></td>
-<td>Default fetch policy. Defaults to <code>&#39;network-only&#39;</code>. See <a href="caching.html">Caching</a>.</td>
-</tr>
-<tr>
-<td><code>ignoreCacheControl</code></td>
-<td>Ignore response Cache-Control directives. Defaults to <code>false</code>; overridable per request.</td>
-</tr>
-<tr>
-<td><code>cacheInvalidation</code></td>
-<td>Successful-write invalidation: <code>&#39;entity-set&#39;</code> (default) or <code>&#39;api&#39;</code>. Overridable per request. Related expanded/navigation responses may need manual clearing.</td>
-</tr>
-<tr>
-<td><code>bodyQueryOptions</code></td>
-<td>Query options sent in the request body (<code>GET /$query</code>) instead of the URL.</td>
-</tr>
-<tr>
-<td><code>stringAsEnum</code></td>
-<td>Serialize enum values as plain strings. Applies to each item of a <code>Collection(EnumType)</code> property, e.g. <code>[&#39;Red&#39;, &#39;Blue&#39;]</code>.</td>
-</tr>
-<tr>
-<td><code>strictEnums</code></td>
-<td>Reject enum values that are not declared by the enum type. Defaults to <code>false</code> for compatibility.</td>
-</tr>
-<tr>
-<td><code>numericAsString</code></td>
-<td>Read <code>Edm.Int64</code> and <code>Edm.Decimal</code> as strings to preserve exact digits. Defaults to <code>false</code>.</td>
-</tr>
-<tr>
-<td><code>deleteRefBy</code></td>
-<td>Delete references by <code>&#39;path&#39;</code> or by <code>&#39;id&#39;</code>.</td>
-</tr>
-<tr>
-<td><code>nonParenthesisForEmptyParameterFunction</code></td>
-<td>Call functions with no parameters without <code>()</code>.</td>
-</tr>
-<tr>
-<td><code>jsonBatchFormat</code></td>
-<td>Send <code>$batch</code> requests in JSON format.</td>
-</tr>
-<tr>
-<td><code>relativeUrls</code></td>
-<td>Use relative URLs inside <code>$batch</code> requests.</td>
-</tr>
+<tr><td><code>params</code>, <code>headers</code></td><td>Default query parameters and headers for every request.</td></tr>
+<tr><td><code>withCredentials</code></td><td>Send credentials with cross-site requests.</td></tr>
+<tr><td><code>accept</code></td><td>Values for the <code>Accept</code> header: <code>metadata</code> (<code>&#39;minimal&#39;</code>, <code>&#39;full&#39;</code>, <code>&#39;none&#39;</code>), <code>ieee754Compatible</code>, <code>exponentialDecimals</code>, <code>streaming</code>.</td></tr>
+<tr><td><code>etag</code></td><td>Send <code>If-Match</code> (<code>ifMatch</code>) and <code>If-None-Match</code> (<code>ifNoneMatch</code>) headers.</td></tr>
+<tr><td><code>prefer</code></td><td>Values for the <code>Prefer</code> header: <code>maxPageSize</code>, <code>return</code> (<code>&#39;representation&#39;</code> or <code>&#39;minimal&#39;</code>), <code>continueOnError</code>, <code>includeAnnotations</code>.</td></tr>
+<tr><td><code>stripMetadata</code></td><td>Remove annotations from responses down to the given metadata level.</td></tr>
+<tr><td><code>fetchPolicy</code></td><td>Default fetch policy. Defaults to <code>&#39;network-only&#39;</code>. See <a href="caching.html">Caching</a>.</td></tr>
+<tr><td><code>ignoreCacheControl</code></td><td>Ignore response Cache-Control directives. Defaults to <code>false</code>; overridable per request.</td></tr>
+<tr><td><code>cacheInvalidation</code></td><td>Successful-write invalidation: <code>&#39;entity-set&#39;</code> (default) or <code>&#39;api&#39;</code>. Overridable per request. Related expanded/navigation responses may need manual clearing.</td></tr>
+<tr><td><code>bodyQueryOptions</code></td><td>Query options sent in the request body (<code>GET /$query</code>) instead of the URL.</td></tr>
+<tr><td><code>stringAsEnum</code></td><td>Serialize enum values as plain strings. Applies to each item of a <code>Collection(EnumType)</code> property, e.g. <code>[&#39;Red&#39;, &#39;Blue&#39;]</code>.</td></tr>
+<tr><td><code>strictEnums</code></td><td>Reject enum values that are not declared by the enum type. Defaults to <code>false</code> for compatibility.</td></tr>
+<tr><td><code>numericAsString</code></td><td>Read <code>Edm.Int64</code> and <code>Edm.Decimal</code> as strings to preserve exact digits. Defaults to <code>false</code>.</td></tr>
+<tr><td><code>deleteRefBy</code></td><td>Delete references by <code>&#39;path&#39;</code> or by <code>&#39;id&#39;</code>.</td></tr>
+<tr><td><code>nonParenthesisForEmptyParameterFunction</code></td><td>Call functions with no parameters without <code>()</code>.</td></tr>
+<tr><td><code>jsonBatchFormat</code></td><td>Send <code>$batch</code> requests in JSON format.</td></tr>
+<tr><td><code>relativeUrls</code></td><td>Use relative URLs inside <code>$batch</code> requests.</td></tr>
 </tbody>
 </table>
 <h2>Primitive value formats</h2>
@@ -350,24 +261,12 @@ the client uses <code>ODataSyncLoader</code> with the <code>config</code> you pa
 configuration in another way, pass your own <code>ODataLoader</code> provider as <code>loader</code>:</p>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Loader</th>
-<th>Use</th>
-</tr>
+<tr><th>Loader</th><th>Use</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>ODataSyncLoader</code></td>
-<td>Configurations known at build time (the default).</td>
-</tr>
-<tr>
-<td><code>ODataAsyncLoader</code></td>
-<td>Configurations that come from one or more observables, for example a remote JSON file.</td>
-</tr>
-<tr>
-<td><code>ODataMetadataLoader</code></td>
-<td>Configurations built from <code>$metadata</code> documents, for example the <code>metadata.json</code> produced by the <a href="code-generation.html">code generator</a>.</td>
-</tr>
+<tr><td><code>ODataSyncLoader</code></td><td>Configurations known at build time (the default).</td></tr>
+<tr><td><code>ODataAsyncLoader</code></td><td>Configurations that come from one or more observables, for example a remote JSON file.</td></tr>
+<tr><td><code>ODataMetadataLoader</code></td><td>Configurations built from <code>$metadata</code> documents, for example the <code>metadata.json</code> produced by the <a href="code-generation.html">code generator</a>.</td></tr>
 </tbody>
 </table>
 <p>This loader, from the demo application, downloads the TripPin <code>$metadata</code> at startup,
@@ -452,6 +351,24 @@ yourself.</p>
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -467,7 +384,6 @@ yourself.</p>
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

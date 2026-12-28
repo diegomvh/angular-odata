@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -97,14 +104,10 @@
                    <div class="content-data">
 
 
-<h1 align="center">Angular OData</h1>
-
-<p align="center">
+<h1 align="center">Angular OData</h1><p align="center">
   <em>A typed, fluent client for OData services in Angular.</em>
   <br>
-</p>
-
-<p align="center">
+</p><p align="center">
   <a href="https://diegomvh.github.io/angular-odata/docs/api/additional-documentation/introduction.html">Handbook</a>
   ·
   <a href="https://diegomvh.github.io/angular-odata/docs/api/index.html">API reference</a>
@@ -114,20 +117,14 @@
   <a href="https://github.com/diegomvh/angular-odata/blob/main/CONTRIBUTING.md">Contributing</a>
   <br>
   <br>
-</p>
-
-<p align="center">
+</p><p align="center">
   <a href="https://github.com/diegomvh/angular-odata/actions?query=workflow%3A%22Node.js+CI%22">
     <img src="https://github.com/diegomvh/angular-odata/workflows/Node.js%20CI/badge.svg" alt="CI status" />
   </a>&nbsp;
   <a href="http://badge.fury.io/js/angular-odata">
     <img src="https://badge.fury.io/js/angular-odata.svg" alt="Angular OData on npm" />
   </a>
-</p>
-
-<hr>
-
-<p><a href="https://www.odata.org/">OData</a> is a standard for REST APIs: every service describes its
+</p><hr><p><a href="https://www.odata.org/">OData</a> is a standard for REST APIs: every service describes its
 data in a <code>$metadata</code> document and accepts the same query options (<code>$filter</code>, <code>$select</code>,
 <code>$expand</code>, <code>$orderby</code>, …). <strong>angular-odata</strong> lets your Angular application talk to any OData
 service without writing URLs by hand: you build requests with typed TypeScript code and get
@@ -169,8 +166,8 @@ export const appConfig: ApplicationConfig = {
   ],
 };</code></pre></div><p>Applications that use NgModules can import <code>ODataModule.forRoot({ config })</code> instead.</p>
 <h3>3. Query your service</h3>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { Component, inject, signal } from &#39;&#64;angular/core&#39;;
-import { ODataClient } from &#39;angular-odata&#39;;
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { Component, inject } from &#39;&#64;angular/core&#39;;
+import { ODataClient, odataResource } from &#39;angular-odata&#39;;
 
 interface Person {
   UserName: string;
@@ -181,25 +178,22 @@ interface Person {
 &#64;Component({
   selector: &#39;app-people&#39;,
   template: `
-    &#64;for (person of people(); track person.UserName) {
-      &lt;p&gt;{{ person.FirstName }} {{ person.LastName }}&lt;/p&gt;
+    &#64;if (people.hasValue()) {
+      &#64;for (person of people.value(); track person.UserName) {
+        &lt;p&gt;{{ person.FirstName }} {{ person.LastName }}&lt;/p&gt;
+      }
     }
   `,
 })
 export class PeopleComponent {
   private client = inject(ODataClient);
-  people = signal&lt;Person[]&gt;([]);
-
-  ngOnInit() {
-    this.client
-      .entitySet&lt;Person&gt;(&#39;People&#39;)
-      .query((q) =&gt; {
+  people = odataResource(
+    () =&gt;
+      this.client.entitySet&lt;Person&gt;(&#39;People&#39;).query((q) =&gt; {
         q.orderBy(&#39;LastName&#39;);
         q.top(10);
-      })
-      .fetch()
-      .subscribe(({ entities }) =&gt; this.people.set(entities ?? []));
-  }
+      }),
+  );
 }</code></pre></div><h3>4. Optional: generate a typed API</h3>
 <p>Instead of writing interfaces and services by hand, generate them from the <code>$metadata</code> of
 your service:</p>
@@ -245,7 +239,7 @@ application that uses the TripPin and Northwind sample services.</li>
 </ul>
 <h2>Compatibility</h2>
 <ul>
-<li><strong>Angular</strong>: 20 or later.</li>
+<li><strong>Angular</strong>: 21 or later.</li>
 <li><strong>OData</strong>: version 4 is fully supported; versions 3 and 2 have basic support.</li>
 </ul>
 <h2>Contributing</h2>
@@ -310,6 +304,24 @@ to get started.</p>
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -325,7 +337,6 @@ to get started.</p>
        <script src="./js/libs/lit-html.js"></script>
 
        <script src="./js/menu-wc.js" defer></script>
-       <script nomodule src="./js/menu-wc_es5.js" defer></script>
 
        <script src="./js/libs/bootstrap-native.js"></script>
 

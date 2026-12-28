@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -181,42 +188,55 @@ if (friend) {
 }</code></pre></div><p>Other useful methods:</p>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Method</th>
-<th>Description</th>
-</tr>
+<tr><th>Method</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>isNew()</code></td>
-<td><code>true</code> when the model has no key.</td>
-</tr>
-<tr>
-<td><code>isValid()</code>, <code>validate()</code></td>
-<td>Validate the values against the schema.</td>
-</tr>
-<tr>
-<td><code>toEntity()</code>, <code>toJson()</code></td>
-<td>Convert the model to a plain object.</td>
-</tr>
-<tr>
-<td><code>assign(values)</code>, <code>reset()</code>, <code>clear()</code></td>
-<td>Change or reset the values.</td>
-</tr>
-<tr>
-<td><code>query((q) =&gt; ...)</code></td>
-<td>Change the query options used by <code>fetch()</code>.</td>
-</tr>
-<tr>
-<td><code>fetchNavigationProperty(name, &#39;model&#39; | &#39;collection&#39;)</code></td>
-<td>Fetch a navigation property as a model or collection.</td>
-</tr>
-<tr>
-<td><code>clone()</code></td>
-<td>Copy the model.</td>
-</tr>
+<tr><td><code>isNew()</code></td><td><code>true</code> when the model has no key.</td></tr>
+<tr><td><code>isValid()</code>, <code>validate()</code></td><td>Validate the values against the schema.</td></tr>
+<tr><td><code>toEntity()</code>, <code>toJson()</code></td><td>Convert the model to a plain object.</td></tr>
+<tr><td><code>assign(values)</code>, <code>reset()</code>, <code>clear()</code></td><td>Change or reset the values.</td></tr>
+<tr><td><code>query((q) =&gt; ...)</code></td><td>Change the query options used by <code>fetch()</code>.</td></tr>
+<tr><td><code>fetchNavigationProperty(name, &#39;model&#39; | &#39;collection&#39;)</code></td><td>Fetch a navigation property as a model or collection.</td></tr>
+<tr><td><code>clone({ deep? })</code></td><td>Copy the model (see <a href="#cloning">Cloning</a>).</td></tr>
+<tr><td><code>revision()</code></td><td>Revision of the data (see <a href="#detecting-changes">Detecting changes</a>).</td></tr>
+<tr><td><code>loading()</code></td><td><code>true</code> while there are requests in progress.</td></tr>
 </tbody>
 </table>
+<h3>Cloning</h3>
+<p><code>clone()</code> returns a new model outside the model pool. Every attribute of the copy is unchanged
+and holds the current value of the original, pending changes included, so <code>isModified()</code> is
+<code>false</code> on the copy. The copy gets its own client id but <code>equals()</code> still matches it by key.</p>
+<p>By default the copy is <strong>shallow</strong>: primitive values are copied, but nested models and
+collections (navigation properties and complex types) are the same instances as in the
+original. Pass <code>deep: true</code> to clone the whole tree; the nested copies belong to the clone and
+the original, its children and the pool are left untouched.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const shallow = russell.clone();
+shallow.Photo === russell.Photo; // true
+
+const deep = russell.clone({ deep: true });
+deep.Photo === russell.Photo; // false
+deep.Photo.Name = &#39;Other&#39;; // russell.Photo is unchanged</code></pre></div><p>Collections work the same way: <code>collection.clone()</code> shares the models and
+<code>collection.clone({ deep: true })</code> clones them. Removed entries are left out of the copy.</p>
+<h3>Detecting changes</h3>
+<p>A model can keep its key, and even be the same instance (the model pool reuses it), while its
+data changes: a value was assigned or the server returned fresh data. <code>equals()</code> tells whether
+two models are the same entity; <code>revision()</code> tells whether the data of a model changed.</p>
+<p><code>revision()</code> starts at 0 and grows every time a value of the model changes, also with
+<code>silent: true</code>, and every time a nested model or collection changes. Assigning or fetching the
+same data leaves it as it is. Collections have <code>revision()</code> too: it grows when models are added,
+removed or moved, or when the data of one of them changes.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const revision = russell.revision();
+await firstValueFrom(russell.fetch());
+if (russell.revision() !== revision) {
+  // Fresh data from the server
+}</code></pre></div><p>Only compare revisions of the same instance; the size of the step is not meaningful. To know
+what changed, keep a clone and compare the serialized data:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const snapshot = russell.clone({ deep: true });
+// ...
+if (russell.revision() !== revision) {
+  const changed = !Types.isEqual(russell.toJson(), snapshot.toJson());
+}</code></pre></div><p>A change made with <code>silent: true</code> directly on a nested model is not reported to the models that
+hold it until the next change that goes through them.</p>
 <h2>Using collections</h2>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">const airports = inject(AirportsService).collection();
 airports.query((q) =&gt; q.orderBy(&#39;Name&#39;));
@@ -230,31 +250,19 @@ the fetch methods <code>fetch</code>, <code>fetchAll</code>, <code>fetchMany</co
 class. For a field named <code>Friends</code>:</p>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Method</th>
-<th>Returns</th>
-</tr>
+<tr><th>Method</th><th>Returns</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>$$Friends()</code></td>
-<td>The resource of the property or navigation property.</td>
-</tr>
-<tr>
-<td><code>$Friends()</code></td>
-<td>The current value, as a model or collection for navigation properties.</td>
-</tr>
-<tr>
-<td><code>Friends$(options?)</code></td>
-<td>An observable that fetches the value from the server.</td>
-</tr>
-<tr>
-<td><code>Friends$$(model)</code></td>
-<td>Sets the reference (<code>$ref</code>) of a navigation property.</td>
-</tr>
+<tr><td><code>$$Friends()</code></td><td>The resource of the property or navigation property.</td></tr>
+<tr><td><code>$Friends()</code></td><td>The current value, as a model or collection for navigation properties.</td></tr>
+<tr><td><code>Friends$(options?)</code></td><td>An observable that fetches the value from the server.</td></tr>
+<tr><td><code>Friends$$(model)</code></td><td>Sets the reference (<code>$ref</code>) of a navigation property.</td></tr>
 </tbody>
 </table>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">scott.Friends$().subscribe((friends) =&gt; console.log(friends?.models()));</code></pre></div><h2>Events</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">scott.Friends$().subscribe((friends) =&gt; console.log(friends?.models()));</code></pre></div><h2>Signals</h2>
+<p>Reading a model or a collection in a template, <code>computed</code> or <code>effect</code> is reactive. See
+<a href="signals.html">Signals</a>.</p>
+<h2>Events</h2>
 <p>Models and collections emit events through <code>events$</code>:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { ODataModelEventType } from &#39;angular-odata&#39;;
 
@@ -297,6 +305,24 @@ russell.events$.subscribe((event) =&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -312,7 +338,6 @@ russell.events$.subscribe((event) =&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

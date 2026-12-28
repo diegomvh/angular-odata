@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataStructuredTypeParser</li>
+  <li class="breadcrumb-item" >ODataStructuredTypeParser&lt;T&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/schema/parsers/structured-type.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,13 +151,6 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/schema/parsers/structured-type.ts</code>
-        </p>
-
 
 
             <p class="comment">
@@ -157,152 +168,212 @@
             </p>
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/ODataAnnotatable.html" target="_self" >ODataAnnotatable</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../interfaces/Parser.html" target="_self" >Parser</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#_fields" >_fields</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#_keys" >_keys</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#alias" >alias</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#base" >base</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#children" >children</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#namespace" >namespace</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#open" >open</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#parent" >parent</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Optional</span>
                                 <a href="#parserOptions" >parserOptions</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#annotations" >annotations</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#addField" >addField</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#childParser" >childParser</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#configure" >configure</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#defaults" >defaults</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#deserialize" >deserialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#encode" >encode</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#field" >field</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fields" >fields</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#findChildParser" >findChildParser</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isComplexType" >isComplexType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isEntityType" >isEntityType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isOpenType" >isOpenType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSubtypeOf" >isSubtypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSupertypeOf" >isSupertypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isTypeOf" >isTypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#keys" >keys</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#pick" >pick</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#resolveKey" >resolveKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#serialize" >serialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#titleize" >titleize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#toJsonSchema" >toJsonSchema</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#validate" >validate</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#annotatedValue" >annotatedValue</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#findAnnotation" >findAnnotation</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -311,7 +382,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(config: <a href="../undefineds/ODataStructuredTypeConfig.html" target="_self">ODataStructuredTypeConfig</a>, namespace: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, alias?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>constructor(config: <a href="../miscellaneous/typealiases.html#ODataStructuredTypeConfig" target="_self">ODataStructuredTypeConfig</a>, namespace: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, alias?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -685,7 +756,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:20</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:20</a></code>
 </div>
                         </td>
                     </tr>
@@ -713,7 +784,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>addField(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, config: <a href="../undefineds/ODataStructuredTypeFieldConfig.html" target="_self">ODataStructuredTypeFieldConfig</a>)</code>
+<code>addField&lt;F&gt;(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, config: <a href="../miscellaneous/typealiases.html#ODataStructuredTypeFieldConfig" target="_self">ODataStructuredTypeFieldConfig</a>)</code>
                 </td>
             </tr>
 
@@ -867,7 +938,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>configure(undefined: literal type)</code>
+<code>configure(: <a href="../miscellaneous/variables.html#OData" target="_self">{ options: ParserOptions; entitySet?: ODataEntitySet; parserForType: Parser&lt;any&gt; }</a>)</code>
                 </td>
             </tr>
 
@@ -897,7 +968,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >{ options: ParserOptions; entitySet?: ODataEntitySet; parserForType: Parser&lt;any&gt; }</a></code>
                                             </td>
 
                                             <td>
@@ -950,7 +1021,7 @@
                 <td class="col-md-4">
 
                         <div class="io-description">
-                            <b>Returns : </b>    <code>literal type</code>
+                            <b>Returns : </b>    <code>{  }</code>
 
                         </div>
                 </td>
@@ -1128,7 +1199,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>field(name: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>field&lt;F&gt;(name: keyof T)</code>
                 </td>
             </tr>
 
@@ -1170,7 +1241,7 @@
                                         <tr>
                                                 <td>name</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                        <code>keyof T</code>
                                             </td>
 
                                             <td>
@@ -1211,7 +1282,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fields(undefined: literal type)</code>
+<code>fields(: { include_parents: boolean; include_navigation: boolean })</code>
                 </td>
             </tr>
 
@@ -1243,7 +1314,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ include_parents: boolean; include_navigation: boolean }</code>
                                             </td>
 
                                             <td>
@@ -1659,7 +1730,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>keys(undefined: literal type)</code>
+<code>keys(: { include_parents: boolean })</code>
                 </td>
             </tr>
 
@@ -1691,7 +1762,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ include_parents: boolean }</code>
                                             </td>
 
                                             <td>
@@ -1728,7 +1799,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>pick(attrs: literal type, undefined: literal type)</code>
+<code>pick(attrs: {  }, : { include_id?: boolean; include_key?: boolean; include_parents?: boolean; include_navigation?: boolean; include_computed?: boolean; include_etag?: boolean; options?: ParserOptions })</code>
                 </td>
             </tr>
 
@@ -1762,7 +1833,7 @@
                                         <tr>
                                                 <td>attrs</td>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{  }</code>
                                             </td>
 
                                             <td>
@@ -1775,7 +1846,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ include_id?: boolean; include_key?: boolean; include_parents?: boolean; include_navigation?: boolean; include_computed?: boolean; include_etag?: boolean; options?: ParserOptions }</code>
                                             </td>
 
                                             <td>
@@ -1815,7 +1886,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>resolveKey(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, undefined: literal type)</code>
+<code>resolveKey(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, : <a href="../miscellaneous/functions.html#resolve" target="_self">{ resolve?: boolean; single?: boolean }</a>)</code>
                 </td>
             </tr>
 
@@ -1860,7 +1931,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/functions.html#resolve" target="_self" >{ resolve?: boolean; single?: boolean }</a></code>
                                             </td>
 
                                             <td>
@@ -2054,7 +2125,7 @@ Titleize is meant for creating pretty output.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>toJsonSchema(options?: <a href="../undefineds/JsonSchemaOptions.html" target="_self">JsonSchemaOptions&lt;T&gt;</a>, parent?: JSONSchema7)</code>
+<code>toJsonSchema(options?: <a href="../miscellaneous/typealiases.html#JsonSchemaOptions" target="_self">JsonSchemaOptions&lt;T&gt;</a>, parent?: JSONSchema7)</code>
                 </td>
             </tr>
 
@@ -2133,7 +2204,7 @@ Titleize is meant for creating pretty output.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>validate(attrs: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, undefined: literal type)</code>
+<code>validate(attrs: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, : { method: "create" | "update" | "modify"; navigation?: boolean })</code>
                 </td>
             </tr>
 
@@ -2175,7 +2246,7 @@ Titleize is meant for creating pretty output.</p>
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ method: &quot;create&quot; | &quot;update&quot; | &quot;modify&quot;; navigation?: boolean }</code>
                                             </td>
 
                                             <td>
@@ -2211,7 +2282,7 @@ Titleize is meant for creating pretty output.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>annotatedValue(term: string | RegExp)</code>
+<code>annotatedValue&lt;T&gt;(term: string | RegExp)</code>
                 </td>
             </tr>
 
@@ -2224,7 +2295,7 @@ Titleize is meant for creating pretty output.</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:39</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:39</a></code>
 </div>
                         </td>
                     </tr>
@@ -2313,7 +2384,7 @@ Titleize is meant for creating pretty output.</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:30</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:30</a></code>
 </div>
                         </td>
                     </tr>
@@ -2369,6 +2440,7 @@ Titleize is meant for creating pretty output.</p>
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -3117,6 +3189,24 @@ export class ODataStructuredTypeParser&lt;T&gt; extends ODataAnnotatable impleme
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -3132,7 +3222,6 @@ export class ODataStructuredTypeParser&lt;T&gt; extends ODataAnnotatable impleme
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

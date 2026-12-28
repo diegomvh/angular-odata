@@ -1,0 +1,350 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>angular-odata documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">angular-odata documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>Signals</h1>
+<p>The library works with signals, <code>OnPush</code> components and zoneless applications. There are two
+ways to use it, and they can be combined:</p>
+<ul>
+<li><code>odataResource()</code> fetches plain entities and follows the signals it reads.</li>
+<li>Models and collections are reactive: a template, <code>computed</code> or <code>effect</code> that reads them
+updates when they change.</li>
+</ul>
+<h2>Reactive queries</h2>
+<p><code>odataResource()</code> receives a function that returns the resource to fetch:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { odataResource } from &#39;angular-odata&#39;;
+
+&#64;Component({
+  selector: &#39;app-people&#39;,
+  template: `
+    &#64;if (people.isLoading()) {
+      &lt;p&gt;Loading…&lt;/p&gt;
+    }
+    &#64;if (people.error()) {
+      &lt;button (click)=&quot;people.reload()&quot;&gt;Try again&lt;/button&gt;
+    } &#64;else {
+      &#64;for (person of people.value(); track person.UserName) {
+        &lt;p&gt;{{ person.FirstName }}&lt;/p&gt;
+      }
+      &lt;p&gt;Total: {{ people.annots()?.count }}&lt;/p&gt;
+    }
+    &lt;button (click)=&quot;page.set(page() + 1)&quot;&gt;Next&lt;/button&gt;
+  `,
+})
+export class PeopleComponent {
+  private service = inject(PeopleService);
+  page = signal(0);
+
+  people = odataResource(
+    () =&gt;
+      this.service.entities().query((q) =&gt; {
+        q.top(10);
+        q.skip(this.page() * 10);
+      }),
+    { withCount: true },
+  );
+}</code></pre></div><p>When <code>page</code> changes, the request in progress is cancelled and the new page is fetched. When the
+signals change but the resulting resource is the same, there is no new request.</p>
+<p>The result is an Angular <code>ResourceRef</code> (<code>value</code>, <code>status</code>, <code>error</code>, <code>isLoading</code>, <code>hasValue</code>,
+<code>reload</code>, <code>set</code>, <code>update</code>) with one more signal, <code>annots</code>, that holds the OData annotations.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Resource</th><th><code>value()</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Entity set</td><td><code>T[]</code>, or <code>undefined</code> while there is no response</td></tr>
+<tr><td>Entity, singleton</td><td><code>T</code>, <code>null</code>, or <code>undefined</code> before the response</td></tr>
+<tr><td>Navigation property</td><td>Depends on <code>responseType</code>, which is required</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Return <code>undefined</code> from the function to make no request, for example while there is no key.</li>
+<li>Pass <code>defaultValue: []</code> to have an array from the start.</li>
+<li>Pass <code>injector</code> to call it outside of an injection context.</li>
+<li>The other options are the options of <code>fetch()</code>. <code>reload()</code> uses the same <code>fetchPolicy</code>, so
+with <code>cache-first</code> it can answer from the cache.</li>
+<li>As in every Angular resource, <code>value()</code> throws in the <code>error</code> state. Check <code>error()</code> or
+<code>hasValue()</code> first.</li>
+</ul>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">userName = input&lt;string&gt;();
+
+person = odataResource(() =&gt; {
+  const userName = this.userName();
+  return userName ? this.service.entity(userName) : undefined;
+});
+
+friends = odataResource(
+  () =&gt; this.service.entity(&#39;russellwhyte&#39;).navigationProperty&lt;Person&gt;(&#39;Friends&#39;),
+  { responseType: &#39;entities&#39;, defaultValue: [] },
+);</code></pre></div><p><code>odataResource()</code> is built on <code>rxResource</code>, which is experimental in Angular 21 and stable since
+Angular 22.</p>
+<h2>Reactive models and collections</h2>
+<p>There is nothing to enable. Read the model as usual:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">&#64;Component({
+  selector: &#39;app-person&#39;,
+  template: `
+    &lt;p&gt;{{ person().FirstName }}&lt;/p&gt;
+    &lt;button [disabled]=&quot;!person().isModified() || person().loading()&quot; (click)=&quot;save()&quot;&gt;Save&lt;/button&gt;
+  `,
+})
+export class PersonComponent {
+  person = input.required&lt;PersonModel&lt;Person&gt;&gt;();
+
+  save() {
+    this.person().save().subscribe();
+  }
+}</code></pre></div><p>These reads are reactive:</p>
+<ul>
+<li>Models: the fields, <code>get()</code>, <code>getAttribute()</code>, <code>key()</code>, <code>isModified()</code>, <code>toEntity()</code>,
+<code>toJson()</code>, <code>validate()</code>, <code>annots()</code>, <code>revision()</code> and <code>loading()</code>.</li>
+<li>Collections: <code>models()</code>, <code>length</code>, the iterator and the array-like methods, <code>toEntities()</code>,
+<code>toJson()</code>, <code>isModified()</code>, <code>annots()</code>, <code>revision()</code> and <code>loading()</code>.</li>
+</ul>
+<p>Each model and each collection has one signal, so a change in any field of a model updates
+everything that reads that model. Wrap an expensive derivation in a <code>computed</code> that returns a
+primitive to stop the update there.</p>
+<p>Changes made with <code>silent: true</code> do not trigger events, but they do update signals.</p>
+<h3>Loading state</h3>
+<p><code>loading()</code> is <code>true</code> while the model or the collection has requests in progress. It starts with
+the subscription, not with the call to <code>fetch()</code>, and ends with the response, an error or the
+cancellation.</p>
+<h3>The instance does not change</h3>
+<p>A model changes in place, so a signal or <code>computed</code> that only returns the model does not notify
+when a field changes. Read the fields where you need them:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">person = signal(model);
+
+// Does not run again when FirstName changes: it only reads the reference
+effect(() =&gt; console.log(this.person()));
+
+// Runs again
+effect(() =&gt; console.log(this.person().FirstName));</code></pre></div><h3>Reading and writing</h3>
+<p>Methods that change a model or make requests do not register dependencies, so it is safe to call
+them from an <code>effect</code> or to create a model in a <code>computed</code>:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">model = computed(() =&gt; this.service.model(this.entity()));</code></pre></div><p>What is not reactive: the query options (<code>query()</code>), the attached resource and properties that
+are not fields of the model. To fetch again when a signal changes, use <code>odataResource()</code> or an
+<code>effect</code>.</p>
+<h2>Signal Forms</h2>
+<p>Signal Forms need a signal with plain data. Do not give them a model: convert it, and assign the
+result when you save.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">data = linkedSignal(() =&gt; this.person().toEntity() as Person);
+personForm = form(this.data);
+
+save() {
+  this.person().assign(this.data());
+  this.person().save().subscribe();
+}</code></pre></div><p>With <code>linkedSignal</code>, a change in the model replaces what the user typed. Use
+<code>signal(model.toEntity())</code> to take the values only once.</p>
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'signals.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

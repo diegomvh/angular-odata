@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -116,12 +123,23 @@
   <li class="breadcrumb-item" >ODataSingleton</li>
 </ol>
 
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/schema/singleton.ts</code>
+</div>
+
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
             <a href="#info" 
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,13 +151,6 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/schema/singleton.ts</code>
-        </p>
-
 
 
             <p class="comment">
@@ -151,76 +162,110 @@
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/ODataSchemaElement.html" target="_self" >ODataSchemaElement</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#service" >service</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#singletonType" >singletonType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#name" >name</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#schema" >schema</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#annotations" >annotations</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSubtypeOf" >isSubtypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSupertypeOf" >isSupertypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isTypeOf" >isTypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#titleize" >titleize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#type" >type</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#annotatedValue" >annotatedValue</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#findAnnotation" >findAnnotation</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
             <section data-compodoc="block-constructor">
@@ -229,7 +274,7 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(config: <a href="../undefineds/ODataSingletonConfig.html" target="_self">ODataSingletonConfig</a>, schema: <a href="../classes/ODataSchema.html" target="_self">ODataSchema</a>)</code>
+<code>constructor(config: <a href="../miscellaneous/typealiases.html#ODataSingletonConfig" target="_self">ODataSingletonConfig</a>, schema: <a href="../classes/ODataSchema.html" target="_self">ODataSchema</a>)</code>
                     </td>
                 </tr>
                         <tr>
@@ -302,7 +347,7 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>    <code>literal type</code>
+                        <i>Type : </i>    <code>{  }</code>
 
                     </td>
                 </tr>
@@ -366,7 +411,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:7</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:7</a></code>
 </div>
                         </td>
                     </tr>
@@ -399,7 +444,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:8</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:8</a></code>
 </div>
                         </td>
                     </tr>
@@ -432,7 +477,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:20</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:20</a></code>
 </div>
                         </td>
                     </tr>
@@ -473,7 +518,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:56</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:56</a></code>
 </div>
                         </td>
                     </tr>
@@ -549,7 +594,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:66</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:66</a></code>
 </div>
                         </td>
                     </tr>
@@ -625,7 +670,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:47</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:47</a></code>
 </div>
                         </td>
                     </tr>
@@ -701,7 +746,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:29</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:29</a></code>
 </div>
                         </td>
                     </tr>
@@ -770,7 +815,7 @@ Titleize is meant for creating pretty output.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>type(undefined: literal type)</code>
+<code>type(: <a href="../miscellaneous/variables.html#alias" target="_self">{ alias?: boolean }</a>)</code>
                 </td>
             </tr>
 
@@ -783,7 +828,7 @@ Titleize is meant for creating pretty output.</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:38</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataSchemaElement.html#source" target="_self" >ODataSchemaElement:38</a></code>
 </div>
                         </td>
                     </tr>
@@ -809,7 +854,7 @@ Titleize is meant for creating pretty output.</p>
                                     <tbody>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../miscellaneous/variables.html#alias" target="_self" >{ alias?: boolean }</a></code>
                                             </td>
 
                                             <td>
@@ -849,7 +894,7 @@ Titleize is meant for creating pretty output.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>annotatedValue(term: string | RegExp)</code>
+<code>annotatedValue&lt;T&gt;(term: string | RegExp)</code>
                 </td>
             </tr>
 
@@ -862,7 +907,7 @@ Titleize is meant for creating pretty output.</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:39</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:39</a></code>
 </div>
                         </td>
                     </tr>
@@ -951,7 +996,7 @@ Titleize is meant for creating pretty output.</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:30</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataAnnotatable.html#source" target="_self" >ODataAnnotatable:30</a></code>
 </div>
                         </td>
                     </tr>
@@ -1007,6 +1052,7 @@ Titleize is meant for creating pretty output.</p>
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -1073,6 +1119,24 @@ export class ODataSingleton extends ODataSchemaElement {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -1088,7 +1152,6 @@ export class ODataSingleton extends ODataSchemaElement {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

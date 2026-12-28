@@ -19,7 +19,14 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                 </li>
 
                 <li class="divider"></li>
-                ${ isNormalMode ? `<div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>` : '' }
+                ${ isNormalMode ? `<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+` : '' }
                 <li class="chapter">
                     <a data-type="chapter-link" href="index.html"><span class="icon ion-ios-home"></span>Getting started</a>
                     <ul class="links">
@@ -93,6 +100,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                         <a href="additional-documentation/models-and-collections.html" data-type="entity-link" data-context-id="additional">Models and collections</a>
                                     </li>
                                     <li class="link ">
+                                        <a href="additional-documentation/signals.html" data-type="entity-link" data-context-id="additional">Signals</a>
+                                    </li>
+                                    <li class="link ">
                                         <a href="additional-documentation/caching.html" data-type="entity-link" data-context-id="additional">Caching</a>
                                     </li>
                                     <li class="link ">
@@ -127,37 +137,37 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="classes-links"' : 'id="xs-classes-links"' }>
                             <li class="link">
-                                <a href="classes/Aggregate.html" data-type="entity-link" >Aggregate</a>
+                                <a href="classes/Aggregate.html" data-type="entity-link" >Aggregate&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ApplyExpression.html" data-type="entity-link" >ApplyExpression</a>
+                                <a href="classes/ApplyExpression.html" data-type="entity-link" >ApplyExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ArithmeticFunctions.html" data-type="entity-link" >ArithmeticFunctions</a>
+                                <a href="classes/ArithmeticFunctions.html" data-type="entity-link" >ArithmeticFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ArithmeticOperators.html" data-type="entity-link" >ArithmeticOperators</a>
+                                <a href="classes/ArithmeticOperators.html" data-type="entity-link" >ArithmeticOperators&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Casting.html" data-type="entity-link" >Casting</a>
+                                <a href="classes/Casting.html" data-type="entity-link" >Casting&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/CastingOperators.html" data-type="entity-link" >CastingOperators</a>
+                                <a href="classes/CastingOperators.html" data-type="entity-link" >CastingOperators&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/CollectionFunctions.html" data-type="entity-link" >CollectionFunctions</a>
+                                <a href="classes/CollectionFunctions.html" data-type="entity-link" >CollectionFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ComputeExpression.html" data-type="entity-link" >ComputeExpression</a>
+                                <a href="classes/ComputeExpression.html" data-type="entity-link" >ComputeExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ConditionalFunctions.html" data-type="entity-link" >ConditionalFunctions</a>
+                                <a href="classes/ConditionalFunctions.html" data-type="entity-link" >ConditionalFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/CountExpression.html" data-type="entity-link" >CountExpression</a>
+                                <a href="classes/CountExpression.html" data-type="entity-link" >CountExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/CountField.html" data-type="entity-link" >CountField</a>
+                                <a href="classes/CountField.html" data-type="entity-link" >CountField&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/CsdlAction.html" data-type="entity-link" >CsdlAction</a>
@@ -277,52 +287,52 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/CsdlTypeDefinition.html" data-type="entity-link" >CsdlTypeDefinition</a>
                             </li>
                             <li class="link">
-                                <a href="classes/DateAndTimeFunctions.html" data-type="entity-link" >DateAndTimeFunctions</a>
+                                <a href="classes/DateAndTimeFunctions.html" data-type="entity-link" >DateAndTimeFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ExpandExpression.html" data-type="entity-link" >ExpandExpression</a>
+                                <a href="classes/ExpandExpression.html" data-type="entity-link" >ExpandExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ExpandField.html" data-type="entity-link" >ExpandField</a>
+                                <a href="classes/ExpandField.html" data-type="entity-link" >ExpandField&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Expression.html" data-type="entity-link" >Expression</a>
+                                <a href="classes/Expression.html" data-type="entity-link" >Expression&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/Field.html" data-type="entity-link" >Field</a>
                             </li>
                             <li class="link">
-                                <a href="classes/FilterExpression.html" data-type="entity-link" >FilterExpression</a>
+                                <a href="classes/FilterExpression.html" data-type="entity-link" >FilterExpression&lt;F&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Function.html" data-type="entity-link" >Function</a>
+                                <a href="classes/Function.html" data-type="entity-link" >Function&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/GeoFunctions.html" data-type="entity-link" >GeoFunctions</a>
+                                <a href="classes/GeoFunctions.html" data-type="entity-link" >GeoFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/GroupBy.html" data-type="entity-link" >GroupBy</a>
+                                <a href="classes/GroupBy.html" data-type="entity-link" >GroupBy&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/GroupByTransformations.html" data-type="entity-link" >GroupByTransformations</a>
+                                <a href="classes/GroupByTransformations.html" data-type="entity-link" >GroupByTransformations&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Grouping.html" data-type="entity-link" >Grouping</a>
+                                <a href="classes/Grouping.html" data-type="entity-link" >Grouping&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/GroupingOperators.html" data-type="entity-link" >GroupingOperators</a>
+                                <a href="classes/GroupingOperators.html" data-type="entity-link" >GroupingOperators&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Lambda.html" data-type="entity-link" >Lambda</a>
+                                <a href="classes/Lambda.html" data-type="entity-link" >Lambda&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/LambdaOperators.html" data-type="entity-link" >LambdaOperators</a>
+                                <a href="classes/LambdaOperators.html" data-type="entity-link" >LambdaOperators&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/LogicalOperators.html" data-type="entity-link" >LogicalOperators</a>
+                                <a href="classes/LogicalOperators.html" data-type="entity-link" >LogicalOperators&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataActionResource.html" data-type="entity-link" >ODataActionResource</a>
+                                <a href="classes/ODataActionResource.html" data-type="entity-link" >ODataActionResource&lt;P, R&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataAnnotatable.html" data-type="entity-link" >ODataAnnotatable</a>
@@ -331,7 +341,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/ODataAnnotation.html" data-type="entity-link" >ODataAnnotation</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataAnnotations.html" data-type="entity-link" >ODataAnnotations</a>
+                                <a href="classes/ODataAnnotations.html" data-type="entity-link" >ODataAnnotations&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataApi.html" data-type="entity-link" >ODataApi</a>
@@ -349,61 +359,61 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/ODataBaseService.html" data-type="entity-link" >ODataBaseService</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataBatchRequest.html" data-type="entity-link" >ODataBatchRequest</a>
+                                <a href="classes/ODataBatchRequest.html" data-type="entity-link" >ODataBatchRequest&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataBatchResource.html" data-type="entity-link" >ODataBatchResource</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataCallable.html" data-type="entity-link" >ODataCallable</a>
+                                <a href="classes/ODataCallable.html" data-type="entity-link" >ODataCallable&lt;R&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataCallableParser.html" data-type="entity-link" >ODataCallableParser</a>
+                                <a href="classes/ODataCallableParser.html" data-type="entity-link" >ODataCallableParser&lt;R&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataCollection.html" data-type="entity-link" >ODataCollection</a>
+                                <a href="classes/ODataCollection.html" data-type="entity-link" >ODataCollection&lt;T, M extends ODataModel&lt;T&gt;&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataCountResource.html" data-type="entity-link" >ODataCountResource</a>
+                                <a href="classes/ODataCountResource.html" data-type="entity-link" >ODataCountResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntitiesAnnotations.html" data-type="entity-link" >ODataEntitiesAnnotations</a>
+                                <a href="classes/ODataEntitiesAnnotations.html" data-type="entity-link" >ODataEntitiesAnnotations&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntityAnnotations.html" data-type="entity-link" >ODataEntityAnnotations</a>
+                                <a href="classes/ODataEntityAnnotations.html" data-type="entity-link" >ODataEntityAnnotations&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataEntityContainer.html" data-type="entity-link" >ODataEntityContainer</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntityResource.html" data-type="entity-link" >ODataEntityResource</a>
+                                <a href="classes/ODataEntityResource.html" data-type="entity-link" >ODataEntityResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntityService.html" data-type="entity-link" >ODataEntityService</a>
+                                <a href="classes/ODataEntityService.html" data-type="entity-link" >ODataEntityService&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataEntitySet.html" data-type="entity-link" >ODataEntitySet</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntitySetResource.html" data-type="entity-link" >ODataEntitySetResource</a>
+                                <a href="classes/ODataEntitySetResource.html" data-type="entity-link" >ODataEntitySetResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEntitySetService.html" data-type="entity-link" >ODataEntitySetService</a>
+                                <a href="classes/ODataEntitySetService.html" data-type="entity-link" >ODataEntitySetService&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataEntityTypeKey.html" data-type="entity-link" >ODataEntityTypeKey</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEnumType.html" data-type="entity-link" >ODataEnumType</a>
+                                <a href="classes/ODataEnumType.html" data-type="entity-link" >ODataEnumType&lt;E&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataEnumTypeFieldParser.html" data-type="entity-link" >ODataEnumTypeFieldParser</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataEnumTypeParser.html" data-type="entity-link" >ODataEnumTypeParser</a>
+                                <a href="classes/ODataEnumTypeParser.html" data-type="entity-link" >ODataEnumTypeParser&lt;E&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataFunctionResource.html" data-type="entity-link" >ODataFunctionResource</a>
+                                <a href="classes/ODataFunctionResource.html" data-type="entity-link" >ODataFunctionResource&lt;P, R&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataInclude.html" data-type="entity-link" >ODataInclude</a>
@@ -439,70 +449,73 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/ODataMetadataResource.html" data-type="entity-link" >ODataMetadataResource</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModel.html" data-type="entity-link" >ODataModel</a>
+                                <a href="classes/ODataModel.html" data-type="entity-link" >ODataModel&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModelAttribute.html" data-type="entity-link" >ODataModelAttribute</a>
+                                <a href="classes/ODataModelAttribute.html" data-type="entity-link" >ODataModelAttribute&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModelEvent.html" data-type="entity-link" >ODataModelEvent</a>
+                                <a href="classes/ODataModelEvent.html" data-type="entity-link" >ODataModelEvent&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModelEventEmitter.html" data-type="entity-link" >ODataModelEventEmitter</a>
+                                <a href="classes/ODataModelEventEmitter.html" data-type="entity-link" >ODataModelEventEmitter&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModelField.html" data-type="entity-link" >ODataModelField</a>
+                                <a href="classes/ODataModelField.html" data-type="entity-link" >ODataModelField&lt;F&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataModelOptions.html" data-type="entity-link" >ODataModelOptions</a>
+                                <a href="classes/ODataModelOptions.html" data-type="entity-link" >ODataModelOptions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataNavigationPropertyResource.html" data-type="entity-link" >ODataNavigationPropertyResource</a>
+                                <a href="classes/ODataNavigationPropertyResource.html" data-type="entity-link" >ODataNavigationPropertyResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataParameterParser.html" data-type="entity-link" >ODataParameterParser</a>
+                                <a href="classes/ODataParameterParser.html" data-type="entity-link" >ODataParameterParser&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataParserSchemaElement.html" data-type="entity-link" >ODataParserSchemaElement</a>
+                                <a href="classes/ODataParserSchemaElement.html" data-type="entity-link" >ODataParserSchemaElement&lt;E, P extends Parser&lt;E&gt;&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataPathSegments.html" data-type="entity-link" >ODataPathSegments</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataPathSegmentsHandler.html" data-type="entity-link" >ODataPathSegmentsHandler</a>
+                                <a href="classes/ODataPathSegmentsHandler.html" data-type="entity-link" >ODataPathSegmentsHandler&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataPropertyAnnotations.html" data-type="entity-link" >ODataPropertyAnnotations</a>
+                                <a href="classes/ODataPropertyAnnotations.html" data-type="entity-link" >ODataPropertyAnnotations&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataPropertyResource.html" data-type="entity-link" >ODataPropertyResource</a>
+                                <a href="classes/ODataPropertyResource.html" data-type="entity-link" >ODataPropertyResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataQueryOptionHandler.html" data-type="entity-link" >ODataQueryOptionHandler</a>
+                                <a href="classes/ODataQueryOptionHandler.html" data-type="entity-link" >ODataQueryOptionHandler&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataQueryOptions.html" data-type="entity-link" >ODataQueryOptions</a>
+                                <a href="classes/ODataQueryOptions.html" data-type="entity-link" >ODataQueryOptions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataQueryOptionsHandler.html" data-type="entity-link" >ODataQueryOptionsHandler</a>
+                                <a href="classes/ODataQueryOptionsHandler.html" data-type="entity-link" >ODataQueryOptionsHandler&lt;T&gt;</a>
+                            </li>
+                            <li class="link">
+                                <a href="classes/ODataReactive.html" data-type="entity-link" >ODataReactive</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataReference.html" data-type="entity-link" >ODataReference</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataReferenceResource.html" data-type="entity-link" >ODataReferenceResource</a>
+                                <a href="classes/ODataReferenceResource.html" data-type="entity-link" >ODataReferenceResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataReferential.html" data-type="entity-link" >ODataReferential</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataRequest.html" data-type="entity-link" >ODataRequest</a>
+                                <a href="classes/ODataRequest.html" data-type="entity-link" >ODataRequest&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataResource.html" data-type="entity-link" >ODataResource</a>
+                                <a href="classes/ODataResource.html" data-type="entity-link" >ODataResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataResponse.html" data-type="entity-link" >ODataResponse</a>
+                                <a href="classes/ODataResponse.html" data-type="entity-link" >ODataResponse&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataResponseOptions.html" data-type="entity-link" >ODataResponseOptions</a>
@@ -520,37 +533,37 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/ODataSingleton.html" data-type="entity-link" >ODataSingleton</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataSingletonResource.html" data-type="entity-link" >ODataSingletonResource</a>
+                                <a href="classes/ODataSingletonResource.html" data-type="entity-link" >ODataSingletonResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataSingletonService.html" data-type="entity-link" >ODataSingletonService</a>
+                                <a href="classes/ODataSingletonService.html" data-type="entity-link" >ODataSingletonService&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataStructuredType.html" data-type="entity-link" >ODataStructuredType</a>
+                                <a href="classes/ODataStructuredType.html" data-type="entity-link" >ODataStructuredType&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataStructuredTypeFieldParser.html" data-type="entity-link" >ODataStructuredTypeFieldParser</a>
+                                <a href="classes/ODataStructuredTypeFieldParser.html" data-type="entity-link" >ODataStructuredTypeFieldParser&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataStructuredTypeParser.html" data-type="entity-link" >ODataStructuredTypeParser</a>
+                                <a href="classes/ODataStructuredTypeParser.html" data-type="entity-link" >ODataStructuredTypeParser&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/ODataSyncLoader.html" data-type="entity-link" >ODataSyncLoader</a>
                             </li>
                             <li class="link">
-                                <a href="classes/ODataValueResource.html" data-type="entity-link" >ODataValueResource</a>
+                                <a href="classes/ODataValueResource.html" data-type="entity-link" >ODataValueResource&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Operator.html" data-type="entity-link" >Operator</a>
+                                <a href="classes/Operator.html" data-type="entity-link" >Operator&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/OrderByExpression.html" data-type="entity-link" >OrderByExpression</a>
+                                <a href="classes/OrderByExpression.html" data-type="entity-link" >OrderByExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/OrderByField.html" data-type="entity-link" >OrderByField</a>
                             </li>
                             <li class="link">
-                                <a href="classes/SearchExpression.html" data-type="entity-link" >SearchExpression</a>
+                                <a href="classes/SearchExpression.html" data-type="entity-link" >SearchExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/SearchTerm.html" data-type="entity-link" >SearchTerm</a>
@@ -559,22 +572,22 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/SegmentHandler.html" data-type="entity-link" >SegmentHandler</a>
                             </li>
                             <li class="link">
-                                <a href="classes/SelectExpression.html" data-type="entity-link" >SelectExpression</a>
+                                <a href="classes/SelectExpression.html" data-type="entity-link" >SelectExpression&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/StringAndCollectionFunctions.html" data-type="entity-link" >StringAndCollectionFunctions</a>
+                                <a href="classes/StringAndCollectionFunctions.html" data-type="entity-link" >StringAndCollectionFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/StringFunctions.html" data-type="entity-link" >StringFunctions</a>
+                                <a href="classes/StringFunctions.html" data-type="entity-link" >StringFunctions&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Transformations.html" data-type="entity-link" >Transformations</a>
+                                <a href="classes/Transformations.html" data-type="entity-link" >Transformations&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Type.html" data-type="entity-link" >Type</a>
+                                <a href="classes/Type.html" data-type="entity-link" >Type&lt;T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/TypeFunctions.html" data-type="entity-link" >TypeFunctions</a>
+                                <a href="classes/TypeFunctions.html" data-type="entity-link" >TypeFunctions&lt;T&gt;</a>
                             </li>
                         </ul>
                     </li>
@@ -612,7 +625,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Airport.html" data-type="entity-link" >Airport</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/FieldParser.html" data-type="entity-link" >FieldParser</a>
+                                <a href="interfaces/FieldParser.html" data-type="entity-link" >FieldParser&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/Flight.html" data-type="entity-link" >Flight</a>
@@ -624,13 +637,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/ODataCache.html" data-type="entity-link" >ODataCache</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/ODataCacheEntry.html" data-type="entity-link" >ODataCacheEntry</a>
+                                <a href="interfaces/ODataCacheEntry.html" data-type="entity-link" >ODataCacheEntry&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/ODataVersionHelper.html" data-type="entity-link" >ODataVersionHelper</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Parser.html" data-type="entity-link" >Parser</a>
+                                <a href="interfaces/Parser.html" data-type="entity-link" >Parser&lt;T&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/ParserOptions.html" data-type="entity-link" >ParserOptions</a>

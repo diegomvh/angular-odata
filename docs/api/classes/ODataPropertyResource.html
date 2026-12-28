@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -113,8 +120,13 @@
 
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Classes</li>
-  <li class="breadcrumb-item" >ODataPropertyResource</li>
+  <li class="breadcrumb-item" >ODataPropertyResource&lt;T&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/angular-odata/src/lib/resources/types/property.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -122,6 +134,12 @@
                 class="nav-link"
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
         </li>
         <li class="nav-item">
             <a href="#source" 
@@ -133,265 +151,344 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>projects/angular-odata/src/lib/resources/types/property.ts</code>
-        </p>
-
 
 
             <p class="comment">
                 <h3>Extends</h3>
             </p>
             <p class="comment">
-                            <code><a href="../classes/ODataResource.html" target="_self" >ODataResource</a></code>
+                            <code><a href="../classes/ODataResource.html" target="_self" >ODataResource&lt;T&gt;</a></code>
             </p>
 
 
 
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/ODataResource.html" target="_self" >ODataResource&lt;T&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api">
             <section data-compodoc="block-index">
     <h3 id="index">Index</h3>
-    <table class="table table-sm table-bordered index-table">
-        <tbody>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Properties</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Public</span>
                                 <a href="#api" >api</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#pathSegments" >pathSegments</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#queryOptions" >queryOptions</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
                 <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-3">
                         <h6><b>Methods</b></h6>
                     </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
+                    <td class="col-md-9">
                         <ul class="index-list">
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#clone" >clone</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#count" >count</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Static</span>
                                 <a href="#factory" >factory</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetch" >fetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetch" >fetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetch" >fetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetch" >fetch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchAll" >fetchAll</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchCollection" >fetchCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchCollection" >fetchCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchCollection" >fetchCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchEntities" >fetchEntities</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchEntity" >fetchEntity</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchMany" >fetchMany</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchModel" >fetchModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchModel" >fetchModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchModel" >fetchModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchOne" >fetchOne</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#fetchProperty" >fetchProperty</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Static</span>
                                 <a href="#fromResource" >fromResource</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                     <span class="modifier"></span>
                                 <a href="#get" >get</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#key" >key</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#keys" >keys</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#property" >property</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier"></span>
                                 <a href="#transform" >transform</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#value" >value</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
                                 <a href="#__parser" >__parser</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#asCollection" >asCollection</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#asModel" >asModel</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#bindingType" >bindingType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#callable" >callable</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#cast" >cast</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#clearKey" >clearKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#clearQuery" >clearQuery</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#cloneQuery" >cloneQuery</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#cloneSegments" >cloneSegments</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#delete" >delete</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#deserialize" >deserialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#encode" >encode</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#endpointUrl" >endpointUrl</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#enumType" >enumType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#hasEntityKey" >hasEntityKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#hasKey" >hasKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#incomingType" >incomingType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isEqualTo" >isEqualTo</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSubtypeOf" >isSubtypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isSupertypeOf" >isSupertypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#isTypeOf" >isTypeOf</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#outgoingType" >outgoingType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#patch" >patch</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#pathAndParams" >pathAndParams</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#post" >post</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Protected</span>
                                 <a href="#put" >put</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#query" >query</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Static</span>
                                 <a href="#resolveKey" >resolveKey</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#segment" >segment</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#serialize" >serialize</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#structuredType" >structuredType</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#toJson" >toJson</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#toString" >toString</a>
                             </li>
                             <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#types" >types</a>
                             </li>
                         </ul>
                     </td>
                 </tr>
+            </tbody>
+        </table>
 
 
 
 
 
-        </tbody>
-    </table>
 </section>
 
 
@@ -426,7 +523,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:39</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:39</a></code>
 </div>
                         </td>
                     </tr>
@@ -460,7 +557,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:40</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:40</a></code>
 </div>
                         </td>
                     </tr>
@@ -494,7 +591,7 @@
                         </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:41</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:41</a></code>
 </div>
                         </td>
                     </tr>
@@ -537,7 +634,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:72</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:72</a></code>
 </div>
                         </td>
                     </tr>
@@ -606,7 +703,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>factory(api: <a href="../classes/ODataApi.html" target="_self">ODataApi</a>, undefined: literal type)</code>
+                    <code>factory&lt;P&gt;(api: <a href="../classes/ODataApi.html" target="_self">ODataApi</a>, : <a href="../classes/ODataPathSegments.html" target="_self">{ path: string; type?: string; segments: ODataPathSegments }</a>)</code>
                 </td>
             </tr>
 
@@ -656,7 +753,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                            <code><a href="../classes/ODataPathSegments.html" target="_self" >{ path: string; type?: string; segments: ODataPathSegments }</a></code>
                                             </td>
 
                                             <td>
@@ -692,7 +789,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetch(options?: <a href="../undefineds/ODataEntityOptions.html" target="_self">ODataEntityOptions</a>)</code>
+<code>fetch(options?: <a href="../miscellaneous/typealiases.html#ODataEntityOptions" target="_self">ODataEntityOptions</a>)</code>
                 </td>
             </tr>
 
@@ -767,7 +864,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetch(options?: <a href="../undefineds/ODataEntitiesOptions.html" target="_self">ODataEntitiesOptions</a>)</code>
+<code>fetch(options?: <a href="../miscellaneous/typealiases.html#ODataEntitiesOptions" target="_self">ODataEntitiesOptions</a>)</code>
                 </td>
             </tr>
 
@@ -834,7 +931,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetch(options?: <a href="../undefineds/ODataPropertyOptions.html" target="_self">ODataPropertyOptions</a>)</code>
+<code>fetch(options?: <a href="../miscellaneous/typealiases.html#ODataPropertyOptions" target="_self">ODataPropertyOptions</a>)</code>
                 </td>
             </tr>
 
@@ -901,7 +998,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetch(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetch(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataEntityOptions &amp; ODataEntitiesOptions &amp; ODataPropertyOptions</a>)</code>
                 </td>
             </tr>
 
@@ -933,7 +1030,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataEntityOptions &amp; ODataEntitiesOptions &amp; ODataPropertyOptions</a></code>
                                             </td>
 
                                             <td>
@@ -972,7 +1069,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchAll(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchAll(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1007,7 +1104,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1027,7 +1124,7 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>    <code>Observable&lt;literal type&gt;</code>
+                            <b>Returns : </b>        <code><a href="../classes/ODataEntitiesAnnotations.html" target="_self" >Observable&lt;{ entities: T[]; annots: ODataEntitiesAnnotations&lt;T&gt; }&gt;</a></code>
 
                         </div>
                             <div class="io-description">
@@ -1051,7 +1148,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchCollection(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchCollection(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1085,7 +1182,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1126,7 +1223,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchCollection(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchCollection&lt;M, C&gt;(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1166,7 +1263,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1202,7 +1299,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchCollection(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchCollection(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1234,7 +1331,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1273,7 +1370,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchEntities(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchEntities(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1308,7 +1405,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1352,7 +1449,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchEntity(options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>)</code>
+<code>fetchEntity(options: <a href="../miscellaneous/typealiases.html#ODataOptions" target="_self">ODataOptions</a>)</code>
                 </td>
             </tr>
 
@@ -1431,7 +1528,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchMany(top: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchMany(top: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1474,7 +1571,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1487,7 +1584,7 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>    <code>Observable&lt;literal type&gt;</code>
+                            <b>Returns : </b>        <code><a href="../classes/ODataEntitiesAnnotations.html" target="_self" >Observable&lt;{ entities: T[]; annots: ODataEntitiesAnnotations&lt;T&gt; }&gt;</a></code>
 
                         </div>
                             <div class="io-description">
@@ -1510,7 +1607,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchModel(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchModel(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1544,7 +1641,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1585,7 +1682,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchModel(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchModel&lt;M&gt;(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1624,7 +1721,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1660,7 +1757,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchModel(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchModel(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1692,7 +1789,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1731,7 +1828,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchOne(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>fetchOne(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -1762,7 +1859,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -1775,7 +1872,7 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>    <code>Observable&lt;literal type&gt;</code>
+                            <b>Returns : </b>        <code><a href="../classes/ODataEntitiesAnnotations.html" target="_self" >Observable&lt;{ entity: T | null; annots: ODataEntitiesAnnotations&lt;T&gt; }&gt;</a></code>
 
                         </div>
                             <div class="io-description">
@@ -1798,7 +1895,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>fetchProperty(options: <a href="../undefineds/ODataOptions.html" target="_self">ODataOptions</a>)</code>
+<code>fetchProperty(options: <a href="../miscellaneous/typealiases.html#ODataOptions" target="_self">ODataOptions</a>)</code>
                 </td>
             </tr>
 
@@ -1879,7 +1976,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>fromResource(resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    <code>fromResource&lt;N&gt;(resource: <a href="../classes/ODataResource.html" target="_self">ODataResource&lt;any&gt;</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1969,7 +2066,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>get(options?: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>get(options?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataEntityOptions &amp; ODataEntitiesOptions &amp; ODataPropertyOptions</a>)</code>
                 </td>
             </tr>
 
@@ -1982,7 +2079,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:145</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:145</a></code>
 </div>
                         </td>
                     </tr>
@@ -2006,7 +2103,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataEntityOptions &amp; ODataEntitiesOptions &amp; ODataPropertyOptions</a></code>
                                             </td>
 
                                             <td>
@@ -2176,7 +2273,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>property(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>property&lt;P&gt;(path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2253,7 +2350,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>transform(opts: (builder: <a href="../undefineds/ApplyExpressionBuilder.html">ApplyExpressionBuilder<T></a>,current: ApplyExpression<T>) => void, undefined: literal type)</code>
+                    <code>transform&lt;R&gt;(opts: (builder: <a href="../miscellaneous/typealiases.html#ApplyExpressionBuilder">ApplyExpressionBuilder<T></a>, current: ApplyExpression<T>) => void, : { type?: string; fields?: {  } })</code>
                 </td>
             </tr>
 
@@ -2266,7 +2363,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:76</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:76</a></code>
 </div>
                         </td>
                     </tr>
@@ -2312,7 +2409,7 @@
                                         </tr>
                                         <tr>
                                             <td>
-                                                        <code>literal type</code>
+                                                        <code>{ type?: string; fields?: {  } }</code>
                                             </td>
 
                                             <td>
@@ -2403,7 +2500,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:352</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:352</a></code>
 </div>
                         </td>
                     </tr>
@@ -2499,7 +2596,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>asCollection(entities?: Partial<T>[] | literal type[])</code>
+<code>asCollection(entities?: Partial<T>[] | {  }[])</code>
                 </td>
             </tr>
 
@@ -2512,7 +2609,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:176</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:176</a></code>
 </div>
                         </td>
                     </tr>
@@ -2536,7 +2633,7 @@
                                         <tr>
                                                 <td>entities</td>
                                             <td>
-                                                        <code>Partial&lt;T&gt;[] | literal type[]</code>
+                                                        <code>Partial&lt;T&gt;[] | {  }[]</code>
                                             </td>
 
                                             <td>
@@ -2549,7 +2646,7 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../classes/ODataCollection.html" target="_self" >ODataCollection&lt;T, unknown&gt;</a></code>
+                            <b>Returns : </b>        <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataCollection&lt;T, ODataModel &amp; ModelInterface&gt;</a></code>
 
                         </div>
                             <div class="io-description">
@@ -2585,7 +2682,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:116</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:116</a></code>
 </div>
                         </td>
                     </tr>
@@ -2622,7 +2719,7 @@
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                            <b>Returns : </b>        <code><a href="../classes/ODataModel.html" target="_self" >ODataModel &amp; ModelInterface</a></code>
 
                         </div>
                             <div class="io-description">
@@ -2658,7 +2755,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:74</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:74</a></code>
 </div>
                         </td>
                     </tr>
@@ -2705,7 +2802,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:85</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:85</a></code>
 </div>
                         </td>
                     </tr>
@@ -2735,7 +2832,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>cast(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>cast&lt;C&gt;(type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -2748,7 +2845,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:337</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:337</a></code>
 </div>
                         </td>
                     </tr>
@@ -2829,7 +2926,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:111</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:111</a></code>
 </div>
                         </td>
                     </tr>
@@ -2872,7 +2969,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:414</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:414</a></code>
 </div>
                         </td>
                     </tr>
@@ -2902,7 +2999,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>cloneQuery()</code>
+<code>cloneQuery&lt;P&gt;()</code>
                 </td>
             </tr>
 
@@ -2915,7 +3012,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:419</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:419</a></code>
 </div>
                         </td>
                     </tr>
@@ -2966,7 +3063,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:409</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:409</a></code>
 </div>
                         </td>
                     </tr>
@@ -2998,7 +3095,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>delete(options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>delete(options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -3011,7 +3108,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:588</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:588</a></code>
 </div>
                         </td>
                     </tr>
@@ -3036,7 +3133,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -3088,7 +3185,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:372</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:372</a></code>
 </div>
                         </td>
                     </tr>
@@ -3173,7 +3270,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:392</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:392</a></code>
 </div>
                         </td>
                     </tr>
@@ -3245,7 +3342,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>endpointUrl(undefined: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>endpointUrl(: ParserOptions & literal type)</code>
                 </td>
             </tr>
 
@@ -3258,7 +3355,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:301</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:301</a></code>
 </div>
                         </td>
                     </tr>
@@ -3282,7 +3379,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                        <code>ParserOptions &amp; literal type</code>
                                             </td>
 
                                             <td>
@@ -3334,7 +3431,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:90</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:90</a></code>
 </div>
                         </td>
                     </tr>
@@ -3377,7 +3474,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:107</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:107</a></code>
 </div>
                         </td>
                     </tr>
@@ -3420,7 +3517,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:103</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:103</a></code>
 </div>
                         </td>
                     </tr>
@@ -3467,7 +3564,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:67</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:67</a></code>
 </div>
                         </td>
                     </tr>
@@ -3514,7 +3611,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:270</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:270</a></code>
 </div>
                         </td>
                     </tr>
@@ -3599,7 +3696,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:250</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:250</a></code>
 </div>
                         </td>
                     </tr>
@@ -3672,7 +3769,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:260</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:260</a></code>
 </div>
                         </td>
                     </tr>
@@ -3745,7 +3842,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:240</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:240</a></code>
 </div>
                         </td>
                     </tr>
@@ -3818,7 +3915,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:60</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:60</a></code>
 </div>
                         </td>
                     </tr>
@@ -3854,7 +3951,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>patch(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>patch(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -3867,7 +3964,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:569</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:569</a></code>
 </div>
                         </td>
                     </tr>
@@ -3906,7 +4003,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -3945,7 +4042,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>pathAndParams(undefined: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>pathAndParams(: ParserOptions & literal type)</code>
                 </td>
             </tr>
 
@@ -3958,7 +4055,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:280</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:280</a></code>
 </div>
                         </td>
                     </tr>
@@ -3982,7 +4079,7 @@
                                     <tbody>
                                         <tr>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                        <code>ParserOptions &amp; literal type</code>
                                             </td>
 
                                             <td>
@@ -4025,7 +4122,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>post(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>post(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -4038,7 +4135,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:532</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:532</a></code>
 </div>
                         </td>
                     </tr>
@@ -4077,7 +4174,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -4118,7 +4215,7 @@
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>put(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+                    <code>put(body: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, options: <a href="../miscellaneous/variables.html#OData" target="_self">ODataOptions &amp; literal type</a>)</code>
                 </td>
             </tr>
 
@@ -4131,7 +4228,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:550</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:550</a></code>
 </div>
                         </td>
                     </tr>
@@ -4170,7 +4267,7 @@
                                         <tr>
                                                 <td>options</td>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                            <code><a href="../miscellaneous/variables.html#OData" target="_self" >ODataOptions &amp; literal type</a></code>
                                             </td>
 
                                             <td>
@@ -4209,7 +4306,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>query(f: (q: <a href="../objects/OData.html">ODataQueryOptionsHandler<T></a>,s: <a href="../objects/OData.html">ODataStructuredType<T></a>) => void)</code>
+<code>query(f: (q: <a href="../miscellaneous/variables.html#OData">ODataQueryOptionsHandler<T></a>, s: <a href="../miscellaneous/variables.html#OData">ODataStructuredType<T></a>) => void)</code>
                 </td>
             </tr>
 
@@ -4222,7 +4319,7 @@
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:443</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:443</a></code>
 </div>
                         </td>
                     </tr>
@@ -4292,7 +4389,7 @@ Create an object handler for mutate the query options of the resource</p>
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>resolveKey(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, schema?: <a href="../objects/OData.html" target="_self">ODataStructuredType&lt;T&gt;</a>)</code>
+                    <code>resolveKey&lt;T&gt;(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, schema?: <a href="../miscellaneous/variables.html#OData" target="_self">ODataStructuredType&lt;T&gt;</a>)</code>
                 </td>
             </tr>
 
@@ -4305,7 +4402,7 @@ Create an object handler for mutate the query options of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:495</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:495</a></code>
 </div>
                         </td>
                     </tr>
@@ -4385,7 +4482,7 @@ Create an object handler for mutate the query options of the resource</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>segment(f: (q: <a href="../objects/OData.html">ODataPathSegmentsHandler<T></a>,s: <a href="../objects/OData.html">ODataStructuredType<T></a>) => void)</code>
+<code>segment(f: (q: <a href="../miscellaneous/variables.html#OData">ODataPathSegmentsHandler<T></a>, s: <a href="../miscellaneous/variables.html#OData">ODataStructuredType<T></a>) => void)</code>
                 </td>
             </tr>
 
@@ -4398,7 +4495,7 @@ Create an object handler for mutate the query options of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:429</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:429</a></code>
 </div>
                         </td>
                     </tr>
@@ -4480,7 +4577,7 @@ Create an object handler for mutate the path segments of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:382</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:382</a></code>
 </div>
                         </td>
                     </tr>
@@ -4565,7 +4662,7 @@ Create an object handler for mutate the path segments of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:95</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:95</a></code>
 </div>
                         </td>
                     </tr>
@@ -4608,7 +4705,7 @@ Create an object handler for mutate the path segments of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:402</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:402</a></code>
 </div>
                         </td>
                     </tr>
@@ -4638,7 +4735,7 @@ Create an object handler for mutate the path segments of the resource</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>toString(undefined: <a href="../undefineds/now.html" target="_self">unknown</a>)</code>
+<code>toString(: ParserOptions & literal type)</code>
                 </td>
             </tr>
 
@@ -4651,7 +4748,7 @@ Create an object handler for mutate the path segments of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:315</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:315</a></code>
 </div>
                         </td>
                     </tr>
@@ -4675,7 +4772,7 @@ Create an object handler for mutate the path segments of the resource</p>
                                     <tbody>
                                         <tr>
                                             <td>
-                                                            <code><a href="../miscellaneous/functions.html#now" target="_self" >unknown</a></code>
+                                                        <code>ParserOptions &amp; literal type</code>
                                             </td>
 
                                             <td>
@@ -4730,7 +4827,7 @@ Create an object handler for mutate the path segments of the resource</p>
                     </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in         <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:81</a></code>
+                                <div class="io-line">        <code><a href="../classes/ODataResource.html#source" target="_self" >ODataResource:81</a></code>
 </div>
                         </td>
                     </tr>
@@ -4752,6 +4849,7 @@ Create an object handler for mutate the path segments of the resource</p>
         </tbody>
     </table>
 </section>
+
 
 
 
@@ -5119,6 +5217,24 @@ export class ODataPropertyResource&lt;T&gt; extends ODataResource&lt;T&gt; {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -5134,7 +5250,6 @@ export class ODataPropertyResource&lt;T&gt; extends ODataResource&lt;T&gt; {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

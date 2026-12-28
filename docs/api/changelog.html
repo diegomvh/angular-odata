@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -102,6 +109,35 @@
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2>[Unreleased]</h2>
+<h3>Added</h3>
+<ul>
+<li><code>ODataModel.revision()</code> and <code>ODataCollection.revision()</code> to detect changes in the data of the
+same instance, including pooled models refreshed from the server</li>
+<li>Models and collections are reactive: reading them in a template, <code>computed</code> or <code>effect</code> updates
+it when they change, also in <code>OnPush</code> and zoneless applications</li>
+<li><code>odataResource()</code> to fetch resources that depend on signals, with the value, annotations, loading
+state and errors as signals</li>
+<li><code>ODataModel.loading()</code> and <code>ODataCollection.loading()</code></li>
+<li><code>isEqualTo()</code> in the annotations; <code>update()</code> returns whether an annotation changed</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Breaking:</strong> <code>ODataModel.clone()</code> and <code>ODataCollection.clone()</code> are shallow by default and
+share nested models and collections; pass <code>{ deep: true }</code> to clone the whole tree</li>
+<li><strong>Breaking:</strong> Angular 21 or later is required</li>
+<li>The library is built with Angular 22 and <code>@angular/build:library</code> instead of <code>ng-packagr</code>; the
+package declares <code>&quot;type&quot;: &quot;module&quot;</code></li>
+<li><strong>Breaking:</strong> <code>loading</code> is now a method of the models. Models created from the metadata rename a
+field with that name to <code>loading_</code>; a field declared in a model class hides the method</li>
+<li>Clones are clean: every attribute and entry is unchanged and holds the current value</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Deep clones no longer take nested entities from the model pool nor reparent them away from
+the original</li>
+<li>The client id is no longer taken as a dynamic property when assigning to open types</li>
+</ul>
 <h2>[0.143.0] - 2026-02-20</h2>
 <h3>Added</h3>
 <ul>
@@ -216,6 +252,24 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -231,7 +285,6 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
        <script src="./js/libs/lit-html.js"></script>
 
        <script src="./js/menu-wc.js" defer></script>
-       <script nomodule src="./js/menu-wc_es5.js" defer></script>
 
        <script src="./js/libs/bootstrap-native.js"></script>
 

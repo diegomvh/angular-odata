@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -126,24 +133,12 @@ follows a <strong>fetch policy</strong>.</p>
 <h2>Caches</h2>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Class</th>
-<th>Storage</th>
-</tr>
+<tr><th>Class</th><th>Storage</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>ODataInMemoryCache</code></td>
-<td>A <code>Map</code> in memory. Lost when the page reloads.</td>
-</tr>
-<tr>
-<td><code>ODataInStorageCache</code></td>
-<td><code>sessionStorage</code> (default) or <code>localStorage</code>. Requires a <code>prefix</code>.</td>
-</tr>
-<tr>
-<td><code>ODataIndexedDBCache</code></td>
-<td>An IndexedDB database.</td>
-</tr>
+<tr><td><code>ODataInMemoryCache</code></td><td>A <code>Map</code> in memory. Lost when the page reloads.</td></tr>
+<tr><td><code>ODataInStorageCache</code></td><td><code>sessionStorage</code> (default) or <code>localStorage</code>. Requires a <code>prefix</code>.</td></tr>
+<tr><td><code>ODataIndexedDBCache</code></td><td>An IndexedDB database.</td></tr>
 </tbody>
 </table>
 <p>All caches take a finite, non-negative <code>maxAge</code> in seconds. The default is 60.
@@ -192,32 +187,14 @@ to <code>onError</code> when supplied.</p>
 <h2>Fetch policies</h2>
 <table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Policy</th>
-<th>Behavior</th>
-</tr>
+<tr><th>Policy</th><th>Behavior</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>network-only</code></td>
-<td>Always request the server and store the response. This is the default.</td>
-</tr>
-<tr>
-<td><code>cache-first</code></td>
-<td>Return the cached response when there is one; otherwise request the server.</td>
-</tr>
-<tr>
-<td><code>cache-and-network</code></td>
-<td>Return the cached response, then request the server and emit its response too.</td>
-</tr>
-<tr>
-<td><code>cache-only</code></td>
-<td>Return the cached response; fail when there is none.</td>
-</tr>
-<tr>
-<td><code>no-cache</code></td>
-<td>Always request the server and do not store the response.</td>
-</tr>
+<tr><td><code>network-only</code></td><td>Always request the server and store the response. This is the default.</td></tr>
+<tr><td><code>cache-first</code></td><td>Return the cached response when there is one; otherwise request the server.</td></tr>
+<tr><td><code>cache-and-network</code></td><td>Return the cached response, then request the server and emit its response too.</td></tr>
+<tr><td><code>cache-only</code></td><td>Return the cached response; fail when there is none.</td></tr>
+<tr><td><code>no-cache</code></td><td>Always request the server and do not store the response.</td></tr>
 </tbody>
 </table>
 <p>Set the policy for an API in <code>options.fetchPolicy</code>, or for one request. This sequence, from
@@ -361,6 +338,24 @@ invalidation; other custom scope conventions use scoped invalidation.</p>
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -376,7 +371,6 @@ invalidation; other custom scope conventions use scoped invalidation.</p>
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 

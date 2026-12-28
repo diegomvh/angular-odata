@@ -84,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -131,40 +138,16 @@ signatures; static metadata retains the definitions and their facets.</p>
 <h2><code>apigen</code></h2>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate angular-odata:apigen --name=TripPin --metadata=&#39;https://services.odata.org/V4/TripPinServiceRW/$metadata&#39;</code></pre></div><table class="table table-bordered compodoc-table">
 <thead>
-<tr>
-<th>Option</th>
-<th>Description</th>
-</tr>
+<tr><th>Option</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>name</code></td>
-<td>Name of the generated API. Also used for the folder and the file names. Required.</td>
-</tr>
-<tr>
-<td><code>metadata</code></td>
-<td>URL of the <code>$metadata</code> document. Required. The service root URL is derived from it.</td>
-</tr>
-<tr>
-<td><code>path</code></td>
-<td>Folder in which to create the API. Defaults to the source folder of the project.</td>
-</tr>
-<tr>
-<td><code>project</code></td>
-<td>Angular project. Defaults to the current project.</td>
-</tr>
-<tr>
-<td><code>models</code></td>
-<td>Generate model and collection classes. Default: <code>true</code>.</td>
-</tr>
-<tr>
-<td><code>staticMetadata</code></td>
-<td>Save the metadata to <code>metadata.json</code> and build the configuration from it, instead of fetching <code>$metadata</code> at startup. Default: <code>true</code>.</td>
-</tr>
-<tr>
-<td><code>nullableByDefault</code></td>
-<td>Treat omitted <code>Nullable</code> attributes on single-valued properties as nullable. Default: <code>false</code> to preserve existing generated types.</td>
-</tr>
+<tr><td><code>name</code></td><td>Name of the generated API. Also used for the folder and the file names. Required.</td></tr>
+<tr><td><code>metadata</code></td><td>URL of the <code>$metadata</code> document. Required. The service root URL is derived from it.</td></tr>
+<tr><td><code>path</code></td><td>Folder in which to create the API. Defaults to the source folder of the project.</td></tr>
+<tr><td><code>project</code></td><td>Angular project. Defaults to the current project.</td></tr>
+<tr><td><code>models</code></td><td>Generate model and collection classes. Default: <code>true</code>.</td></tr>
+<tr><td><code>staticMetadata</code></td><td>Save the metadata to <code>metadata.json</code> and build the configuration from it, instead of fetching <code>$metadata</code> at startup. Default: <code>true</code>.</td></tr>
+<tr><td><code>nullableByDefault</code></td><td>Treat omitted <code>Nullable</code> on single-valued properties as nullable and honor callable parameter nullability. Default: <code>false</code> for compatibility.</td></tr>
 </tbody>
 </table>
 <p>OData CSDL 4.0 defaults omitted <code>Nullable</code> to <code>true</code> for single-valued structural and navigation
@@ -178,10 +161,23 @@ label: string;
 // With nullableByDefault: true
 label?: string | null;</code></pre></div><p>The option does not change collection types: collection nullability concerns elements, and
 omitting the facet does not make the collection itself nullable. Nullable collection-element typing
-is not changed here. Callable parameter and return types are also unchanged. See <a href="https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Attribute_Nullable">OData CSDL 4.0
+is not changed here. Callable return types are also unchanged. See <a href="https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Attribute_Nullable">OData CSDL 4.0
 §6.2.1 and §7.1.3</a>
 and <a href="https://github.com/diegomvh/angular-odata/pull/107">PR #107</a>, which added handling for
 explicit <code>Nullable=&quot;true&quot;</code>.</p>
+<p>For callable input parameters, the default legacy mode ignores nullability facets, including
+explicit <code>Nullable=&quot;true&quot;</code>. With <code>nullableByDefault: true</code>, omitted or explicitly true facets
+add <code>| null</code> to single values or to collection elements; explicit <code>Nullable=&quot;false&quot;</code> remains
+non-nullable. Collections themselves are never nullable. A parameter&#39;s <code>OptionalParameter</code>
+annotation and overload presence continue to determine whether it can be omitted, independently
+of whether it accepts <code>null</code>.
+When overloads of one operation and binding declare different parameter types or facets, the
+opt-in mode also generates one signature per overload instead of merging the first declaration of
+each parameter. Leaving the option disabled preserves legacy callable parameter types. Enabling it and regenerating
+may widen input signatures, which can affect type assignments and overrides. See
+<a href="https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html#_Toc453752594">OData CSDL 4.0 §12.4.3</a>.
+Runtime serialization enforces callable nullability independently of this generation option;
+see <a href="resources.html#functions-and-actions">Functions and actions</a>.</p>
 <p>The schematic creates a folder named after the API. For TripPin, the demo application has:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-none">trip-pin/
   index.ts                 # Barrel: import everything from &#39;./trip-pin&#39;
@@ -243,6 +239,24 @@ one, the schematic prints a warning and does not keep them.</p>
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -258,7 +272,6 @@ one, the schematic prints a warning and does not keep them.</p>
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 
