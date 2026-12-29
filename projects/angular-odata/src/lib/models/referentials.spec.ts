@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { computed, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 
@@ -156,6 +156,129 @@ describe('Referential constraints in models', () => {
     const model = order({ Id: 1, CustomerId: 1, Customer: { Name: 'Acme' } as Customer });
     expect(model.CustomerId).toEqual(1);
     expect(model.isModified()).toBe(false);
+  });
+
+  describe('identity of the entity', () => {
+    const LOADED = { Id: 1, CustomerId: 1, Customer: ACME };
+    const refetch = async (model: OrderModel, data: Partial<Order>) => {
+      const promise = firstValueFrom(model.fetch());
+      http.expectOne((r) => r.url.startsWith(`${ROOT}Orders(1)`)).flush(data);
+      await promise;
+    };
+    const values = (model: any) => ({ Id: model.Id, Name: model.Name });
+
+    it.each([
+      ['the foreign key first', { Id: 1, CustomerId: 2, Customer: BOLT }],
+      ['the entity first', { Id: 1, Customer: BOLT, CustomerId: 2 }],
+    ])('should not turn an entity into another one when fetching %s', async (_, data) => {
+      const model = order(LOADED);
+      const other = order({ ...LOADED, Id: 7 });
+      const acme = model.get('Customer');
+      const bolt = customer(BOLT);
+      expect(other.get('Customer')).toBe(acme);
+      await refetch(model, data);
+      expect(model.get('Customer')).toBe(bolt);
+      expect(model.CustomerId).toEqual(2);
+      expect(values(acme)).toEqual(ACME);
+      expect(other.CustomerId).toEqual(1);
+      expect(other.get('Customer')).toBe(acme);
+      unchanged(model);
+      unchanged(other);
+    });
+
+    it('should not hold an outdated entity when only the foreign key is fetched', async () => {
+      const model = order(LOADED);
+      const acme = model.get('Customer');
+      await refetch(model, { Id: 1, CustomerId: 2 });
+      expect(values(model.get('Customer'))).toEqual({ Id: 2, Name: undefined });
+      expect(values(acme)).toEqual(ACME);
+      unchanged(model);
+      await refetch(model, { Id: 1, CustomerId: null });
+      expect(model.get('Customer')).toBeNull();
+      unchanged(model);
+      await refetch(model, { Id: 1, CustomerId: 1 });
+      expect(model.get('Customer')).toBeUndefined();
+      unchanged(model);
+    });
+
+    it('should replace the entity with a local change of the data', () => {
+      const model = order(LOADED);
+      const acme = model.get('Customer');
+      model.assign({ Customer: BOLT });
+      expect(model.CustomerId).toEqual(2);
+      expect(values(model.get('Customer'))).toEqual(BOLT);
+      expect(model.isModified()).toBe(true);
+      model.reset();
+      expect(model.CustomerId).toEqual(1);
+      expect(model.get('Customer')).toBe(acme);
+      expect(values(acme)).toEqual(ACME);
+    });
+
+    it('should follow a local change of the foreign key', () => {
+      const model = order(LOADED);
+      const acme = model.get('Customer');
+      const bolt = customer(BOLT);
+      model.CustomerId = 2;
+      expect(model.get('Customer')).toBe(bolt);
+      model.CustomerId = 3;
+      expect(values(model.get('Customer'))).toEqual({ Id: 3, Name: undefined });
+      model.CustomerId = null;
+      expect(model.get('Customer')).toBeNull();
+      model.CustomerId = 2;
+      expect(model.get('Customer')).toBe(bolt);
+      expect(model.isModified()).toBe(true);
+      model.reset();
+      expect(model.get('Customer')).toBe(acme);
+      expect(model.isModified({ include_navigation: true })).toBe(false);
+      expect([values(acme), values(bolt)]).toEqual([ACME, BOLT]);
+    });
+
+    it('should reset the reference by path', () => {
+      for (const path of ['Customer', 'CustomerId']) {
+        const model = order(LOADED);
+        const acme = model.get('Customer');
+        model.set('Customer', customer(BOLT));
+        model.reset({ path });
+        expect(model.CustomerId).toEqual(1);
+        expect(model.get('Customer')).toBe(acme);
+        expect(values(acme)).toEqual(ACME);
+        expect(model.isModified({ include_navigation: true })).toBe(false);
+      }
+    });
+
+    it('should keep the instance of a new entity that gets its key', () => {
+      const model = order({ Id: 1 });
+      const created = customer({ Name: 'New' } as Customer);
+      model.set('Customer', created);
+      created.assign({ Id: 9, Name: 'New' }, { reset: true });
+      expect(model.get('Customer')).toBe(created);
+      expect(model.CustomerId).toEqual(9);
+      model.assign({ Id: 1, CustomerId: 9, Customer: { Id: 9, Name: 'New' } }, { reset: true });
+      expect(model.get('Customer')).toBe(created);
+    });
+
+    it('should keep an entity that the server sent as null', () => {
+      const model = order({ Id: 1, Customer: null });
+      expect(model.get('Customer')).toBeNull();
+      expect(model.get('Customer')).toBeNull();
+      unchanged(model);
+    });
+
+    it('should be stable in a computed', () => {
+      const model = order(LOADED);
+      let runs = 0;
+      const name = computed(() => {
+        runs++;
+        return [model.CustomerId, model.get('Customer')?.Name];
+      });
+      expect(name()).toEqual([1, 'Acme']);
+      customer(BOLT);
+      model.CustomerId = 2;
+      expect(name()).toEqual([2, 'Bolt']);
+      const settled = (name(), runs);
+      name();
+      expect(runs).toEqual(settled);
+    });
   });
 
   it('should keep local changes of the foreign key as changes', () => {

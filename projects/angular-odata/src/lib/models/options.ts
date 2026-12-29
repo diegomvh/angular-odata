@@ -1508,6 +1508,15 @@ export class ODataModelOptions<T> {
         changes = [name];
         reverted = true;
       }
+      // A reference goes back with its foreign key
+      if (attribute?.navigation) {
+        this.foreignKey(attribute.field).forEach((field) => {
+          if (self._attributes.get(field.name)?.reset({ silent })) {
+            changes.push(field.name);
+            reverted = true;
+          }
+        });
+      }
     } else {
       // reset all
       changes = [...self._attributes.keys()];
@@ -1658,7 +1667,7 @@ export class ODataModelOptions<T> {
       }
       // After the synchronization, so the caller does not depend on an outdated version
       self._track();
-      return value;
+      return attr.get();
     }
     self._track();
     if (typeof field === 'string' && !field.startsWith('_') && !field.endsWith('$')) {
@@ -1667,22 +1676,73 @@ export class ODataModelOptions<T> {
     return undefined;
   }
 
-  /** Keep a nested model in line with the referential constraints of the model that holds it. */
+  /**
+   * Keep a nested model in line with the referential constraints of the model that holds it.
+   * The nested model can be shared: when the foreign key is the key of another entity, the
+   * model is replaced and never changed into the other one.
+   */
   private _syncReference<F>(self: ODataModel<T>, attr: ODataModelAttribute<any>, value: any) {
     const referenced = this.resolveReferenced(self, attr, {
       resolve: false,
     });
-    if (value !== null && referenced !== null && referenced !== undefined) {
+    if (referenced === undefined) return;
+    // The change of the reference is as local as the change of the foreign key
+    const local = this.foreignKey(attr.field).some((f) =>
+      self._attributes.get(f.name)?.isModified(),
+    );
+    if (referenced === null) {
+      if (value !== null) attr.set(null, !local);
+      return;
+    }
+    // Without foreign key there is nothing to keep in line
+    if (Object.values(referenced).some((v) => v === undefined || v === null)) return;
+    if (value === null && !local) {
+      // Known by the server, but not loaded
+      attr.set(undefined, true);
+    } else if (value === null || this._isAnother(value, referenced)) {
+      attr.set(
+        attr.field.modelFactory<F>({ parent: self, value: referenced, reset: true }),
+        !local,
+      );
+    } else {
       (value as ODataModel<F>).assign(referenced as Partial<F>, {
         silent: true,
       });
-    } else if (value !== null && referenced === null) {
-      // New value is null
-      (attr as ODataModelAttribute<F>).set(null);
-    } else if (value === null && referenced !== null && referenced !== undefined) {
-      // New value is undefined
-      (attr as ODataModelAttribute<F>).set(undefined);
     }
+  }
+
+  /** The fields that hold the key of the entity referenced by a navigation property. */
+  foreignKey(field: ODataModelField<any>): ODataModelField<any>[] {
+    const fields = this.fields({ include_navigation: false, include_parents: true });
+    return field.referentials
+      .map((ref) => fields.find((f) => f.field === ref.property))
+      .filter((f) => f !== undefined);
+  }
+
+  /**
+   * Whether the data belongs to an entity other than the model: both have a key and it differs.
+   * @param model The model
+   * @param data The data to compare with
+   * @param reset If true, the data has the names of the server
+   */
+  private _isAnother(
+    model: ODataModel<any>,
+    data: { [name: string]: any },
+    { reset = false }: { reset?: boolean } = {},
+  ): boolean {
+    const meta = model._meta;
+    if (!meta.isEntityType()) return false;
+    if (reset) {
+      data = Object.fromEntries(
+        Object.entries(data).map(([name, value]) => [
+          meta.findField(name, { reset })?.name ?? name,
+          value,
+        ]),
+      );
+    }
+    const key = meta.resolveKey(model);
+    const other = meta.resolveKey(data);
+    return key !== undefined && other !== undefined && !Types.isEqual(key, other);
   }
 
   @Untracked()
@@ -1772,6 +1832,16 @@ export class ODataModelOptions<T> {
         if (ODataModelOptions.isModel(value)) {
           // New value is model
           modified = attr.set(value as ODataModel<F>, reset, reparent);
+        } else if (
+          Types.isPlainObject(value) &&
+          this._isAnother(currentModel, value as { [name: string]: any }, { reset })
+        ) {
+          // The data of another entity: the current one can be in use somewhere else
+          modified = attr.set(
+            modelField.modelFactory<F>({ parent: self, value: value as Partial<F>, reset }),
+            reset,
+            reparent,
+          );
         } else if (Types.isPlainObject(value)) {
           currentModel._annotations = modelField.annotationsFactory(
             self.annots(),

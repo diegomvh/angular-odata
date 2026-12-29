@@ -51,6 +51,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   again, and `fetch()` forgets the removals of models that the server no longer returns
 - The foreign key of an entity set with `setReference()`, fetched or expanded is no longer a pending
   change, it is cleared when the reference is unset, and it is kept when the entity has no key
+- An entity held by a navigation property is replaced, instead of overwritten, when the data or the
+  foreign key belong to another entity. A reference kept by the application (`const c =
+  order.Customer`) still is the same customer after the order changes to another one
 - Reading a `null` navigation property without referential constraints no longer modifies the model
 
 ## [0.143.0] - 2026-02-20
