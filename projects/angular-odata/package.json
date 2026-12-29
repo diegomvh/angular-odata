@@ -1,6 +1,6 @@
 {
   "name": "angular-odata",
-  "version": "0.171.0-beta.0",
+  "version": "0.171.0-beta.1",
   "license": "MIT",
   "exports": {
     ".": "./src/public-api.ts"
