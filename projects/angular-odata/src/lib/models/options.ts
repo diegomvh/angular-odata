@@ -1620,6 +1620,12 @@ export class ODataModelOptions<T> {
               reset,
               reparent,
               silent,
+              // A foreign key given with a null entity wins
+              referential: !(
+                value === null &&
+                field !== undefined &&
+                this.foreignKey(field).some((f) => (attrs as any)[reset ? f.field : f.name] != null)
+              ),
             })
           ) {
             changes.push(field?.name ?? key);
@@ -1774,7 +1780,7 @@ export class ODataModelOptions<T> {
       reparent?: boolean;
       silent?: boolean;
       type?: EdmType | string;
-      // With reset, take the foreign key from the entity
+      // If false, leave the foreign key of the entity as it is
       referential?: boolean;
     } = {},
   ): boolean {
@@ -1802,6 +1808,12 @@ export class ODataModelOptions<T> {
       if (value === null) {
         // New value is null
         modified = attr.set(value as null, reset, reparent);
+        // With reset the server gives the foreign key
+        if (referential && !reset) {
+          this.foreignKey(modelField)
+            .filter((f) => !f.isKey() && (self._attributes.get(f.name)?.get() ?? null) !== null)
+            .forEach((f) => this.set(self, f, null, { silent }));
+        }
       } else if (ODataModelOptions.isCollection(current)) {
         // Current is collection
         const currentCollection = current as ODataCollection<F, ODataModel<F>>;

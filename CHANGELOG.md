@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   order.Customer`) still is the same customer after the order changes to another one
 - Creating an entity from its foreign key, with `getAttribute()` or the generated `$Customer()`, is no
   longer a pending change
+- Setting a navigation property to `null` clears its foreign key, so the previous one is no longer
+  saved and a required one is reported by `isValid()`
 - Reading a `null` navigation property without referential constraints no longer modifies the model
 
 ## [0.143.0] - 2026-02-20

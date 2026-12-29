@@ -894,7 +894,10 @@ export class ODataModel<T> extends ODataReactive {
           model = field.collectionFactory({ parent: this });
         } else {
           const ref = field.navigation ? (this.referenced(field) as P) : undefined;
-          model = ref === null ? null : field.modelFactory({
+          model =
+            ref === null
+              ? null
+              : field.modelFactory({
                   parent: this,
                   value: ref,
                   // The key is known, not a change; without it the model is new and has defaults
@@ -948,14 +951,14 @@ export class ODataModel<T> extends ODataReactive {
       obs$ = reference.unset({ etag, ...options });
     }
     // The response has no content: hold the given value, already saved in the server
-    const { field, referentials } = this._meta.field<N>(name);
+    const modelField = this._meta.field<N>(name);
+    const field = modelField.field;
     // Without entity there is no foreign key, unless it is part of the key of this model
     const foreignKey = Object.fromEntries(
-      referentials
-        .filter(
-          ({ property }) => this._meta.findField(property, { reset: true })?.isKey() === false,
-        )
-        .map(({ property }) => [property, null]),
+      this._meta
+        .foreignKey(modelField)
+        .filter((f) => !f.isKey())
+        .map((f) => [f.field, null]),
     );
     return this._request(obs$, () =>
       model instanceof ODataCollection

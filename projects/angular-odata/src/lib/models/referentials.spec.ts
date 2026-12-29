@@ -19,6 +19,8 @@ interface Order {
   Id: number;
   CustomerId?: number | null;
   Customer?: Customer | null;
+  SellerId?: number;
+  Seller?: Customer | null;
 }
 type OrderModel = ODataModel<Order> & ModelInterface<Order>;
 
@@ -54,6 +56,27 @@ const CONFIG = {
               navigation: true,
               referentials: [{ property: 'CustomerId', referencedProperty: 'Id' }],
             },
+            SellerId: { name: 'SellerId', type: 'Edm.Int32', nullable: false },
+            Seller: {
+              name: 'Seller',
+              type: `${NAMESPACE}.Customer`,
+              navigation: true,
+              referentials: [{ property: 'SellerId', referencedProperty: 'Id' }],
+            },
+          },
+        },
+        {
+          name: 'Line',
+          keys: [{ name: 'OrderId' }, { name: 'Number' }],
+          fields: {
+            OrderId: { name: 'OrderId', type: 'Edm.Int32', nullable: false },
+            Number: { name: 'Number', type: 'Edm.Int32', nullable: false },
+            Order: {
+              name: 'Order',
+              type: `${NAMESPACE}.Order`,
+              navigation: true,
+              referentials: [{ property: 'OrderId', referencedProperty: 'Id' }],
+            },
           },
         },
       ],
@@ -62,6 +85,7 @@ const CONFIG = {
           name: 'Container',
           entitySets: [
             { name: 'Orders', entityType: `${NAMESPACE}.Order` },
+            { name: 'Lines', entityType: `${NAMESPACE}.Line` },
             { name: 'Customers', entityType: `${NAMESPACE}.Customer` },
           ],
         },
@@ -279,6 +303,59 @@ describe('Referential constraints in models', () => {
       name();
       expect(runs).toEqual(settled);
     });
+  });
+
+  it.each([
+    ['loaded', { Id: 1, CustomerId: 1, Customer: ACME }],
+    ['not loaded', { Id: 1, CustomerId: 1 }],
+  ])('should clear the foreign key when a %s entity is set to null', async (_, data) => {
+    const model = order(data);
+    const previous = model.get('Customer');
+    model.set('Customer', null);
+    expect(model.CustomerId).toBeNull();
+    expect(model.get('Customer')).toBeNull();
+    expect(model.isModified()).toBe(true);
+    model.reset();
+    expect(model.CustomerId).toEqual(1);
+    expect(model.get('Customer')).toBe(previous);
+
+    model.set('Customer', null);
+    const promise = firstValueFrom(model.save({ method: 'update', validate: false }));
+    const req = http.expectOne((r) => r.method === 'PUT');
+    expect(req.request.body.CustomerId).toBeNull();
+    req.flush(null, { status: 204, statusText: 'No Content' });
+    await promise;
+    expect(model.isModified()).toBe(false);
+  });
+
+  it('should be invalid without a required foreign key', () => {
+    const model = order({ Id: 1, CustomerId: 1, SellerId: 1, Seller: ACME });
+    expect(model.isValid({ method: 'update' })).toBe(true);
+    model.set('Seller', null);
+    expect(model.isValid({ method: 'update' })).toBe(false);
+    expect(model._errors).toEqual({ SellerId: ['required'] });
+  });
+
+  it('should keep the foreign key given together with a null entity', () => {
+    for (const data of [
+      { CustomerId: 2, Customer: null },
+      { Customer: null, CustomerId: 2 },
+    ]) {
+      const model = order({ Id: 1, CustomerId: 1, Customer: ACME });
+      model.assign(data);
+      expect(model.CustomerId).toEqual(2);
+      model.assign({ ...data, CustomerId: 1 }, { reset: true });
+      expect(model.CustomerId).toEqual(1);
+    }
+  });
+
+  it('should not clear a foreign key that is part of the key', () => {
+    const line = client
+      .entitySet<any>('Lines', `${NAMESPACE}.Line`)
+      .entity()
+      .asModel({ OrderId: 1, Number: 1, Order: { Id: 1 } }, { reset: true });
+    line.set('Order', null);
+    expect(line.get('OrderId')).toEqual(1);
   });
 
   it('should not be modified by creating the entity from the foreign key', () => {

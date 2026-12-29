@@ -100,6 +100,23 @@ Other useful methods:
 | `revision()`                                             | Revision of the data (see [Detecting changes](#detecting-changes)). |
 | `loading()`                                              | `true` while there are requests in progress.                        |
 
+### References and foreign keys
+
+When the metadata declares the foreign key of a navigation property (`ReferentialConstraint`),
+the model keeps both in line:
+
+```typescript
+order.Customer = acme; // order.CustomerId is the key of acme
+order.CustomerId = 2; // order.Customer is the customer 2
+order.Customer = null; // order.CustomerId is null
+```
+
+If the customer 2 was not loaded, `order.Customer` only has its key: call `fetch()` to get the
+rest. The entities are replaced, never changed into another one: a reference to the previous
+customer still is that customer.
+
+A foreign key that is part of the key of the model is not cleared.
+
 ### Resetting changes
 
 `reset()` goes back to the last data known from the server: what was loaded, fetched (also with
