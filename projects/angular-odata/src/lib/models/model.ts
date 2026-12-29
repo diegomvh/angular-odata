@@ -896,7 +896,8 @@ export class ODataModel<T> extends ODataReactive {
           const ref = field.navigation ? (this.referenced(field) as P) : undefined;
           model = ref === null ? null : field.modelFactory({ parent: this, value: ref });
         }
-        this._meta.set(this, field, model, { reset: true });
+        // The entity was made from the foreign key, which can be a local change
+        this._meta.set(this, field, model, { reset: true, referential: false });
       }
       return model;
     });
@@ -942,12 +943,20 @@ export class ODataModel<T> extends ODataReactive {
       obs$ = reference.unset({ etag, ...options });
     }
     // The response has no content: hold the given value, already saved in the server
-    const field = this._meta.field<N>(name).field;
+    const { field, referentials } = this._meta.field<N>(name);
+    // Without entity there is no foreign key, unless it is part of the key of this model
+    const foreignKey = Object.fromEntries(
+      referentials
+        .filter(
+          ({ property }) => this._meta.findField(property, { reset: true })?.isKey() === false,
+        )
+        .map(({ property }) => [property, null]),
+    );
     return this._request(obs$, () =>
       model instanceof ODataCollection
         ? // References are added to the ones that exist
           this.assign({ [field]: model.models() }, { reset: true, remove: false })
-        : this.assign({ [field]: model }, { reset: true }),
+        : this.assign({ [field]: model, ...(model === null && foreignKey) }, { reset: true }),
     );
   }
 

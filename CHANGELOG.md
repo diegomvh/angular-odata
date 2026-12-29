@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each other
 - Models removed locally that come back with `fetch()` or `assign()` are linked to the collection
   again, and `fetch()` forgets the removals of models that the server no longer returns
+- The foreign key of an entity set with `setReference()`, fetched or expanded is no longer a pending
+  change, it is cleared when the reference is unset, and it is kept when the entity has no key
 - Reading a `null` navigation property without referential constraints no longer modifies the model
 
 ## [0.143.0] - 2026-02-20

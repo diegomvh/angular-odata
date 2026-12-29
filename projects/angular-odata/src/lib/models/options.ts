@@ -1705,6 +1705,7 @@ export class ODataModelOptions<T> {
       reparent,
       silent,
       type,
+      referential = true,
     }: {
       add?: boolean;
       merge?: boolean;
@@ -1713,6 +1714,8 @@ export class ODataModelOptions<T> {
       reparent?: boolean;
       silent?: boolean;
       type?: EdmType | string;
+      // With reset, take the foreign key from the entity
+      referential?: boolean;
     } = {},
   ): boolean {
     let modelField = field instanceof ODataModelField ? field : this.findField<F>(field);
@@ -1815,7 +1818,14 @@ export class ODataModelOptions<T> {
         const ref = meta?.resolveReferential(attr.get(), attr, {
           resolve: false,
         });
-        if (ref !== null && ref !== undefined) {
+        if (ref !== null && ref !== undefined && reset) {
+          // The foreign key comes with the entity: it is not a local change.
+          // Without the key of the entity there is nothing to say about the foreign key.
+          if (referential)
+            Object.entries(ref)
+              .filter(([, key]) => key !== undefined)
+              .forEach(([name, key]) => this.set(self, name, key, { reset, silent }));
+        } else if (ref !== null && ref !== undefined) {
           Object.assign(self, ref);
         }
       }
