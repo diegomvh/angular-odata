@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { computed, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 
@@ -809,6 +809,74 @@ describe('ODataCollection', () => {
         }),
       );
       expect(collection.models()).toContain(model);
+    });
+
+    describe('fetch after a local removal', () => {
+      const removed = async () => {
+        const collection = loaded();
+        const russell = collection.get(0)!;
+        await firstValueFrom(collection.remove(russell, { server: false }));
+        return { collection, russell };
+      };
+      const fetch = async (
+        collection: PeopleCollection,
+        value: Partial<Person>[],
+        options: Parameters<PeopleCollection['fetch']>[0] = {},
+      ) => {
+        const promise = firstValueFrom(collection.fetch(options));
+        TestBed.inject(HttpTestingController)
+          .expectOne(`${TRIPPIN_SERVICE_ROOT}People`)
+          .flush({ value });
+        await promise;
+      };
+
+      it.each([undefined, false])(
+        'should bring the model back linked (remove: %s)',
+        async (remove) => {
+          const { collection, russell } = await removed();
+          const events = record(collection);
+          await fetch(collection, PEOPLE, { remove });
+          expect(collection.length).toEqual(3);
+          expect(collection.models()).toContain(russell);
+          expect(collection.isModified()).toBe(false);
+          expect(own(events, ODataModelEventType.Reset)?.options.added).toEqual([russell]);
+
+          events.length = 0;
+          const revision = collection.revision();
+          const modified = computed(() => collection.isModified());
+          expect(modified()).toBe(false);
+          russell.FirstName = 'Rusty';
+          expect(events.filter((e) => e.type === ODataModelEventType.Change).length).toEqual(1);
+          expect(collection.revision()).toBeGreaterThan(revision);
+          expect(modified()).toBe(true);
+        },
+      );
+
+      it('should forget the removal when the server no longer has the model', async () => {
+        const { collection } = await removed();
+        await fetch(collection, PEOPLE.slice(1));
+        expect(collection.isModified()).toBe(false);
+        collection.reset();
+        expect(userNames(collection)).toEqual(['scottketchum', 'ronaldmundy']);
+      });
+
+      it('should keep the removal when fetching other models or without adding', async () => {
+        const { collection } = await removed();
+        await fetch(collection, [{ UserName: 'new' }], { remove: false });
+        expect(collection.isModified()).toBe(true);
+        await fetch(collection, PEOPLE, { add: false });
+        expect(userNames(collection)).toEqual(['scottketchum', 'ronaldmundy']);
+        expect(collection.isModified()).toBe(true);
+      });
+
+      it('should undo the removal when the model is assigned again', async () => {
+        const { collection, russell } = await removed();
+        collection.assign([russell, ...collection.models()]);
+        expect(userNames(collection)).toEqual(['russellwhyte', 'scottketchum', 'ronaldmundy']);
+        expect(collection.isModified()).toBe(false);
+        collection.assign(PEOPLE.slice(1));
+        expect(collection.isModified()).toBe(true);
+      });
     });
 
     // On an entity set, removed entries must be destroyed (relModel), not unreferenced.

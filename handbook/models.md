@@ -119,6 +119,11 @@ application made in them.
 In a collection, `reset()` discards the added models, restores the removed ones in their original
 position and resets the changed ones. It accepts `include_navigation` too.
 
+`fetch()` replaces the content of the collection with the answer of the server, so it discards the
+pending additions and removals: a model removed with `server: false` comes back if the server still
+returns it. Save the collection first, or pass `remove: false` to keep the models that are not in
+the answer.
+
 ### Cloning
 
 `clone()` returns a new model outside the model pool. Every attribute of the copy is unchanged

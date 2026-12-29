@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `reset({ path })` works when the path is a nested model or collection
 - `isModified({ include_navigation: true })` no longer overflows the stack with models that reference
   each other
+- Models removed locally that come back with `fetch()` or `assign()` are linked to the collection
+  again, and `fetch()` forgets the removals of models that the server no longer returns
 - Reading a `null` navigation property without referential constraints no longer modifies the model
 
 ## [0.143.0] - 2026-02-20

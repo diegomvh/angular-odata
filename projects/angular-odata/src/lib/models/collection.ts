@@ -1039,6 +1039,8 @@ export class ODataCollection<T, M extends ODataModel<T>>
     const toAdd: M[] = [];
     const toMerge: M[] = [];
     const toRemove: M[] = [];
+    // Removed models that are in the objects but can't be added
+    const stillRemoved: ODataModelEntry<T, M>[] = [];
     objects.forEach((obj, index) => {
       const isModel = ODataModelOptions.isModel(obj);
       const model = isModel
@@ -1050,7 +1052,22 @@ export class ODataCollection<T, M extends ODataModel<T>>
       // Try find entry
       const entry = this._findEntry(model);
 
-      if (merge && entry !== undefined) {
+      if (entry?.state === ODataModelState.Deleted) {
+        if (!add) {
+          stillRemoved.push(entry);
+          return;
+        }
+        // Undo the removal: a new entry linked to the same model, which is not a local addition
+        if (merge && entry.model !== model) {
+          entry.model.assign(
+            model.toEntity({ client_id: true, ...INCLUDE_DEEP }) as { [name: string]: any },
+            { add, merge, remove, reset, silent },
+          );
+        }
+        this._addModel(entry.model, { silent, reset: true, reparent, position });
+        toAdd.push(entry.model);
+        models.push(entry.model);
+      } else if (merge && entry !== undefined) {
         if (entry.model !== model || !isModel) {
           const entity =
             entry.model !== model
@@ -1079,7 +1096,13 @@ export class ODataCollection<T, M extends ODataModel<T>>
     if (remove) {
       [...this._entries].forEach((entry) => {
         const model = entry.model;
-        if (!models.includes(model)) {
+        if (entry.state === ODataModelState.Deleted) {
+          // The objects replace the original data: there is nothing left to remove or restore
+          if (reset && !stillRemoved.includes(entry)) {
+            this._entries.splice(this._entries.indexOf(entry), 1);
+            this._touch();
+          }
+        } else if (!models.includes(model)) {
           this._removeModel(model, { silent, reset });
           toRemove.push(model);
         }
