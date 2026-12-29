@@ -360,11 +360,25 @@ export class ODataCollection<T, M extends ODataModel<T>>
     return this.toEntities(INCLUDE_DEEP);
   }
 
-  isModified({ include_navigation }: { include_navigation?: boolean } = {}) {
+  /**
+   * Whether the collection has local changes: models added, removed or changed.
+   * @param include_navigation Check in the navigation properties of the models
+   * @param visited Used internally to stop at cycles
+   * @returns true if the collection has changed, false otherwise
+   */
+  isModified({
+    include_navigation = false,
+    visited = new Set(),
+  }: {
+    include_navigation?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}): boolean {
+    if (visited.has(this)) return false;
+    visited.add(this);
     this._track();
     return (
       this._entries.some((e) => e.state !== ODataModelState.Unchanged) ||
-      this.models().some((m) => m.isModified({ include_navigation }))
+      this.models().some((m) => m.isModified({ include_navigation, visited }))
     );
   }
 
@@ -796,6 +810,10 @@ export class ODataCollection<T, M extends ODataModel<T>>
     this._entries.splice(index, 1);
     if (!(reset || entry.state === ODataModelState.Added)) {
       // Move to end of array and mark as removed
+      // Added entries do not count: reset() discards them before restoring this one
+      entry.position = this._entries
+        .slice(0, index)
+        .filter((e) => e.state === ODataModelState.Unchanged).length;
       entry.state = ODataModelState.Deleted;
       this._entries.push(entry);
     }
@@ -895,8 +913,33 @@ export class ODataCollection<T, M extends ODataModel<T>>
     return value !== undefined;
   }
 
+  /**
+   * Discard the local changes: added models are removed, removed models go back to their place
+   * (or to the one given by the sort of the collection) and changed models are reset.
+   * @param path Reset only the model, or the value of a model, in the path
+   * @param silent If true, do not trigger events
+   * @param include_navigation If true, reset the entities of the navigation properties too
+   * @param visited Used internally to stop at cycles
+   */
   @Untracked()
-  reset({ path, silent = false }: { path?: string | string[]; silent?: boolean } = {}) {
+  reset({
+    path,
+    silent = false,
+    include_navigation = false,
+    visited = new Set(),
+  }: {
+    path?: string | string[];
+    silent?: boolean;
+    include_navigation?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}) {
+    if (visited.has(this)) return;
+    visited.add(this);
+    // An empty path is the collection itself
+    if (path?.length === 0) path = undefined;
+    // The changes in navigation properties are found while resetting: see the revision below
+    const canChange = (e: ODataModelEntry<T, M>) =>
+      e.state === ODataModelState.Unchanged && (include_navigation || e.model.isModified());
     let toAdd: ODataModelEntry<T, M>[] = [];
     let toChange: ODataModelEntry<T, M>[] = [];
     let toRemove: ODataModelEntry<T, M>[] = [];
@@ -909,7 +952,7 @@ export class ODataCollection<T, M extends ODataModel<T>>
         const model = this.models()[index];
         if (ODataModelOptions.isModel(model)) {
           const entry = this._findEntry(model) as ODataModelEntry<T, M>;
-          if (entry.state === ODataModelState.Unchanged && entry.model.isModified()) {
+          if (canChange(entry)) {
             toChange = [entry];
           }
           path = pathArray.slice(1);
@@ -918,22 +961,31 @@ export class ODataCollection<T, M extends ODataModel<T>>
     } else {
       // Reset all
       toAdd = this._entries.filter((e) => e.state === ODataModelState.Deleted);
-      toChange = this._entries.filter(
-        (e) => e.state === ODataModelState.Unchanged && e.model.isModified(),
-      );
+      toChange = this._entries.filter(canChange);
       toRemove = this._entries.filter((e) => e.state === ODataModelState.Added);
     }
 
     toRemove.forEach((entry) => {
       this._removeModel(entry.model, { silent });
     });
-    toAdd.forEach((entry) => {
-      this._addModel(entry.model, { silent });
-    });
-    toChange.forEach((entry) => {
-      entry.model.reset({ path, silent });
-      entry.state = ODataModelState.Unchanged;
+    if (toAdd.length > 0) {
+      this._entries = this._entries.filter((e) => e.state !== ODataModelState.Deleted);
+      // Last removed first: each position was recorded without the models removed before it
+      [...toAdd].reverse().forEach(({ model, position }) => {
+        if (include_navigation || model.isModified())
+          model.reset({ silent, include_navigation, visited });
+        this._addModel(model, {
+          silent,
+          reset: true,
+          position: this._sortBy === null ? position : undefined,
+        });
+      });
+    }
+    toChange = toChange.filter((entry) => {
+      const revision = entry.model.revision();
+      entry.model.reset({ path, silent, include_navigation, visited });
       if (this._syncRevision(entry)) this._touch(true);
+      return entry.model.revision() !== revision;
     });
     if (!silent && (toAdd.length > 0 || toRemove.length > 0 || toChange.length > 0)) {
       this.events$.trigger(ODataModelEventType.Reset, {

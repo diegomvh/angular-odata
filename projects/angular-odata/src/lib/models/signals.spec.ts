@@ -108,6 +108,26 @@ describe('Signals in models', () => {
       expect([name(), modified()]).toEqual(['Russell', false]);
     });
 
+    it('should notice that a created model is saved and a removed one restored', () => {
+      const model = people
+        .entity()
+        .asModel({ ...RUSSELL, LastName: 'W', AddressInfo: [] }) as PersonModel;
+      const modified = computed(() => model.isModified());
+      expect(modified()).toBe(true);
+      model.save({ method: 'create' }).subscribe();
+      http
+        .expectOne((r) => r.method === 'POST')
+        .flush({ ...RUSSELL, LastName: 'W', AddressInfo: [] });
+      expect(modified()).toBe(false);
+
+      const col = collection();
+      const colModified = computed(() => col.isModified());
+      col.remove(col.first()!, { server: false }).subscribe();
+      expect(colModified()).toBe(true);
+      col.reset();
+      expect(colModified()).toBe(false);
+    });
+
     it('should notice silent and nested changes', () => {
       const model = loaded();
       const json = computed(() => JSON.stringify(model.toJson()));

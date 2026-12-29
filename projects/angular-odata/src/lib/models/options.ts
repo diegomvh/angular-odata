@@ -651,26 +651,65 @@ export class ODataModelAttribute<T> {
     return changed;
   }
 
-  isModified({ include_navigation = false }: { include_navigation?: boolean } = {}): boolean {
+  isModified({
+    include_navigation = false,
+    visited = new Set(),
+  }: {
+    include_navigation?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}): boolean {
     const current = this.get();
     return (
       this.state !== ODataModelState.Unchanged ||
       ((ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current)) &&
         (current as ODataModel<T> | ODataCollection<T, ODataModel<T>>).isModified({
           include_navigation,
+          visited,
         }))
     );
   }
 
-  reset() {
-    if (ODataModelOptions.isModel(this.change) || ODataModelOptions.isCollection(this.change))
-      this.unlink(this.change as ODataModel<T> | ODataCollection<T, ODataModel<T>>);
+  /**
+   * Go back to the original value. Complex values are part of the entity and discard their own
+   * changes too; the entities of a navigation property keep theirs by default.
+   * @param silent If true, the nested values do not trigger events
+   * @param include_navigation If true, reset the entities of a navigation property too
+   * @param include_value If true, reset the value of a navigation property, but not the
+   * navigation properties inside it
+   * @param visited Models and collections already reset, to stop at cycles
+   * @returns true if something was reverted
+   */
+  reset({
+    silent = false,
+    include_navigation = false,
+    include_value = include_navigation,
+    visited = new Set(),
+  }: {
+    silent?: boolean;
+    include_navigation?: boolean;
+    include_value?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}): boolean {
+    const current = this.get();
+    if (ODataModelOptions.isModel(current) || ODataModelOptions.isCollection(current))
+      this.unlink(current as ODataModel<T> | ODataCollection<T, ODataModel<T>>);
+    let reverted = false;
     if (this.state !== ODataModelState.Unchanged) {
       this.state = ODataModelState.Unchanged;
       this._model._touch();
+      reverted = true;
     }
-    if (ODataModelOptions.isModel(this.value) || ODataModelOptions.isCollection(this.value))
-      this.link(this.value as ODataModel<T> | ODataCollection<T, ODataModel<T>>);
+    if (ODataModelOptions.isModel(this.value) || ODataModelOptions.isCollection(this.value)) {
+      const value = this.value as ODataModel<T> | ODataCollection<T, ODataModel<T>>;
+      if (!this.navigation || include_value) {
+        const revision = value.revision();
+        value.reset({ silent, include_navigation, visited });
+        if (value.revision() !== revision) reverted = true;
+      }
+      this.link(value);
+    }
+    this.syncRevision();
+    return reverted;
   }
 
   private link(
@@ -701,6 +740,8 @@ export type ODataModelEntry<T, M extends ODataModel<T>> = {
   key?: EntityKey<T> | { [name: string]: any };
   subscription?: Subscription;
   revision?: number;
+  // Place of a deleted entry among the unchanged ones, to restore it
+  position?: number;
 };
 
 export class ODataModelOptions<T> {
@@ -1251,12 +1292,21 @@ export class ODataModelOptions<T> {
 
   isModified(
     self: ODataModel<T>,
-    { include_navigation = false }: { include_navigation?: boolean } = {},
+    {
+      include_navigation = false,
+      visited = new Set(),
+    }: {
+      include_navigation?: boolean;
+      visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+    } = {},
   ): boolean {
+    // Already being checked by the caller
+    if (visited.has(self)) return false;
+    visited.add(self);
     self._track();
     return [...self._attributes.values()]
       .filter((attr) => !attr.navigation || include_navigation)
-      .some((attr) => attr.isModified({ include_navigation }));
+      .some((attr) => attr.isModified({ include_navigation, visited }));
   }
 
   isNew(self: ODataModel<T>) {
@@ -1431,32 +1481,47 @@ export class ODataModelOptions<T> {
   }
 
   @Untracked()
-  reset(self: ODataModel<T>, { name, silent = false }: { name?: string; silent?: boolean } = {}) {
+  reset(
+    self: ODataModel<T>,
+    {
+      name,
+      silent = false,
+      include_navigation = false,
+      visited = new Set(),
+    }: {
+      name?: string;
+      silent?: boolean;
+      include_navigation?: boolean;
+      visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+    } = {},
+  ) {
+    if (visited.has(self)) return;
+    const nested = visited.size > 0;
+    visited.add(self);
+    let reverted = false;
     let changes: string[] = [];
     if (name !== undefined) {
       // Reset value
       const attribute = self._attributes.get(name);
-      if (attribute !== undefined && attribute.isModified({ include_navigation: true })) {
-        attribute.reset();
+      // Naming a navigation property is asking to reset it
+      if (attribute?.reset({ silent, include_navigation, include_value: true, visited })) {
         changes = [name];
-      } else if (attribute?.isModified()) {
-        attribute.reset();
-        changes = [name];
+        reverted = true;
       }
     } else {
       // reset all
       changes = [...self._attributes.keys()];
-      //self._changes.clear();
       self._attributes.forEach((attr, key) => {
-        if (attr.isModified({ include_navigation: true })) {
-          attr.reset();
+        if (attr.reset({ silent, include_navigation, visited })) {
+          reverted = true;
           changes.push(key);
           self._touch(true);
         }
       });
     }
     if (name !== undefined && changes.length > 0) self._touch(true);
-    if (!silent && changes.length > 0) {
+    // The models reached from another one only report real changes
+    if (!silent && changes.length > 0 && (reverted || !nested)) {
       self.events$.trigger(ODataModelEventType.Reset, { options: { changes } });
     }
   }
@@ -1614,7 +1679,7 @@ export class ODataModelOptions<T> {
     } else if (value !== null && referenced === null) {
       // New value is null
       (attr as ODataModelAttribute<F>).set(null);
-    } else if (value === null && referenced !== null) {
+    } else if (value === null && referenced !== null && referenced !== undefined) {
       // New value is undefined
       (attr as ODataModelAttribute<F>).set(undefined);
     }
@@ -1686,6 +1751,8 @@ export class ODataModelOptions<T> {
             self.annots(),
           ) as ODataEntitiesAnnotations<F>;
           changed = false;
+          // The current value becomes the original one, also if it was a local change
+          if (reset) attr.set(currentCollection, true, reparent);
           currentCollection.assign(value as Partial<T>[] | { [name: string]: any }[], {
             add,
             merge,
@@ -1707,6 +1774,7 @@ export class ODataModelOptions<T> {
             self.annots(),
           ) as ODataEntityAnnotations<F>;
           changed = false;
+          if (reset) attr.set(currentModel, true, reparent);
           currentModel.assign(value as F | { [name: string]: any }, {
             add,
             merge,

@@ -273,14 +273,70 @@ describe('ODataCollection', () => {
       expect(russell.FirstName).toEqual('Russell');
     });
 
-    // Known issue: reset() re-adds deleted entries through _addModel without `reset`, so they come
-    // back with state Added (and at the end of the list). Remove `.fails` once fixed.
-    it.fails('should not be modified after resetting a removed model', async () => {
+    it('should not be modified after resetting a removed model', async () => {
       const collection = loaded();
-      await firstValueFrom(collection.remove(collection.get(1)!, { server: false }));
+      await firstValueFrom(collection.remove(collection.get(0)!, { server: false }));
       collection.reset();
       expect(userNames(collection)).toEqual(['russellwhyte', 'scottketchum', 'ronaldmundy']);
       expect(collection.isModified()).toBe(false);
+      collection.reset();
+      expect(collection.length).toEqual(3);
+    });
+
+    it('should restore several removed models in their original position', async () => {
+      const collection = loaded();
+      const [russell, scott, ronald] = collection.models();
+      const added = newPerson({ UserName: 'new' });
+      await firstValueFrom(collection.add(added, { server: false, position: 0 }));
+      for (const model of [scott, russell, ronald])
+        await firstValueFrom(collection.remove(model, { server: false }));
+      expect(collection.models()).toEqual([added]);
+      collection.reset();
+      expect(collection.models()).toEqual([russell, scott, ronald]);
+      expect(collection.isModified()).toBe(false);
+    });
+
+    it('should restore removed models in the order of a sorted collection', async () => {
+      const collection = loaded();
+      const russell = collection.get(0)!;
+      await firstValueFrom(collection.remove(russell, { server: false }));
+      collection.sort([{ field: 'UserName' }]);
+      collection.reset();
+      expect(userNames(collection)).toEqual(['ronaldmundy', 'russellwhyte', 'scottketchum']);
+      expect(collection.isModified()).toBe(false);
+    });
+
+    it('should discard the changes of a removed model and keep listening to it', async () => {
+      const collection = loaded();
+      const russell = collection.get(0)!;
+      russell.FirstName = 'Rusty';
+      await firstValueFrom(collection.remove(russell, { server: false }));
+      collection.reset();
+      expect(russell.FirstName).toEqual('Russell');
+      expect(collection.isModified()).toBe(false);
+      const events = record(collection);
+      russell.FirstName = 'Again';
+      expect(events.filter((e) => e.type === ODataModelEventType.Change).length).toEqual(1);
+    });
+
+    it('should reset the navigation properties of its models on demand', () => {
+      const collection = loaded([
+        { ...PEOPLE[0], Trips: [{ TripId: 1, Name: 'Trip' }] } as Partial<Person>,
+        PEOPLE[1],
+      ]);
+      const [russell, scott] = collection.models();
+      for (const path of [undefined, '[0]']) {
+        russell.set('Trips[0].Name', 'Other');
+        collection.reset({ path });
+        expect(russell.get('Trips[0].Name')).toEqual('Other');
+
+        const events = record(collection);
+        collection.reset({ path, include_navigation: true });
+        expect(russell.get('Trips[0].Name')).toEqual('Trip');
+        const reset = own(events, ODataModelEventType.Reset);
+        expect(reset?.options.changed).toEqual([russell]);
+        expect(reset?.options.changed).not.toContain(scott);
+      }
     });
 
     it('should reset a single model by path', () => {

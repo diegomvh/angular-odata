@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `odataResource()` to fetch resources that depend on signals, with the value, annotations, loading
   state and errors as signals
 - `ODataModel.loading()` and `ODataCollection.loading()`
+- `include_navigation` option in the `reset()` of models and collections, to also reset the entities of
+  the navigation properties
 - `isEqualTo()` in the annotations; `update()` returns whether an annotation changed
 
 ### Changed
@@ -34,6 +36,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deep clones no longer take nested entities from the model pool nor reparent them away from
   the original
 - The client id is no longer taken as a dynamic property when assigning to open types
+- `ODataCollection.reset()` restores removed models as unchanged, without their pending changes and
+  in their original position
+- `ODataModel.reset()` also discards the changes made inside complex values, and no longer duplicates
+  the events of nested values
+- Values fetched with `fetchAttribute()` (the generated `Trips$()`) are no longer pending changes, so
+  `reset()` keeps them; the model emits `reset` instead of `update`, like `fetch()`
+- Models are unchanged after saving them when they had local complex values or collections
+- `setReference()` and `setAttribute()` keep the given model instead of the response of the server
+- `reset({ path })` works when the path is a nested model or collection
+- `isModified({ include_navigation: true })` no longer overflows the stack with models that reference
+  each other
+- Reading a `null` navigation property without referential constraints no longer modifies the model
 
 ## [0.143.0] - 2026-02-20
 

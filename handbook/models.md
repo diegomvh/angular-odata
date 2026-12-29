@@ -100,6 +100,25 @@ Other useful methods:
 | `revision()`                                             | Revision of the data (see [Detecting changes](#detecting-changes)). |
 | `loading()`                                              | `true` while there are requests in progress.                        |
 
+### Resetting changes
+
+`reset()` goes back to the last data known from the server: what was loaded, fetched (also with
+the generated `Trips$()`) or saved. In a model it includes the complex values, such as
+`AddressInfo`. The entities of navigation properties keep their own changes, unless you pass
+`include_navigation: true` for a deep reset:
+
+```typescript
+person.reset(); // FirstName, AddressInfo...
+person.reset({ path: 'Trips' }); // Only the trips
+person.reset({ include_navigation: true }); // The person, the trips, the friends...
+```
+
+The model pool shares the entities: a deep reset also discards the changes that other parts of the
+application made in them.
+
+In a collection, `reset()` discards the added models, restores the removed ones in their original
+position and resets the changed ones. It accepts `include_navigation` too.
+
 ### Cloning
 
 `clone()` returns a new model outside the model pool. Every attribute of the copy is unchanged

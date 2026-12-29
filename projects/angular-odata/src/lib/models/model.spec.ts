@@ -393,6 +393,120 @@ describe('ODataModel', () => {
       expect(model.LastName).toEqual('White');
     });
 
+    it('should reset nested complex values', () => {
+      const model = loaded();
+      const address = model.get('AddressInfo[0]');
+      model.set('AddressInfo[0].Address', 'Other');
+      model.set('AddressInfo[0].City.Name', 'Paris');
+      model.reset();
+      expect(model.get('AddressInfo[0].Address')).toEqual('187 Suffolk Ln.');
+      expect(model.get('AddressInfo[0].City.Name')).toEqual('Boise');
+      expect(model.isModified()).toBe(false);
+      // Still linked, and only once
+      const events: ODataModelEvent<any>[] = [];
+      model.events$.subscribe((e) => events.push(e));
+      address.Address = 'Again';
+      expect(events.filter((e) => e.type === ODataModelEventType.Change).length).toEqual(1);
+    });
+
+    it('should not reset the entities of navigation properties', () => {
+      const model = loaded({ ...RUSSELL, Friends: [{ UserName: 'scott', FirstName: 'Scott' }] });
+      const scott = model.get('Friends[0]');
+      scott.FirstName = 'S';
+      model.FirstName = 'R';
+      model.reset();
+      expect(model.FirstName).toEqual('Russell');
+      expect(scott.FirstName).toEqual('S');
+      expect(model.get('Friends[0]')).toBe(scott);
+    });
+
+    it('should reset the entities of navigation properties on demand', async () => {
+      const model = loaded({
+        ...RUSSELL,
+        Photo: { Id: 1, Name: 'avatar' },
+        Friends: [
+          { UserName: 'scott', FirstName: 'Scott', Trips: [{ TripId: 1, Name: 'Trip' }] },
+          { UserName: 'keith', FirstName: 'Keith' },
+        ],
+      });
+      const friends = model.get('Friends');
+      const [scott, keith] = friends.models();
+      const events: ODataModelEvent<any>[] = [];
+      model.set('Photo.Name', 'other');
+      scott.set('Trips[0].Name', 'Other');
+      await firstValueFrom(friends.remove(keith, { server: false }));
+      keith.events$.subscribe((e: ODataModelEvent<any>) => events.push(e));
+      const revision = model.revision();
+
+      model.reset({ include_navigation: true });
+
+      expect(model.get('Photo.Name')).toEqual('avatar');
+      expect(scott.get('Trips[0].Name')).toEqual('Trip');
+      expect(friends.models()).toEqual([scott, keith]);
+      expect(model.isModified({ include_navigation: true })).toBe(false);
+      expect(model.revision()).toBeGreaterThan(revision);
+      // Unchanged models do not report a reset
+      expect(events.some((e) => e.type === ODataModelEventType.Reset)).toBe(false);
+    });
+
+    it('should do a deep reset of models that reference each other', () => {
+      const russell = loaded({ ...RUSSELL, Friends: [{ UserName: 'scott', FirstName: 'Scott' }] });
+      const scott = russell.get('Friends[0]');
+      scott.assign({ Friends: [{ UserName: 'russellwhyte' }] }, { reset: true });
+      expect(scott.get('Friends[0]')).toBe(russell);
+      for (const silent of [false, true]) {
+        expect(russell.isModified({ include_navigation: true })).toBe(false);
+        scott.FirstName = 'S';
+        expect(russell.isModified()).toBe(false);
+        expect(russell.isModified({ include_navigation: true })).toBe(true);
+        expect(russell.get('Friends').isModified({ include_navigation: true })).toBe(true);
+        russell.FirstName = 'R';
+        russell.reset({ include_navigation: true, silent });
+        expect([russell.FirstName, scott.FirstName]).toEqual(['Russell', 'Scott']);
+      }
+    });
+
+    it('should reset a nested model or collection by path', () => {
+      const model = loaded({
+        ...RUSSELL,
+        Photo: { Id: 1, Name: 'avatar' },
+        Trips: [{ TripId: 1, Name: 'Trip' }],
+      });
+      const photo = model.get('Photo');
+      model.FirstName = 'R';
+      model.set('AddressInfo[0].Address', 'Other');
+      model.set('Trips[0].Name', 'Other');
+      model.set(
+        'Photo',
+        client
+          .entitySet<Photo>('Photos', `${TRIPPIN_NAMESPACE}.Photo`)
+          .asModel({ Id: 2 }, { reset: true }),
+      );
+      model.reset({ path: 'AddressInfo' });
+      expect(model.get('AddressInfo[0].Address')).toEqual('187 Suffolk Ln.');
+      expect(model.get('Trips[0].Name')).toEqual('Other');
+      model.reset({ path: 'Trips' });
+      expect(model.get('Trips[0].Name')).toEqual('Trip');
+      model.reset({ path: 'Photo' });
+      expect(model.get('Photo')).toBe(photo);
+      expect(model.FirstName).toEqual('R');
+    });
+
+    it('should reach the navigation properties of a path on demand', () => {
+      const model = loaded({
+        ...RUSSELL,
+        Friends: [{ UserName: 'scott', FirstName: 'Scott', Trips: [{ TripId: 1, Name: 'Trip' }] }],
+      });
+      const scott = model.get('Friends[0]');
+      scott.FirstName = 'S';
+      scott.set('Trips[0].Name', 'Other');
+      model.reset({ path: 'Friends' });
+      expect(scott.FirstName).toEqual('Scott');
+      expect(scott.get('Trips[0].Name')).toEqual('Other');
+      model.reset({ path: 'Friends', include_navigation: true });
+      expect(scott.get('Trips[0].Name')).toEqual('Trip');
+    });
+
     it('should reset nested values by path', () => {
       const model = loaded();
       model.set('AddressInfo[0].City.Name', 'Boston');
@@ -842,6 +956,103 @@ describe('ODataModel', () => {
       const photo = (await promise) as ODataModel<Photo>;
       expect(photo.get('Name')).toEqual('avatar');
       expect(model.get('Photo.Id')).toEqual(7);
+    });
+
+    it('should keep a fetched collection on reset', async () => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = loaded();
+      const promise = firstValueFrom(model.fetchAttribute('Trips'));
+      http
+        .expectOne(`${TRIPPIN_SERVICE_ROOT}People('russellwhyte')/Trips`)
+        .flush({ value: [{ TripId: 1, Name: 'Trip' }] });
+      const trips = await promise;
+      expect(model.isModified({ include_navigation: true })).toBe(false);
+      model.reset();
+      expect(model.get('Trips')).toBe(trips);
+      expect(model.get('Trips').length).toEqual(1);
+    });
+
+    it('should not be modified by fetched complex and primitive attributes', async () => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = loaded();
+      const url = `${TRIPPIN_SERVICE_ROOT}People('russellwhyte')`;
+      let promise = firstValueFrom(model.fetchAttribute('AddressInfo'));
+      http.expectOne(`${url}/AddressInfo`).flush({ value: [{ Address: 'New' }] });
+      await promise;
+      promise = firstValueFrom(model.fetchAttribute('FirstName'));
+      http.expectOne(`${url}/FirstName`).flush({ value: 'Server' });
+      await promise;
+      expect(model.isModified()).toBe(false);
+      model.FirstName = 'Local';
+      model.reset();
+      expect(model.FirstName).toEqual('Server');
+      expect(model.get('AddressInfo[0].Address')).toEqual('New');
+    });
+
+    const ADDRESS = RUSSELL.AddressInfo[0];
+    it.each([
+      ['an empty collection', [], []],
+      ['the same values', [ADDRESS], [ADDRESS]],
+      [
+        'other values',
+        [ADDRESS],
+        [
+          { ...ADDRESS, Address: 'A' },
+          { ...ADDRESS, Address: 'B' },
+        ],
+      ],
+      ['no content', [ADDRESS], null],
+    ])('should be unchanged after a create answered with %s', async (_, sent, received) => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = created({ ...RUSSELL, AddressInfo: sent });
+      const promise = firstValueFrom(model.save({ method: 'create' }));
+      const req = http.expectOne((r) => r.method === 'POST');
+      if (received === null) req.flush(null, { status: 204, statusText: 'No Content' });
+      else req.flush({ ...RUSSELL, AddressInfo: received });
+      await promise;
+      expect(model.isModified()).toBe(false);
+      model.reset();
+      expect(model.get('AddressInfo').toJson()).toEqual(received ?? sent);
+    });
+
+    it('should hold the given model after setting a reference', async () => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = loaded();
+      const photo = client
+        .entitySet<Photo>('Photos', `${TRIPPIN_NAMESPACE}.Photo`)
+        .asModel({ Id: 7, Name: 'avatar' }, { reset: true });
+      const url = `${TRIPPIN_SERVICE_ROOT}People('russellwhyte')/Photo/$ref`;
+      const answer = async (promise: Promise<any>, method: string) => {
+        const req = http.expectOne(url);
+        expect(req.request.method).toEqual(method);
+        req.flush(null, { status: 204, statusText: 'No Content' });
+        await promise;
+      };
+      await answer(firstValueFrom(model.setReference('Photo', photo)), 'PUT');
+      expect(model.get('Photo')).toBe(photo);
+      expect(model.isModified({ include_navigation: true })).toBe(false);
+      await answer(firstValueFrom(model.setAttribute('Photo', null)), 'DELETE');
+      expect(model.get('Photo')).toBeNull();
+      expect(model.isModified({ include_navigation: true })).toBe(false);
+    });
+
+    it('should add the given models after setting the reference of a collection', async () => {
+      const http = TestBed.inject(HttpTestingController);
+      const model = loaded({ ...RUSSELL, Friends: [{ UserName: 'scott' }] });
+      const friends = people.asCollection([{ UserName: 'ronald' }, { UserName: 'keith' }], {
+        reset: true,
+      });
+      const promise = firstValueFrom(model.setReference('Friends', friends));
+      http
+        .match(`${TRIPPIN_SERVICE_ROOT}People('russellwhyte')/Friends/$ref`)
+        .forEach((r) => r.flush(null, { status: 204, statusText: 'No Content' }));
+      await promise;
+      expect(model.get('Friends').map((f: any) => f.UserName)).toEqual([
+        'scott',
+        'ronald',
+        'keith',
+      ]);
+      expect(model.get('Friends').isModified()).toBe(false);
     });
 
     it('should fetch navigation collections', async () => {

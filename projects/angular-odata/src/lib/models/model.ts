@@ -379,17 +379,38 @@ export class ODataModel<T> extends ODataReactive {
     return value !== undefined;
   }
 
+  /**
+   * Discard the local changes, those of complex values included. The entities of the navigation
+   * properties keep their own changes unless `include_navigation` is true.
+   * @param path Reset only the value in the path, also if it is a navigation property
+   * @param silent If true, do not trigger events
+   * @param include_navigation If true, reset the entities of the navigation properties too
+   * @param visited Used internally to stop at cycles
+   */
   @Untracked()
-  reset({ path, silent = false }: { path?: keyof T | string | string[]; silent?: boolean } = {}) {
+  reset({
+    path,
+    silent = false,
+    include_navigation = false,
+    visited = new Set(),
+  }: {
+    path?: keyof T | string | string[];
+    silent?: boolean;
+    include_navigation?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}) {
     const pathArray: string[] = (
       path === undefined ? [] : Types.isArray(path) ? path : (path as string).match(/([^[.\]])+/g)
     ) as any[];
     const name = pathArray[0];
     const value = name !== undefined ? (<any>this)[name] : undefined;
-    if (ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value)) {
-      value.reset({ path: pathArray.slice(1), silent });
+    if (
+      pathArray.length > 1 &&
+      (ODataModelOptions.isModel(value) || ODataModelOptions.isCollection(value))
+    ) {
+      value.reset({ path: pathArray.slice(1), silent, include_navigation, visited });
     } else {
-      this._meta.reset(this, { name: pathArray[0], silent });
+      this._meta.reset(this, { name: pathArray[0], silent, include_navigation, visited });
     }
   }
 
@@ -600,10 +621,17 @@ export class ODataModel<T> extends ODataReactive {
   /**
    * Perform a check on the internal state of the model and return true if the model is changed.
    * @param include_navigation Check in navigation properties
+   * @param visited Used internally to stop at cycles
    * @returns true if the model has changed, false otherwise
    */
-  isModified({ include_navigation = false }: { include_navigation?: boolean } = {}) {
-    return this._meta.isModified(this, { include_navigation });
+  isModified({
+    include_navigation = false,
+    visited = new Set(),
+  }: {
+    include_navigation?: boolean;
+    visited?: Set<ODataModel<any> | ODataCollection<any, ODataModel<any>>>;
+  } = {}): boolean {
+    return this._meta.isModified(this, { include_navigation, visited });
   }
 
   encode<E>(name: keyof T, options?: ParserOptions) {
@@ -812,21 +840,21 @@ export class ODataModel<T> extends ODataReactive {
       let collection = field.collectionFactory<P>({ parent: this });
       if (options.query !== undefined) collection = collection.query(options.query);
       return this._request(collection.fetch(options), () => {
-        this.assign({ [name]: collection });
+        this.assign({ [field.field]: collection }, { reset: true });
         return collection;
       });
     } else if (field.isStructuredType()) {
       let model = field.modelFactory<P>({ parent: this });
       if (options.query !== undefined) model = model.query(options.query);
       return this._request(model.fetch(options), () => {
-        this.assign({ [name]: model });
+        this.assign({ [field.field]: model }, { reset: true });
         return model;
       });
     } else {
       let prop = field.resourceFactory<T, P>(this.resource()!) as ODataPropertyResource<P>;
       if (options.query !== undefined) prop = prop.query(options.query);
       return this._request(prop.fetchProperty(options), (resp) => {
-        this.assign({ [name]: resp });
+        this.assign({ [field.field]: resp }, { reset: true });
         return resp;
       });
     }
@@ -882,29 +910,7 @@ export class ODataModel<T> extends ODataReactive {
     model: ODataModel<N> | ODataCollection<N, ODataModel<N>> | null,
     options?: ODataOptions,
   ): Observable<this> {
-    const reference = (
-      this.navigationProperty<N>(name) as ODataNavigationPropertyResource<N>
-    ).reference();
-
-    const etag = this.annots().etag;
-    let obs$ = NEVER as Observable<any>;
-    if (model instanceof ODataModel) {
-      obs$ = reference.set(model.asEntity((e) => e.resource()) as ODataEntityResource<N>, {
-        etag,
-        ...options,
-      });
-    } else if (model instanceof ODataCollection) {
-      obs$ = forkJoin(
-        model
-          .models()
-          .map((m) =>
-            reference.add(m.asEntity((e) => e.resource()) as ODataEntityResource<N>, options),
-          ),
-      );
-    } else if (model === null) {
-      obs$ = reference.unset({ etag, ...options });
-    }
-    return this._request(obs$, (model) => this.assign({ [name]: model }));
+    return this.setReference<N>(name, model, options);
   }
 
   @Untracked()
@@ -935,7 +941,14 @@ export class ODataModel<T> extends ODataReactive {
     } else if (model === null) {
       obs$ = reference.unset({ etag, ...options });
     }
-    return this._request(obs$, (model) => this.assign({ [name]: model }));
+    // The response has no content: hold the given value, already saved in the server
+    const field = this._meta.field<N>(name).field;
+    return this._request(obs$, () =>
+      model instanceof ODataCollection
+        ? // References are added to the ones that exist
+          this.assign({ [field]: model.models() }, { reset: true, remove: false })
+        : this.assign({ [field]: model }, { reset: true }),
+    );
   }
 
   //#region Model Identity
