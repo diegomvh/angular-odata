@@ -894,7 +894,12 @@ export class ODataModel<T> extends ODataReactive {
           model = field.collectionFactory({ parent: this });
         } else {
           const ref = field.navigation ? (this.referenced(field) as P) : undefined;
-          model = ref === null ? null : field.modelFactory({ parent: this, value: ref });
+          model = ref === null ? null : field.modelFactory({
+                  parent: this,
+                  value: ref,
+                  // The key is known, not a change; without it the model is new and has defaults
+                  reset: ref !== undefined,
+                });
         }
         // The entity was made from the foreign key, which can be a local change
         this._meta.set(this, field, model, { reset: true, referential: false });

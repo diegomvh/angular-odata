@@ -281,6 +281,15 @@ describe('Referential constraints in models', () => {
     });
   });
 
+  it('should not be modified by creating the entity from the foreign key', () => {
+    const model = order({ Id: 1, CustomerId: 1 });
+    const created = model.getAttribute('Customer') as ODataModel<Customer>;
+    expect(created.isModified()).toBe(false);
+    unchanged(model);
+    expect(created.key()).toEqual(1);
+    expect(model.get('Customer')).toBe(created);
+  });
+
   it('should keep local changes of the foreign key as changes', () => {
     const model = order({ Id: 1, CustomerId: 1 });
     model.CustomerId = 2;
